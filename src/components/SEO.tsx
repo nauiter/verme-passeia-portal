@@ -75,6 +75,37 @@ const SEO = ({
     "keywords": "poesia existencial, nihilismo, brutalismo literário, manifesto poético"
   };
 
+  const faqSchema = path === "/" ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "O que é O Verme Passeia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "O Verme Passeia é um manifesto poético-existencial criado por Nauiter Master. Uma obra que explora temas de isolamento, sobrevivência silenciosa e filosofia existencial contemporânea através de poesia e prosa experimental."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quem é Nauiter Master?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nauiter Master é o autor por trás de O Verme Passeia, um criador focado em literatura experimental, poesia existencial e arte conceitual com estética brutalista."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Onde posso acompanhar O Verme Passeia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Você pode acompanhar O Verme Passeia nas redes sociais: YouTube, Instagram, Twitter/X, Facebook, LinkedIn Newsletter e Linktree."
+        }
+      }
+    ]
+  } : null;
+
   const breadcrumbSchema = path !== "/" ? {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -143,6 +174,10 @@ const SEO = ({
       <meta name="geo.region" content="BR" />
       <meta name="geo.placename" content="Brasil" />
       
+      {/* Language Alternates */}
+      <link rel="alternate" hrefLang="pt-BR" href={fullUrl} />
+      <link rel="alternate" hrefLang="x-default" href={fullUrl} />
+      
       {/* No Index for specific pages */}
       {noIndex && <meta name="robots" content="noindex, nofollow" />}
       {!noIndex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
@@ -162,6 +197,11 @@ const SEO = ({
       <script type="application/ld+json">
         {JSON.stringify(creativeWorkSchema)}
       </script>
+      {faqSchema && (
+        <script type="application/ld+json">
+          {JSON.stringify(faqSchema)}
+        </script>
+      )}
     </Helmet>
   );
 };
