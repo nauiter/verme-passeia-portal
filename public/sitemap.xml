@@ -7,12 +7,12 @@
   
   <!-- Homepage -->
   <url>
-    <loc>https://overmepasseia.lovable.app/</loc>
+    <loc>https://overmepasseia.com.br/</loc>
     <lastmod>2025-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://overmepasseia.lovable.app/og-image.jpg</image:loc>
+      <image:loc>https://overmepasseia.com.br/og-image.jpg</image:loc>
       <image:title>O Verme Passeia - Manifesto Poético-Existencial por Nauiter Master</image:title>
       <image:caption>Manifesto poético-existencial sobre isolamento, sobrevivência e filosofia contemporânea</image:caption>
     </image:image>
@@ -20,7 +20,7 @@
   
   <!-- Termos de Uso -->
   <url>
-    <loc>https://overmepasseia.lovable.app/termos</loc>
+    <loc>https://overmepasseia.com.br/termos</loc>
     <lastmod>2025-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -28,7 +28,7 @@
   
   <!-- Política de Privacidade -->
   <url>
-    <loc>https://overmepasseia.lovable.app/privacidade</loc>
+    <loc>https://overmepasseia.com.br/privacidade</loc>
     <lastmod>2025-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -36,7 +36,7 @@
   
   <!-- Política de Cookies -->
   <url>
-    <loc>https://overmepasseia.lovable.app/cookies</loc>
+    <loc>https://overmepasseia.com.br/cookies</loc>
     <lastmod>2025-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
