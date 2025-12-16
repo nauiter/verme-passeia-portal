@@ -47,10 +47,32 @@ const SEO = ({
     "logo": ogImage,
     "sameAs": [
       "https://twitter.com/overmepasseia",
-      "https://www.youtube.com/@overmepasseia1",
-      "https://www.linkedin.com/newsletters/o-verme-passeia",
-      "https://www.facebook.com/profile.php?id=61581838834536"
+      "https://www.youtube.com/@overmepasseia",
+      "https://www.instagram.com/overmepasseia",
+      "https://www.linkedin.com/newsletters/o-verme-passeia-7322594054557388801",
+      "https://www.facebook.com/profile.php?id=61581838834536",
+      "https://linktr.ee/overmepasseia"
     ]
+  };
+
+  const creativeWorkSchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "O Verme Passeia",
+    "author": {
+      "@type": "Person",
+      "name": "Nauiter Master"
+    },
+    "genre": ["Poetry", "Existentialism", "Philosophy", "Experimental Literature"],
+    "inLanguage": "pt-BR",
+    "url": baseUrl,
+    "description": description,
+    "about": [
+      "Manifesto poético-existencial",
+      "Isolamento e sobrevivência",
+      "Filosofia existencial contemporânea"
+    ],
+    "keywords": "poesia existencial, nihilismo, brutalismo literário, manifesto poético"
   };
 
   const breadcrumbSchema = path !== "/" ? {
@@ -111,7 +133,7 @@ const SEO = ({
       
       {/* Additional Meta Tags */}
       <meta name="theme-color" content="#1a1d24" />
-      <meta name="keywords" content="poesia, existencialismo, filosofia, brutalismo, melancolia, literatura experimental, arte conceitual, verme, manifesto" />
+      <meta name="keywords" content="poesia, existencialismo, filosofia, brutalismo, melancolia, literatura experimental, arte conceitual, verme, manifesto, nihilismo, poesia contemporânea brasileira, literatura experimental brasileira, brutalismo literário, poesia melancólica, manifesto artístico, filosofia existencial, poesia dark, literatura underground, Nauiter Master" />
       <meta name="author" content="O Verme Passeia" />
       <meta name="language" content="Portuguese" />
       <meta name="revisit-after" content="7 days" />
@@ -137,6 +159,9 @@ const SEO = ({
           {JSON.stringify(breadcrumbSchema)}
         </script>
       )}
+      <script type="application/ld+json">
+        {JSON.stringify(creativeWorkSchema)}
+      </script>
     </Helmet>
   );
 };
