@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://overmepasseia.lovable.app/sitemap.xml
+Sitemap: https://overmepasseia.com.br/sitemap.xml
