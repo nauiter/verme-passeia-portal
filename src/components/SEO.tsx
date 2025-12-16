@@ -19,7 +19,7 @@ const SEO = ({
   publishedTime,
   modifiedTime
 }: SEOProps) => {
-  const baseUrl = "https://overmepasseia.lovable.app";
+  const baseUrl = "https://overmepasseia.com.br";
   const fullUrl = `${baseUrl}${path}`;
   const siteName = "O Verme Passeia";
   const ogImage = `${baseUrl}/og-image.jpg`;
