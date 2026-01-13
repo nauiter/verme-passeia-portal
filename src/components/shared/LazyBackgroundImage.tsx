@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, ReactNode } from 'react';
+import { useRef, useState, useEffect, ReactNode, CSSProperties } from 'react';
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 
 interface LazyBackgroundImageProps {
@@ -6,13 +6,15 @@ interface LazyBackgroundImageProps {
   className?: string;
   children?: ReactNode;
   alt?: string;
+  style?: CSSProperties;
 }
 
 const LazyBackgroundImage = ({ 
   src, 
   className = '', 
   children,
-  alt = 'Background image'
+  alt = 'Background image',
+  style = {}
 }: LazyBackgroundImageProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [backgroundImage, setBackgroundImage] = useState<string>('');
@@ -40,7 +42,10 @@ const LazyBackgroundImage = ({
       className={`${className} transition-opacity duration-700 ${
         isLoaded ? 'opacity-100' : 'opacity-0'
       }`}
-      style={backgroundImage ? { backgroundImage: `url(${backgroundImage})` } : {}}
+      style={{
+        ...style,
+        ...(backgroundImage ? { backgroundImage: `url(${backgroundImage})` } : {})
+      }}
       role="img"
       aria-label={alt}
     >
