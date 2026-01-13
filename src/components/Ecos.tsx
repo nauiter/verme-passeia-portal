@@ -37,7 +37,6 @@ const Ecos = () => {
   const isVisible = useScrollAnimation(sectionRef, { threshold: 0.2 });
   const contentVisible = useScrollAnimation(contentRef, { threshold: 0.3 });
   const backgroundOffset = useParallax(0.3);
-  const contentOffset = useParallax(0.1);
 
   return (
     <section 
@@ -48,7 +47,7 @@ const Ecos = () => {
       {/* Background with Parallax */}
       <LazyBackgroundImage
         src={abandonedBlocks}
-        className="absolute inset-0 bg-cover bg-center opacity-20"
+        className="absolute -top-[10%] left-0 right-0 h-[120%] bg-cover bg-center opacity-20"
         alt="Blocos arquitetônicos abandonados em estilo brutalista"
         style={{ transform: `translateY(${backgroundOffset}px)` }}
       >
@@ -61,7 +60,6 @@ const Ecos = () => {
           className={`max-w-5xl mx-auto space-y-12 sm:space-y-16 transition-all duration-1000 ${
             contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
           }`}
-          style={{ transform: `translateY(${contentOffset}px)` }}
         >
           {/* Title */}
           <div className="text-center">
