@@ -7,6 +7,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import LoadingSkeleton from "@/components/LoadingSkeleton";
 import SEO from "@/components/SEO";
 import FloatingParticles from "@/components/FloatingParticles";
+import AnchorNavigation from "@/components/AnchorNavigation";
 
 // Lazy load components below the fold
 const Quotes = lazy(() => import("@/components/Quotes"));
@@ -20,17 +21,36 @@ const Index = () => {
   return (
     <>
       <SEO />
+      {/* Skip link para acessibilidade por teclado */}
+      <a href="#main-content" className="skip-link">
+        Pular para o conteúdo
+      </a>
       <FloatingParticles />
-      <main className="min-h-screen relative" role="main">
+      <AnchorNavigation />
+      <main id="main-content" className="min-h-screen relative" role="main" tabIndex={-1}>
         <BackgroundMusic />
-        <Hero />
+        <section id="hero" aria-label="Início">
+          <Hero />
+        </section>
         <Suspense fallback={<LoadingSkeleton />}>
-          <Quotes />
-          <Reflections />
-          <About />
-          <Manifestos />
-          <Download />
-          <Community />
+          <section id="quotes" aria-label="Citações">
+            <Quotes />
+          </section>
+          <section id="reflections" aria-label="Reflexões">
+            <Reflections />
+          </section>
+          <section id="about" aria-label="Sobre o projeto">
+            <About />
+          </section>
+          <section id="manifestos" aria-label="Manifestos">
+            <Manifestos />
+          </section>
+          <section id="download" aria-label="Download">
+            <Download />
+          </section>
+          <section id="community" aria-label="Comunidade">
+            <Community />
+          </section>
         </Suspense>
         <FooterNauiterMaster />
         <CookieBanner />

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface Particle {
   x: number;
@@ -18,8 +18,30 @@ interface Particle {
 
 const FloatingParticles = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    typeof window !== 'undefined' 
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches 
+      : false
+  );
+
+  // Detectar mudanças na preferência de movimento
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handler = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+
+    mediaQuery.addEventListener('change', handler);
+    return () => mediaQuery.removeEventListener('change', handler);
+  }, []);
 
   useEffect(() => {
+    // Se prefere movimento reduzido, não renderizar partículas
+    if (prefersReducedMotion) {
+      console.log('[FloatingParticles] Movimento reduzido preferido - partículas desativadas');
+      return;
+    }
+
     console.log('[FloatingParticles] Componente montado');
     const canvas = canvasRef.current;
     if (!canvas) {
@@ -452,7 +474,12 @@ const FloatingParticles = () => {
       window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [prefersReducedMotion]);
+
+  // Não renderizar nada se preferir movimento reduzido
+  if (prefersReducedMotion) {
+    return null;
+  }
 
   return (
     <canvas

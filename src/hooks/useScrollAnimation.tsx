@@ -5,13 +5,41 @@ interface ScrollAnimationOptions {
   rootMargin?: string;
 }
 
+// Hook para detectar preferência de movimento reduzido
+export const usePrefersReducedMotion = () => {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    typeof window !== 'undefined' 
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches 
+      : false
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handler = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+
+    mediaQuery.addEventListener('change', handler);
+    return () => mediaQuery.removeEventListener('change', handler);
+  }, []);
+
+  return prefersReducedMotion;
+};
+
 export const useScrollAnimation = (
   ref: RefObject<HTMLElement>,
   options: ScrollAnimationOptions = {}
 ) => {
   const [isVisible, setIsVisible] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
+    // Se prefere movimento reduzido, mostrar imediatamente
+    if (prefersReducedMotion) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -34,7 +62,7 @@ export const useScrollAnimation = (
         observer.unobserve(currentRef);
       }
     };
-  }, [ref, options.threshold, options.rootMargin]);
+  }, [ref, options.threshold, options.rootMargin, prefersReducedMotion]);
 
   return isVisible;
 };

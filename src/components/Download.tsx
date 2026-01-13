@@ -1,9 +1,12 @@
 import { useRef } from "react";
-import { Button } from "@/components/ui/button";
-import { Download as DownloadIcon } from "lucide-react";
 import abandonedBlocks from "@/assets/abandoned-blocks.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
+import CountdownTimer from "@/components/CountdownTimer";
+import NewsletterForm from "@/components/NewsletterForm";
+
+// Data de lançamento do e-book (configurável)
+const EBOOK_LAUNCH_DATE = new Date('2025-03-01T00:00:00');
 
 const Download = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -29,7 +32,7 @@ const Download = () => {
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div 
           ref={contentRef}
-          className={`max-w-3xl mx-auto text-center space-y-12 sm:space-y-16 transition-all duration-1000 ${
+          className={`max-w-3xl mx-auto text-center space-y-10 sm:space-y-14 transition-all duration-1000 ${
             contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
           }`}
         >
@@ -43,17 +46,21 @@ const Download = () => {
           
           {/* Description */}
           <p className={`font-mono text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto px-4 transition-all duration-700 delay-400 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
-            Baixe gratuitamente o e-book <span className="text-accent italic">O Verme Passeia – Primeiros Rastros</span> e mergulhe em nossos escritos completos.
+            O e-book <span className="text-accent italic">O Verme Passeia – Primeiros Rastros</span> está chegando. Seja o primeiro a receber.
           </p>
           
-          {/* CTA Button */}
-          <Button 
-            size="lg"
-            className={`font-sans text-sm sm:text-base md:text-lg tracking-wider uppercase px-8 sm:px-12 py-4 sm:py-6 bg-accent text-accent-foreground hover:bg-accent/90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'} delay-600`}
-          >
-            <DownloadIcon className="mr-2 sm:mr-3 h-4 sm:h-5 w-4 sm:w-5" />
-            Em Breve
-          </Button>
+          {/* Countdown Timer */}
+          <div className={`transition-all duration-700 delay-500 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
+            <p className="font-mono text-xs sm:text-sm text-muted-foreground/60 uppercase tracking-widest mb-4">
+              Lançamento em
+            </p>
+            <CountdownTimer targetDate={EBOOK_LAUNCH_DATE} />
+          </div>
+          
+          {/* Newsletter Form */}
+          <div className={`transition-all duration-700 delay-600 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
+            <NewsletterForm />
+          </div>
           
           {/* Subtitle */}
           <p className={`font-mono text-xs sm:text-sm text-muted-foreground/60 italic px-4 transition-all duration-700 delay-700 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
