@@ -6,42 +6,52 @@ import { Slider } from "@/components/ui/slider";
 const BackgroundMusic = () => {
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(70);
+  const [isAudioLoaded, setIsAudioLoaded] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const fadeIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const hasInteractedRef = useRef(false);
 
+  // Lazy load do áudio - carrega apenas após primeira interação
   useEffect(() => {
+    const loadAudio = () => {
+      if (!isAudioLoaded && !hasInteractedRef.current) {
+        hasInteractedRef.current = true;
+        setIsAudioLoaded(true);
+      }
+    };
+
+    const events = ['click', 'keydown', 'touchstart', 'scroll'];
+    events.forEach(event => {
+      document.addEventListener(event, loadAudio, { once: true, passive: true });
+    });
+
+    return () => {
+      events.forEach(event => {
+        document.removeEventListener(event, loadAudio);
+      });
+    };
+  }, [isAudioLoaded]);
+
+  // Reproduzir áudio após carregamento
+  useEffect(() => {
+    if (!isAudioLoaded) return;
+    
     const audio = audioRef.current;
     if (!audio) return;
 
     // Set initial volume
     audio.volume = volume / 100;
 
-    // Try to autoplay immediately
-    const tryAutoplay = async () => {
+    // Tentar reproduzir após carregamento
+    const playAudio = async () => {
       try {
         await audio.play();
       } catch (error) {
-        // Fallback: play on first user interaction if autoplay is blocked
-        const handleInteraction = async () => {
-          if (!hasInteractedRef.current) {
-            hasInteractedRef.current = true;
-            try {
-              await audio.play();
-            } catch (err) {
-              // Silent fail
-            }
-          }
-        };
-        
-        const events = ['click', 'keydown', 'touchstart', 'scroll'];
-        events.forEach(event => {
-          document.addEventListener(event, handleInteraction, { once: true });
-        });
+        console.log('[BackgroundMusic] Autoplay bloqueado, aguardando interação');
       }
     };
 
-    tryAutoplay();
+    audio.addEventListener('canplaythrough', playAudio, { once: true });
 
     return () => {
       if (audio) {
@@ -51,7 +61,7 @@ const BackgroundMusic = () => {
         clearInterval(fadeIntervalRef.current);
       }
     };
-  }, []);
+  }, [isAudioLoaded, volume]);
 
   const toggleMute = async () => {
     const audio = audioRef.current;
@@ -121,17 +131,20 @@ const BackgroundMusic = () => {
 
   return (
     <>
-      <audio
-        ref={audioRef}
-        loop
-        preload="auto"
-      >
-        <source src="/audio/main-theme.webm" type="audio/webm" />
-      </audio>
+      {/* Áudio carregado apenas após interação do usuário */}
+      {isAudioLoaded && (
+        <audio
+          ref={audioRef}
+          loop
+          preload="auto"
+        >
+          <source src="/audio/main-theme.webm" type="audio/webm" />
+        </audio>
+      )}
 
       <div className="fixed bottom-8 right-8 z-50 flex items-center gap-3 animate-fade-in">
         {/* Volume Slider */}
-        <div className="bg-background/80 backdrop-blur-sm border border-white/10 rounded-md px-4 py-3 transition-all duration-300 hover:bg-background/90 hover:border-white/20">
+        <div className="bg-background/80 backdrop-blur-sm border border-border/20 rounded-md px-4 py-3 transition-all duration-300 hover:bg-background/90 hover:border-border/30">
           <Slider
             value={[volume]}
             onValueChange={handleVolumeChange}
@@ -139,7 +152,7 @@ const BackgroundMusic = () => {
             max={100}
             step={1}
             className="w-24"
-            disabled={isMuted}
+            disabled={isMuted || !isAudioLoaded}
           />
         </div>
 
@@ -148,10 +161,10 @@ const BackgroundMusic = () => {
           onClick={toggleMute}
           variant="outline"
           size="icon"
-          className="bg-background/80 backdrop-blur-sm border-white/10 hover:border-white/20 hover:bg-background/90 transition-all duration-300"
-          aria-label={isMuted ? "Unmute music" : "Mute music"}
+          className="bg-background/80 backdrop-blur-sm border-border/20 hover:border-border/30 hover:bg-background/90 transition-all duration-300"
+          aria-label={isMuted ? "Ativar música" : "Silenciar música"}
         >
-          {isMuted ? (
+          {isMuted || !isAudioLoaded ? (
             <VolumeX className="h-5 w-5 text-muted-foreground" />
           ) : (
             <Volume2 className="h-5 w-5 text-foreground" />
