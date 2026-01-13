@@ -33,7 +33,7 @@ const About = () => {
               </h2>
             </div>
             
-            <div className="space-y-8 font-mono text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
+            <div className="space-y-8 font-mono text-base md:text-lg text-white/80 leading-relaxed max-w-xl">
               <p className={`transition-all duration-700 delay-400 ${textVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                 Nascido do caos urbano e da solidão hiperconectada, <span className="text-accent italic">O Verme Passeia</span> é um refúgio de melancolia e reflexão.
               </p>

@@ -113,12 +113,12 @@ const Community = () => {
                   }}
                 >
                   <div className="flex flex-col items-center gap-3 sm:gap-4 relative" style={{ transform: 'translateZ(20px)' }}>
-                    <Icon className="h-6 w-6 sm:h-8 sm:w-8 text-muted-foreground group-hover:text-accent transition-all duration-300 group-hover:scale-110" />
+                    <Icon className="h-6 w-6 sm:h-8 sm:w-8 text-white/60 group-hover:text-accent transition-all duration-300 group-hover:scale-110" />
                     <div className="text-center">
                       <p className="font-sans text-xs sm:text-sm font-bold tracking-wider uppercase text-foreground mb-1 transition-all duration-300 group-hover:text-accent">
                         {link.name}
                       </p>
-                      <p className="font-mono text-[10px] sm:text-xs text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                      <p className="font-mono text-[10px] sm:text-xs text-white/70 group-hover:text-foreground transition-colors duration-300">
                         {link.label}
                       </p>
                     </div>

@@ -57,7 +57,7 @@ const Reflections = () => {
                     {reflection.title}
                   </h3>
                   <div className="w-12 h-px bg-muted-foreground/30 group-hover:bg-accent/50 transition-colors duration-300"></div>
-                  <p className="font-mono text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed group-hover:text-foreground/90 transition-colors duration-300">
+                  <p className="font-mono text-sm sm:text-base md:text-lg text-white/80 leading-relaxed group-hover:text-foreground/90 transition-colors duration-300">
                     {reflection.text}
                   </p>
                 </div>

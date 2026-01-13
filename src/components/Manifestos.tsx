@@ -75,7 +75,7 @@ const Manifestos = () => {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
             }`}
           >
-            <p className="font-mono text-xs sm:text-sm md:text-base italic text-muted-foreground/70">
+            <p className="font-mono text-xs sm:text-sm md:text-base italic text-white/70">
               Estas são as leis que o Verme carrega. Imutáveis. Silenciosas. Verdadeiras.
             </p>
           </div>
