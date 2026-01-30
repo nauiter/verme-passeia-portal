@@ -38,24 +38,24 @@ const FloatingParticles = () => {
   useEffect(() => {
     // Se prefere movimento reduzido, não renderizar partículas
     if (prefersReducedMotion) {
-      console.log('[FloatingParticles] Movimento reduzido preferido - partículas desativadas');
+      if (import.meta.env.DEV) console.log('[FloatingParticles] Movimento reduzido preferido - partículas desativadas');
       return;
     }
 
-    console.log('[FloatingParticles] Componente montado');
+    if (import.meta.env.DEV) console.log('[FloatingParticles] Componente montado');
     const canvas = canvasRef.current;
     if (!canvas) {
-      console.error('[FloatingParticles] Canvas não encontrado');
+      if (import.meta.env.DEV) console.error('[FloatingParticles] Canvas não encontrado');
       return;
     }
 
     const ctx = canvas.getContext('2d');
     if (!ctx) {
-      console.error('[FloatingParticles] Contexto 2d não disponível');
+      if (import.meta.env.DEV) console.error('[FloatingParticles] Contexto 2d não disponível');
       return;
     }
 
-    console.log('[FloatingParticles] Canvas inicializado:', {
+    if (import.meta.env.DEV) console.log('[FloatingParticles] Canvas inicializado:', {
       width: canvas.width,
       height: canvas.height
     });
@@ -242,7 +242,7 @@ const FloatingParticles = () => {
       
       // Se não houver frames por mais de 2 segundos, há um problema real
       if (timeSinceLastFrame > 2000 && isHealthy) {
-        console.warn('[FloatingParticles] Sistema pausado detectado. Tentando recuperar...');
+        if (import.meta.env.DEV) console.warn('[FloatingParticles] Sistema pausado detectado. Tentando recuperar...');
         isHealthy = false;
         
         // Cancelar animação antiga e reiniciar
@@ -252,14 +252,14 @@ const FloatingParticles = () => {
         
         // Verificar se canvas ainda está válido
         if (canvas && ctx && canvas.width > 0 && canvas.height > 0) {
-          console.log('[FloatingParticles] Canvas válido. Reiniciando animação...');
+          if (import.meta.env.DEV) console.log('[FloatingParticles] Canvas válido. Reiniciando animação...');
           isHealthy = true;
           animationFrameId = requestAnimationFrame(animate);
         } else {
-          console.error('[FloatingParticles] Canvas inválido. Não é possível recuperar.');
+          if (import.meta.env.DEV) console.error('[FloatingParticles] Canvas inválido. Não é possível recuperar.');
         }
       } else if (timeSinceLastFrame <= 500 && !isHealthy) {
-        console.log('[FloatingParticles] Sistema recuperado com sucesso!');
+        if (import.meta.env.DEV) console.log('[FloatingParticles] Sistema recuperado com sucesso!');
         isHealthy = true;
       }
     };
@@ -272,8 +272,8 @@ const FloatingParticles = () => {
       frameCount++;
       time += 0.01;
       
-      // Log a cada 3 segundos para monitorar
-      if (Date.now() - lastLogTime > 3000) {
+      // Log a cada 3 segundos para monitorar (apenas em dev)
+      if (import.meta.env.DEV && Date.now() - lastLogTime > 3000) {
         console.log('[FloatingParticles] Status:', {
           frameCount,
           particlesTotal: particles.length,
@@ -289,7 +289,7 @@ const FloatingParticles = () => {
 
       // Verificar se o canvas ainda existe
       if (!canvas || !ctx) {
-        console.error('[FloatingParticles] Canvas ou contexto perdido durante animação');
+        if (import.meta.env.DEV) console.error('[FloatingParticles] Canvas ou contexto perdido durante animação');
         return;
       }
 
@@ -464,11 +464,11 @@ const FloatingParticles = () => {
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    console.log('[FloatingParticles] Iniciando animação com', particles.length, 'partículas');
+    if (import.meta.env.DEV) console.log('[FloatingParticles] Iniciando animação com', particles.length, 'partículas');
     animate();
 
     return () => {
-      console.log('[FloatingParticles] Componente desmontado - limpando recursos');
+      if (import.meta.env.DEV) console.log('[FloatingParticles] Componente desmontado - limpando recursos');
       clearInterval(healthCheckInterval);
       window.removeEventListener('resize', setCanvasSize);
       window.removeEventListener('mousemove', handleMouseMove);

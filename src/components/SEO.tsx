@@ -75,6 +75,73 @@ const SEO = ({
     "keywords": "poesia existencial, nihilismo, brutalismo literário, manifesto poético"
   };
 
+  // Manifestos content for SEO (used in ItemList and Speakable)
+  const manifestos = [
+    "Não há grandeza no espetáculo. Há apenas verdade no silêncio.",
+    "O concreto não mente. Ele envelhece, racha, desmorona e ainda assim permanece.",
+    "Rastejamos não por fraqueza, mas por escolha. O chão conhece mais segredos que o céu.",
+    "A beleza não precisa ser vista para existir. Ela sobrevive melhor assim.",
+    "O Verme não busca redenção. Ele aceita o peso de existir sem propósito.",
+  ];
+
+  // ItemList Schema for Manifestos - better rich snippets
+  const itemListSchema = path === "/" ? {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Os 5 Manifestos de O Verme Passeia",
+    "description": "Declarações filosóficas sobre existência, silêncio e sobrevivência",
+    "numberOfItems": manifestos.length,
+    "itemListElement": manifestos.map((manifesto, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": `Manifesto ${index + 1}`,
+      "description": manifesto
+    }))
+  } : null;
+
+  // Speakable Schema for Voice Search / GEO
+  const speakableSchema = path === "/" ? {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [
+        ".hero-title",
+        ".quote-text",
+        ".manifesto-text"
+      ]
+    },
+    "url": fullUrl
+  } : null;
+
+  // Article Schema for better GEO (Generative Engine Optimization)
+  const articleSchema = path === "/" ? {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "O Verme Passeia - Manifesto Poético-Existencial",
+    "description": description,
+    "author": {
+      "@type": "Person",
+      "name": "Nauiter Master",
+      "url": "https://linktr.ee/overmepasseia"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": siteName,
+      "logo": {
+        "@type": "ImageObject",
+        "url": ogImage
+      }
+    },
+    "datePublished": "2024-12-01",
+    "dateModified": "2025-01-30",
+    "mainEntityOfPage": fullUrl,
+    "keywords": "poesia existencial, manifesto poético, nihilismo, brutalismo literário, filosofia contemporânea, literatura experimental brasileira",
+    "articleSection": "Manifestos",
+    "inLanguage": "pt-BR",
+    "contentRating": "general"
+  } : null;
+
   const faqSchema = path === "/" ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -200,6 +267,21 @@ const SEO = ({
       {faqSchema && (
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}
+        </script>
+      )}
+      {itemListSchema && (
+        <script type="application/ld+json">
+          {JSON.stringify(itemListSchema)}
+        </script>
+      )}
+      {speakableSchema && (
+        <script type="application/ld+json">
+          {JSON.stringify(speakableSchema)}
+        </script>
+      )}
+      {articleSchema && (
+        <script type="application/ld+json">
+          {JSON.stringify(articleSchema)}
         </script>
       )}
     </Helmet>

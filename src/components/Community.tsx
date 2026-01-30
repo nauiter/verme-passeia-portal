@@ -90,7 +90,7 @@ const Community = () => {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative p-6 sm:p-8 border border-border hover:border-accent transition-all duration-500 bg-background/40 hover:bg-background/80 backdrop-blur-sm hover:shadow-2xl hover:shadow-accent/20"
+                  className="group relative p-6 sm:p-8 border border-border hover:border-accent transition-all duration-500 bg-background/40 hover:bg-background/80 backdrop-blur-sm hover:shadow-2xl hover:shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   style={{
                     transitionDelay: contentVisible ? `${400 + idx * 100}ms` : '0ms',
                     transformStyle: 'preserve-3d',

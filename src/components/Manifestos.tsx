@@ -55,7 +55,11 @@ const Manifestos = () => {
 
                   {/* Text */}
                   <div className="flex-1 pt-2 sm:pt-3 md:pt-4">
-                    <p className="font-mono text-base sm:text-lg md:text-xl lg:text-2xl text-foreground leading-relaxed group-hover:text-accent/90 transition-colors duration-300">
+                    <p 
+                      className="manifesto-text font-mono text-base sm:text-lg md:text-xl lg:text-2xl text-foreground leading-relaxed group-hover:text-accent/90 transition-colors duration-300"
+                      data-source="O Verme Passeia"
+                      data-author="Nauiter Master"
+                    >
                       {manifesto}
                     </p>
                   </div>
