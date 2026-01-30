@@ -38,18 +38,22 @@ const Quotes = () => {
       
       {/* Quote Content */}
       <div className="relative z-10 px-4 sm:px-6 max-w-4xl mx-auto text-center w-full">
-        {quotes.map((quote, index) => (
-          <blockquote
-            key={index}
-            className={`font-mono text-xl sm:text-2xl md:text-4xl lg:text-5xl italic text-foreground leading-relaxed transition-all duration-1000 px-4 ${
-              currentQuote === index
-                ? `opacity-100 translate-y-0 ${isVisible ? '' : 'opacity-0 translate-y-12'}`
-                : "opacity-0 absolute translate-y-8"
-            }`}
-          >
-            "{quote}"
-          </blockquote>
-        ))}
+        <div aria-live="polite" aria-atomic="true">
+          {quotes.map((quote, index) => (
+            <blockquote
+              key={index}
+              className={`quote-text font-mono text-xl sm:text-2xl md:text-4xl lg:text-5xl italic text-foreground leading-relaxed transition-all duration-1000 px-4 ${
+                currentQuote === index
+                  ? `opacity-100 translate-y-0 ${isVisible ? '' : 'opacity-0 translate-y-12'}`
+                  : "opacity-0 absolute translate-y-8"
+              }`}
+              data-source="O Verme Passeia"
+              data-author="Nauiter Master"
+            >
+              "{quote}"
+            </blockquote>
+          ))}
+        </div>
         
         {/* Quote Navigation Dots */}
         <div 
