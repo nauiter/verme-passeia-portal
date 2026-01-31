@@ -14,6 +14,7 @@ const Quotes = lazy(() => import("@/components/Quotes"));
 const Reflections = lazy(() => import("@/components/Reflections"));
 const About = lazy(() => import("@/components/About"));
 const Manifestos = lazy(() => import("@/components/Manifestos"));
+const Dossies = lazy(() => import("@/components/Dossies"));
 const Ecos = lazy(() => import("@/components/Ecos"));
 const Community = lazy(() => import("@/components/Community"));
 
@@ -44,6 +45,9 @@ const Index = () => {
           </section>
           <section id="manifestos" aria-label="Manifestos">
             <Manifestos />
+          </section>
+          <section id="dossies" aria-label="Dossiês">
+            <Dossies />
           </section>
           <section id="ecos" aria-label="Ecos">
             <Ecos />
