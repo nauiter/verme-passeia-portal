@@ -24,7 +24,7 @@ const Hero = () => {
       
       {/* Content */}
       <div className="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto w-full">
-        <h1 className="font-sans text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-[0.2em] uppercase mb-8 sm:mb-12 text-foreground min-h-[4rem] sm:min-h-[5rem] md:min-h-[7rem] lg:min-h-[8rem] flex items-center justify-center">
+        <h1 className="hero-title font-sans text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-[0.2em] uppercase mb-8 sm:mb-12 text-foreground min-h-[4rem] sm:min-h-[5rem] md:min-h-[7rem] lg:min-h-[8rem] flex items-center justify-center">
           <span className="inline-block">
             {displayedText}
             <span className={`inline-block w-1 h-[0.8em] bg-accent ml-2 align-middle ${isComplete ? 'animate-pulse' : 'animate-pulse'}`} aria-hidden="true"></span>

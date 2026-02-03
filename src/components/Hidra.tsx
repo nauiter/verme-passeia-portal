@@ -59,23 +59,23 @@ const Hidra = () => {
         <div className={`space-y-8 md:space-y-12 transition-all duration-1000 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
         }`}>
-          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed">
+          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source="O Verme Passeia" data-author="Nauiter Master">
             Os vermes habitam este mundo muito antes dos humanos.
             <br />
             E continuarão aqui depois deles.
           </p>
 
-          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed">
+          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source="O Verme Passeia" data-author="Nauiter Master">
             Porque cada verme que cai
             <br />
             não encerra nada.
           </p>
 
-          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed">
+          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source="O Verme Passeia" data-author="Nauiter Master">
             Ele apenas se multiplica.
           </p>
 
-          <p className="font-mono text-xl sm:text-2xl md:text-3xl lg:text-4xl text-accent italic tracking-widest pt-8 md:pt-12">
+          <p className="font-mono text-xl sm:text-2xl md:text-3xl lg:text-4xl text-accent italic tracking-widest pt-8 md:pt-12" data-source="O Verme Passeia" data-author="Nauiter Master">
             Seja Verme...
           </p>
         </div>
