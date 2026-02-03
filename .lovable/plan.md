@@ -1,120 +1,98 @@
 
 
-## Efeito "Olhar da Hidra" - Quebrando a Quarta Parede
+## Plano de Atualizacao SEO/GEO/Indexacao
 
-### Conceito
+### Resumo das Correcoes
 
-Adicionar um efeito sutil e periódico na imagem de background da Hidra que cria a sensação de que ela está "observando" o usuário. O movimento será automático (não seguirá o mouse) para manter a atmosfera contemplativa.
+Apos revisao completa dos arquivos de SEO, documentacao e indexacao, identifiquei 5 itens que precisam de atualizacao para manter a conformidade com boas praticas de SEO e GEO.
 
-### Tipo de Efeito Proposto
+---
 
-**Parallax Respiratório** - um movimento lento e cíclico que combina:
-- Leve deslocamento vertical (translate Y)
-- Escala sutil (scale)
-- Movimento suave em X periodicamente
+### 1. Corrigir Sitemap XML
 
-O efeito será semelhante a uma "respiração" visual - como se a Hidra estivesse viva e consciente da presença do usuário.
+**Arquivo:** `public/sitemap.xml`
 
-### Especificacoes Tecnicas
+**Problema:** As datas `lastmod` das paginas legais estao com data futura invalida (`2025-12-16`), e a homepage nao reflete atualizacoes recentes.
 
-**Arquivo a modificar:** `src/components/Hidra.tsx`
+**Correcao:**
+- Homepage: atualizar `lastmod` para `2025-02-03` (data atual)
+- Paginas legais (/termos, /privacidade, /cookies): corrigir para `2025-01-01` (data de publicacao real)
 
-### Implementacao
+---
 
-1. **Criar estado para controlar a animação**
-   - Usar `useState` para a fase da animação
-   - Usar `useEffect` com `setInterval` para ciclar entre estados
+### 2. Adicionar Classe hero-title no Hero
 
-2. **Respeitar prefers-reduced-motion**
-   - Usar `usePrefersReducedMotion` do hook existente
-   - Desativar animação completamente se usuário preferir
+**Arquivo:** `src/components/Hero.tsx`
 
-3. **Ciclo de animação (cada 4-5 segundos)**
-   - Fase 1: Posição neutra
-   - Fase 2: Leve movimento para esquerda + scale up sutil
-   - Fase 3: Retorno ao centro
-   - Fase 4: Leve movimento para direita
-   - Fase 5: Retorno à posição neutra
+**Problema:** O schema Speakable no SEO.tsx referencia `.hero-title`, mas o h1 do Hero nao tem essa classe.
 
-4. **Valores do transform (muito sutis)**
-   - translateX: máximo ±0.5%
-   - translateY: máximo ±0.3%
-   - scale: entre 1.0 e 1.02
+**Correcao:**
+- Adicionar classe `hero-title` ao elemento h1 (linha 27)
 
-### Codigo Proposto
-
-```typescript
-// Adicionar imports
-import { useRef, useState, useEffect } from "react";
-import { usePrefersReducedMotion } from "@/hooks/useThrottle";
-
-// Dentro do componente
-const prefersReducedMotion = usePrefersReducedMotion();
-const [phase, setPhase] = useState(0);
-
-useEffect(() => {
-  if (prefersReducedMotion) return;
-  
-  const interval = setInterval(() => {
-    setPhase((prev) => (prev + 1) % 4);
-  }, 4000); // Muda fase a cada 4 segundos
-  
-  return () => clearInterval(interval);
-}, [prefersReducedMotion]);
-
-// Calcular transform baseado na fase
-const getTransform = () => {
-  if (prefersReducedMotion) return {};
-  
-  const transforms = [
-    { transform: 'translate(0%, 0%) scale(1)' },        // Neutro
-    { transform: 'translate(-0.5%, -0.2%) scale(1.015)' }, // Esquerda
-    { transform: 'translate(0%, 0.1%) scale(1.01)' },   // Centro
-    { transform: 'translate(0.5%, -0.1%) scale(1.02)' }, // Direita
-  ];
-  
-  return transforms[phase];
-};
+**Antes:**
+```html
+<h1 className="font-sans text-4xl ...">
 ```
 
-### Aplicacao no LazyBackgroundImage
-
-Passar o transform via prop `style`:
-
-```typescript
-<LazyBackgroundImage
-  src={hidraDeVerme}
-  className="absolute inset-0 bg-cover bg-center opacity-50"
-  style={{
-    ...getTransform(),
-    transition: 'transform 3s cubic-bezier(0.4, 0, 0.2, 1)'
-  }}
-  alt="..."
->
+**Depois:**
+```html
+<h1 className="hero-title font-sans text-4xl ...">
 ```
 
-### Caracteristicas do Efeito
+---
 
-| Aspecto | Valor |
-|---------|-------|
-| Duração de cada fase | 4 segundos |
-| Transição entre fases | 3 segundos (suave) |
-| Movimento máximo X | ±0.5% |
-| Movimento máximo Y | ±0.3% |
-| Scale máximo | 1.02 (2%) |
-| Respeita reduced-motion | Sim |
+### 3. Atualizar dateModified no Article Schema
 
-### Por Que Este Approach
+**Arquivo:** `src/components/SEO.tsx`
 
-- **Sutil**: Os valores são pequenos o suficiente para não distrair
-- **Periódico**: Não depende do mouse, movimento automático
-- **Inquietante**: Cria sensação de "algo vivo" observando
-- **Performático**: Usa apenas CSS transforms (GPU accelerated)
-- **Acessível**: Desativa completamente para prefers-reduced-motion
+**Problema:** O schema Article tem `dateModified: "2025-01-30"` hardcoded.
 
-### Arquivos a Modificar
+**Correcao:**
+- Atualizar para `2025-02-03` (ou idealmente usar a data do ultimo commit/deploy)
 
-| Arquivo | Alteração |
+---
+
+### 4. Adicionar Atributos GEO na Secao Hidra
+
+**Arquivo:** `src/components/Hidra.tsx`
+
+**Problema:** A secao Hidra reformulada nao tem os atributos `data-source` e `data-author` para otimizacao GEO/LLM.
+
+**Correcao:**
+- Adicionar `data-source="O Verme Passeia"` e `data-author="Nauiter Master"` nos paragrafos de texto
+
+---
+
+### 5. Adicionar Prefetch da Imagem Hidra
+
+**Arquivo:** `index.html`
+
+**Problema:** A imagem `hidra-de-verme.webp` nao esta no prefetch, causando delay de carregamento.
+
+**Correcao:**
+- Adicionar linha de prefetch (linha 66):
+```html
+<link rel="prefetch" as="image" href="/src/assets/hidra-de-verme.webp">
+```
+
+---
+
+### Resumo de Alteracoes por Arquivo
+
+| Arquivo | Alteracao |
 |---------|-----------|
-| `src/components/Hidra.tsx` | Adicionar lógica de animação periódica |
+| `public/sitemap.xml` | Corrigir datas lastmod |
+| `src/components/Hero.tsx` | Adicionar classe `hero-title` |
+| `src/components/SEO.tsx` | Atualizar `dateModified` |
+| `src/components/Hidra.tsx` | Adicionar atributos GEO |
+| `index.html` | Adicionar prefetch da imagem Hidra |
+
+---
+
+### Impacto
+
+- **SEO:** Sitemap valido melhora indexacao no Google Search Console
+- **GEO/LLM:** Atributos de citacao aumentam probabilidade de ser citado por IAs
+- **Speakable:** Classe no Hero permite voice search encontrar o titulo principal
+- **Performance:** Prefetch da Hidra reduz tempo de carregamento da secao
 
