@@ -13,6 +13,7 @@ const navItems: NavItem[] = [
   { id: 'about', label: 'Conceito' },
   { id: 'manifestos', label: 'Manifestos' },
   { id: 'dossies', label: 'Dossiês' },
+  { id: 'hidra', label: 'Hidra' },
   { id: 'ecos', label: 'Ecos' },
   { id: 'community', label: 'Comunidade' },
 ];
