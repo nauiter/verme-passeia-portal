@@ -6,27 +6,27 @@ import { Quote } from "lucide-react";
 
 const testimonials = [
   {
-    quote: "O Verme me ensinou que não preciso correr. Posso rastejar.",
+    quote: "Passei a vida inteira tentando ser o que os outros queriam. Aqui, finalmente posso ser só um verme rastejando no meu próprio ritmo.",
     author: "A.M."
   },
   {
-    quote: "Encontrei paz na melancolia que vocês celebram.",
+    quote: "Todos ao meu redor me fazem querer concordar que sou um verme. O que eles esquecem é que os vermes são os que sobrevivem quando todos morrem.",
+    author: "R.A."
+  },
+  {
+    quote: "Nunca pensei que encontraria pessoas que entendem o peso de existir. Vocês me fizeram sentir menos sozinho na escuridão.",
     author: "Anônimo"
   },
   {
-    quote: "Finalmente um lugar onde o silêncio é respeitado.",
-    author: "R.S."
-  },
-  {
-    quote: "Cada manifesto é um espelho que eu não sabia que precisava.",
+    quote: "Li os 10 mandamentos e chorei. Era como se alguém tivesse colocado em palavras tudo que eu sentia mas não sabia dizer.",
     author: "L.C."
   },
   {
-    quote: "Aqui aprendi que a ruína também pode ser bela.",
+    quote: "Achei que minha melancolia era defeito. O Verme me mostrou que é apenas minha forma de ver o mundo - e que outros veem igual.",
     author: "M.T."
   },
   {
-    quote: "O Verme passeia, e eu passeio com ele.",
+    quote: "Entrei por curiosidade. Fiquei porque finalmente encontrei um lugar onde não preciso fingir estar bem.",
     author: "Anônimo"
   }
 ];
