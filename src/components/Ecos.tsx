@@ -92,7 +92,11 @@ const Ecos = () => {
                 <Quote className="w-6 h-6 text-accent/40 mb-4 transition-colors duration-300 group-hover:text-accent/60" />
                 
                 {/* Quote text */}
-                <blockquote className="font-mono text-sm sm:text-base text-white/90 leading-relaxed italic mb-4">
+                <blockquote 
+                  className="font-mono text-sm sm:text-base text-white/90 leading-relaxed italic mb-4"
+                  data-source="O Verme Passeia"
+                  data-testimonial="true"
+                >
                   "{testimonial.quote}"
                 </blockquote>
                 

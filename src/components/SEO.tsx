@@ -51,7 +51,7 @@ const SEO = ({
       "https://www.instagram.com/overmepasseia",
       "https://www.linkedin.com/newsletters/o-verme-passeia-7322594054557388801",
       "https://www.facebook.com/profile.php?id=61581838834536",
-      "https://linktr.ee/overmepasseia"
+      "https://www.reddit.com/r/oVermePasseia"
     ]
   };
 
@@ -128,7 +128,7 @@ const SEO = ({
     "author": {
       "@type": "Person",
       "name": "Nauiter Master",
-      "url": "https://linktr.ee/overmepasseia"
+      "url": "https://nauitermaster.com/pt"
     },
     "publisher": {
       "@type": "Organization",
@@ -139,7 +139,7 @@ const SEO = ({
       }
     },
     "datePublished": "2024-12-01",
-    "dateModified": "2025-02-03",
+    "dateModified": "2025-02-08",
     "mainEntityOfPage": fullUrl,
     "keywords": "poesia existencial, manifesto poético, nihilismo, brutalismo literário, filosofia contemporânea, literatura experimental brasileira",
     "articleSection": "Mandamentos",
@@ -172,7 +172,7 @@ const SEO = ({
         "name": "Onde posso acompanhar O Verme Passeia?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Você pode acompanhar O Verme Passeia nas redes sociais: YouTube, Instagram, Twitter/X, Facebook, LinkedIn Newsletter e Linktree."
+          "text": "Você pode acompanhar O Verme Passeia nas redes sociais: YouTube, Instagram, Twitter/X, Facebook, LinkedIn Newsletter e Reddit."
         }
       }
     ]
