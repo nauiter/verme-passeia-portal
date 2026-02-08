@@ -44,7 +44,7 @@ const Index = () => {
           <section id="about" aria-label="Sobre o projeto">
             <About />
           </section>
-          <section id="manifestos" aria-label="Manifestos">
+          <section id="manifestos" aria-label="Os 10 Mandamentos">
             <Manifestos />
           </section>
           <section id="dossies" aria-label="Dossiês">
