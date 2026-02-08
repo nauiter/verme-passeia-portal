@@ -1,98 +1,130 @@
 
+## Transformar Manifestos em 10 Mandamentos
 
-## Plano de Atualizacao SEO/GEO/Indexacao
+### Conceito
 
-### Resumo das Correcoes
-
-Apos revisao completa dos arquivos de SEO, documentacao e indexacao, identifiquei 5 itens que precisam de atualizacao para manter a conformidade com boas praticas de SEO e GEO.
-
----
-
-### 1. Corrigir Sitemap XML
-
-**Arquivo:** `public/sitemap.xml`
-
-**Problema:** As datas `lastmod` das paginas legais estao com data futura invalida (`2025-12-16`), e a homepage nao reflete atualizacoes recentes.
-
-**Correcao:**
-- Homepage: atualizar `lastmod` para `2025-02-03` (data atual)
-- Paginas legais (/termos, /privacidade, /cookies): corrigir para `2025-01-01` (data de publicacao real)
+Renomear a secao de "Manifestos" para "Mandamentos" e expandir de 5 para 10 itens, criando uma referencia simbolica aos 10 Mandamentos biblicos. Isso adiciona uma camada de profundidade religiosa/existencial a obra.
 
 ---
 
-### 2. Adicionar Classe hero-title no Hero
-
-**Arquivo:** `src/components/Hero.tsx`
-
-**Problema:** O schema Speakable no SEO.tsx referencia `.hero-title`, mas o h1 do Hero nao tem essa classe.
-
-**Correcao:**
-- Adicionar classe `hero-title` ao elemento h1 (linha 27)
-
-**Antes:**
-```html
-<h1 className="font-sans text-4xl ...">
-```
-
-**Depois:**
-```html
-<h1 className="hero-title font-sans text-4xl ...">
-```
-
----
-
-### 3. Atualizar dateModified no Article Schema
-
-**Arquivo:** `src/components/SEO.tsx`
-
-**Problema:** O schema Article tem `dateModified: "2025-01-30"` hardcoded.
-
-**Correcao:**
-- Atualizar para `2025-02-03` (ou idealmente usar a data do ultimo commit/deploy)
-
----
-
-### 4. Adicionar Atributos GEO na Secao Hidra
-
-**Arquivo:** `src/components/Hidra.tsx`
-
-**Problema:** A secao Hidra reformulada nao tem os atributos `data-source` e `data-author` para otimizacao GEO/LLM.
-
-**Correcao:**
-- Adicionar `data-source="O Verme Passeia"` e `data-author="Nauiter Master"` nos paragrafos de texto
-
----
-
-### 5. Adicionar Prefetch da Imagem Hidra
-
-**Arquivo:** `index.html`
-
-**Problema:** A imagem `hidra-de-verme.webp` nao esta no prefetch, causando delay de carregamento.
-
-**Correcao:**
-- Adicionar linha de prefetch (linha 66):
-```html
-<link rel="prefetch" as="image" href="/src/assets/hidra-de-verme.webp">
-```
-
----
-
-### Resumo de Alteracoes por Arquivo
+### Arquivos a Modificar
 
 | Arquivo | Alteracao |
 |---------|-----------|
-| `public/sitemap.xml` | Corrigir datas lastmod |
-| `src/components/Hero.tsx` | Adicionar classe `hero-title` |
-| `src/components/SEO.tsx` | Atualizar `dateModified` |
-| `src/components/Hidra.tsx` | Adicionar atributos GEO |
-| `index.html` | Adicionar prefetch da imagem Hidra |
+| `src/components/Manifestos.tsx` | Renomear componente, expandir para 10 mandamentos |
+| `src/components/AnchorNavigation.tsx` | Atualizar label do menu |
+| `src/pages/Index.tsx` | Atualizar aria-label e import |
+| `src/components/SEO.tsx` | Atualizar schemas SEO com 10 mandamentos |
+| `src/components/Dossies.tsx` | Atualizar referencia textual |
+| `src/components/Ecos.tsx` | Atualizar referencia textual |
 
 ---
 
-### Impacto
+### Novos 10 Mandamentos Propostos
 
-- **SEO:** Sitemap valido melhora indexacao no Google Search Console
-- **GEO/LLM:** Atributos de citacao aumentam probabilidade de ser citado por IAs
-- **Speakable:** Classe no Hero permite voice search encontrar o titulo principal
-- **Performance:** Prefetch da Hidra reduz tempo de carregamento da secao
+Mantendo os 5 originais e adicionando 5 novos no mesmo estilo filosofico-existencial:
 
+| # | Mandamento |
+|---|------------|
+| 01 | Nao ha grandeza no espetaculo. Ha apenas verdade no silencio. |
+| 02 | O concreto nao mente. Ele envelhece, racha, desmorona e ainda assim permanece. |
+| 03 | Rastejamos nao por fraqueza, mas por escolha. O chao conhece mais segredos que o ceu. |
+| 04 | A beleza nao precisa ser vista para existir. Ela sobrevive melhor assim. |
+| 05 | O Verme nao busca redencao. Ele aceita o peso de existir sem proposito. |
+| 06 | Nao ha pressa no rastejar. O destino chega para quem espera e para quem corre. |
+| 07 | A solidao nao e ausencia. E a presenca mais honesta que existe. |
+| 08 | Nao confie na luz que ilumina demais. O que brilha, cega. |
+| 09 | O silencio nao e vazio. E o unico lugar onde a verdade respira. |
+| 10 | Ser Verme nao e destino. E escolha. E a unica liberdade que resta. |
+
+*Nota: Voce pode ajustar ou fornecer seus proprios 5 mandamentos adicionais.*
+
+---
+
+### Detalhes Tecnicos
+
+#### 1. Renomear Componente (src/components/Manifestos.tsx)
+
+**Alteracoes:**
+- Renomear variavel `manifestos` para `mandamentos`
+- Atualizar titulo h2 de "Manifestos" para "Mandamentos"
+- Atualizar aria-label para "Os 10 Mandamentos do Verme"
+- Expandir array de 5 para 10 itens
+- Atualizar texto do footer para referenciar mandamentos
+- Manter classe CSS `.manifesto-text` ou renomear para `.mandamento-text`
+
+**Impacto visual:**
+- A secao ficara mais longa verticalmente (dobro de itens)
+- O delay de animacao sera ajustado para nao demorar demais (10 * 150ms = 1.5s total)
+
+#### 2. Atualizar Navegacao (src/components/AnchorNavigation.tsx)
+
+```text
+Antes:  { id: 'manifestos', label: 'Manifestos' }
+Depois: { id: 'manifestos', label: 'Mandamentos' }
+```
+
+*Nota: O id permanece `manifestos` para evitar quebrar links existentes*
+
+#### 3. Atualizar Index (src/pages/Index.tsx)
+
+```text
+Antes:  aria-label="Manifestos"
+Depois: aria-label="Os 10 Mandamentos"
+```
+
+#### 4. Atualizar SEO (src/components/SEO.tsx)
+
+**Alteracoes no schema ItemList:**
+- Renomear de "Os 5 Manifestos" para "Os 10 Mandamentos do Verme"
+- Expandir array para 10 itens
+- Atualizar `name` de cada item para "Mandamento X"
+
+**Alteracoes no Speakable:**
+- Atualizar cssSelector de `.manifesto-text` para `.mandamento-text` (se renomear)
+
+**Outras referencias:**
+- articleSection: "Mandamentos"
+- Manter referencias genericas a "manifesto poetico-existencial" pois descrevem a obra, nao a secao
+
+#### 5. Atualizar Referencias Textuais
+
+**src/components/Dossies.tsx (linha 189):**
+```text
+Antes:  "Documentos que se aprofundam onde os manifestos apenas tocam"
+Depois: "Documentos que se aprofundam onde os mandamentos apenas tocam"
+```
+
+**src/components/Ecos.tsx:**
+- Manter a citacao original pois e um depoimento de usuario
+- Nao alterar para preservar autenticidade
+
+---
+
+### Consideracoes de SEO
+
+- O sitemap nao precisa de alteracao (nao lista secoes internas)
+- O schema ItemList sera atualizado automaticamente
+- A mudanca de "manifestos" para "mandamentos" pode impactar rankings existentes
+- Recomendo manter alguns termos "manifesto" nas keywords para transicao gradual
+
+---
+
+### Resumo de Impacto
+
+| Aspecto | Antes | Depois |
+|---------|-------|--------|
+| Numero de itens | 5 | 10 |
+| Titulo da secao | Manifestos | Mandamentos |
+| Referencia biblica | Nenhuma | 10 Mandamentos |
+| Tempo animacao total | ~750ms | ~1.5s |
+| Altura da secao | ~1 tela | ~2 telas |
+
+---
+
+### Proximos Passos
+
+Apos aprovacao, irei:
+1. Atualizar o componente principal com os 10 mandamentos
+2. Sincronizar todas as referencias no projeto
+3. Atualizar schemas SEO para refletir a mudanca
