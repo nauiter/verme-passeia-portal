@@ -75,27 +75,32 @@ const SEO = ({
     "keywords": "poesia existencial, nihilismo, brutalismo literário, manifesto poético"
   };
 
-  // Manifestos content for SEO (used in ItemList and Speakable)
-  const manifestos = [
+  // Mandamentos content for SEO (used in ItemList and Speakable)
+  const mandamentos = [
     "Não há grandeza no espetáculo. Há apenas verdade no silêncio.",
     "O concreto não mente. Ele envelhece, racha, desmorona e ainda assim permanece.",
     "Rastejamos não por fraqueza, mas por escolha. O chão conhece mais segredos que o céu.",
     "A beleza não precisa ser vista para existir. Ela sobrevive melhor assim.",
     "O Verme não busca redenção. Ele aceita o peso de existir sem propósito.",
+    "Não há pressa no rastejar. O destino chega para quem espera e para quem corre.",
+    "A solidão não é ausência. É a presença mais honesta que existe.",
+    "Não confie na luz que ilumina demais. O que brilha, cega.",
+    "O silêncio não é vazio. É o único lugar onde a verdade respira.",
+    "Ser Verme não é destino. É escolha. É a única liberdade que resta.",
   ];
 
-  // ItemList Schema for Manifestos - better rich snippets
+  // ItemList Schema for Mandamentos - better rich snippets
   const itemListSchema = path === "/" ? {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Os 5 Manifestos de O Verme Passeia",
+    "name": "Os 10 Mandamentos do Verme",
     "description": "Declarações filosóficas sobre existência, silêncio e sobrevivência",
-    "numberOfItems": manifestos.length,
-    "itemListElement": manifestos.map((manifesto, index) => ({
+    "numberOfItems": mandamentos.length,
+    "itemListElement": mandamentos.map((mandamento, index) => ({
       "@type": "ListItem",
       "position": index + 1,
-      "name": `Manifesto ${index + 1}`,
-      "description": manifesto
+      "name": `Mandamento ${index + 1}`,
+      "description": mandamento
     }))
   } : null;
 
@@ -108,7 +113,7 @@ const SEO = ({
       "cssSelector": [
         ".hero-title",
         ".quote-text",
-        ".manifesto-text"
+        ".mandamento-text"
       ]
     },
     "url": fullUrl
@@ -137,7 +142,7 @@ const SEO = ({
     "dateModified": "2025-02-03",
     "mainEntityOfPage": fullUrl,
     "keywords": "poesia existencial, manifesto poético, nihilismo, brutalismo literário, filosofia contemporânea, literatura experimental brasileira",
-    "articleSection": "Manifestos",
+    "articleSection": "Mandamentos",
     "inLanguage": "pt-BR",
     "contentRating": "general"
   } : null;

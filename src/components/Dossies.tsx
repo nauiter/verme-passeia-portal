@@ -186,7 +186,7 @@ const Dossies = () => {
               contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
             }`}
           >
-            Documentos que se aprofundam onde os manifestos apenas tocam
+            Documentos que se aprofundam onde os mandamentos apenas tocam
           </p>
         </div>
       </div>

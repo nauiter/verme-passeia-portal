@@ -11,7 +11,7 @@ const navItems: NavItem[] = [
   { id: 'quotes', label: 'Citações' },
   { id: 'reflections', label: 'Reflexões' },
   { id: 'about', label: 'Conceito' },
-  { id: 'manifestos', label: 'Manifestos' },
+  { id: 'manifestos', label: 'Mandamentos' },
   { id: 'dossies', label: 'Dossiês' },
   { id: 'hidra', label: 'Hidra' },
   { id: 'ecos', label: 'Ecos' },
