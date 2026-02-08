@@ -1,130 +1,69 @@
 
-## Transformar Manifestos em 10 Mandamentos
 
-### Conceito
+## Expandir Depoimentos com Foco em Pertencimento
 
-Renomear a secao de "Manifestos" para "Mandamentos" e expandir de 5 para 10 itens, criando uma referencia simbolica aos 10 Mandamentos biblicos. Isso adiciona uma camada de profundidade religiosa/existencial a obra.
+### Objetivo
 
----
-
-### Arquivos a Modificar
-
-| Arquivo | Alteracao |
-|---------|-----------|
-| `src/components/Manifestos.tsx` | Renomear componente, expandir para 10 mandamentos |
-| `src/components/AnchorNavigation.tsx` | Atualizar label do menu |
-| `src/pages/Index.tsx` | Atualizar aria-label e import |
-| `src/components/SEO.tsx` | Atualizar schemas SEO com 10 mandamentos |
-| `src/components/Dossies.tsx` | Atualizar referencia textual |
-| `src/components/Ecos.tsx` | Atualizar referencia textual |
+Reescrever os depoimentos genericos para transmitir autenticidade e o sentimento de "encontrei um lugar para pertencer" - criando identificacao emocional que incentive novos visitantes a se juntarem a comunidade.
 
 ---
 
-### Novos 10 Mandamentos Propostos
+### Depoimentos Atuais vs Novos
 
-Mantendo os 5 originais e adicionando 5 novos no mesmo estilo filosofico-existencial:
+| # | Atual | Novo (Foco em Pertencimento) |
+|---|-------|------------------------------|
+| 1 | "O Verme me ensinou que não preciso correr. Posso rastejar." | "Passei a vida inteira tentando ser o que os outros queriam. Aqui, finalmente posso ser só um verme rastejando no meu próprio ritmo." |
+| 2 | "Encontrei paz na melancolia que vocês celebram." | **"Todos ao meu redor me fazem querer concordar que sou um verme. O que eles esquecem é que os vermes são os que sobrevivem quando todos morrem."** *(R.A. - depoimento real)* |
+| 3 | "Finalmente um lugar onde o silêncio é respeitado." | "Nunca pensei que encontraria pessoas que entendem o peso de existir. Vocês me fizeram sentir menos sozinho na escuridão." |
+| 4 | "Cada manifesto é um espelho que eu não sabia que precisava." | "Li os 10 mandamentos e chorei. Era como se alguém tivesse colocado em palavras tudo que eu sentia mas não sabia dizer." |
+| 5 | "Aqui aprendi que a ruína também pode ser bela." | "Achei que minha melancolia era defeito. O Verme me mostrou que é apenas minha forma de ver o mundo - e que outros veem igual." |
+| 6 | "O Verme passeia, e eu passeio com ele." | "Entrei por curiosidade. Fiquei porque finalmente encontrei um lugar onde não preciso fingir estar bem." |
 
-| # | Mandamento |
-|---|------------|
-| 01 | Nao ha grandeza no espetaculo. Ha apenas verdade no silencio. |
-| 02 | O concreto nao mente. Ele envelhece, racha, desmorona e ainda assim permanece. |
-| 03 | Rastejamos nao por fraqueza, mas por escolha. O chao conhece mais segredos que o ceu. |
-| 04 | A beleza nao precisa ser vista para existir. Ela sobrevive melhor assim. |
-| 05 | O Verme nao busca redencao. Ele aceita o peso de existir sem proposito. |
-| 06 | Nao ha pressa no rastejar. O destino chega para quem espera e para quem corre. |
-| 07 | A solidao nao e ausencia. E a presenca mais honesta que existe. |
-| 08 | Nao confie na luz que ilumina demais. O que brilha, cega. |
-| 09 | O silencio nao e vazio. E o unico lugar onde a verdade respira. |
-| 10 | Ser Verme nao e destino. E escolha. E a unica liberdade que resta. |
+---
 
-*Nota: Voce pode ajustar ou fornecer seus proprios 5 mandamentos adicionais.*
+### Caracteristicas dos Novos Depoimentos
+
+1. **Pessoalidade**: Escritos em primeira pessoa, como historias reais
+2. **Vulnerabilidade**: Admitem dificuldades e momentos de fraqueza
+3. **Transformacao**: Mostram antes/depois (isolamento → pertencimento)
+4. **Especificidade**: Referenciam elementos do site (mandamentos, comunidade)
+5. **Call-to-action implicito**: Sugerem que o leitor pode ter a mesma experiencia
 
 ---
 
 ### Detalhes Tecnicos
 
-#### 1. Renomear Componente (src/components/Manifestos.tsx)
+**Arquivo:** `src/components/Ecos.tsx`
 
 **Alteracoes:**
-- Renomear variavel `manifestos` para `mandamentos`
-- Atualizar titulo h2 de "Manifestos" para "Mandamentos"
-- Atualizar aria-label para "Os 10 Mandamentos do Verme"
-- Expandir array de 5 para 10 itens
-- Atualizar texto do footer para referenciar mandamentos
-- Manter classe CSS `.manifesto-text` ou renomear para `.mandamento-text`
-
-**Impacto visual:**
-- A secao ficara mais longa verticalmente (dobro de itens)
-- O delay de animacao sera ajustado para nao demorar demais (10 * 150ms = 1.5s total)
-
-#### 2. Atualizar Navegacao (src/components/AnchorNavigation.tsx)
-
-```text
-Antes:  { id: 'manifestos', label: 'Manifestos' }
-Depois: { id: 'manifestos', label: 'Mandamentos' }
-```
-
-*Nota: O id permanece `manifestos` para evitar quebrar links existentes*
-
-#### 3. Atualizar Index (src/pages/Index.tsx)
-
-```text
-Antes:  aria-label="Manifestos"
-Depois: aria-label="Os 10 Mandamentos"
-```
-
-#### 4. Atualizar SEO (src/components/SEO.tsx)
-
-**Alteracoes no schema ItemList:**
-- Renomear de "Os 5 Manifestos" para "Os 10 Mandamentos do Verme"
-- Expandir array para 10 itens
-- Atualizar `name` de cada item para "Mandamento X"
-
-**Alteracoes no Speakable:**
-- Atualizar cssSelector de `.manifesto-text` para `.mandamento-text` (se renomear)
-
-**Outras referencias:**
-- articleSection: "Mandamentos"
-- Manter referencias genericas a "manifesto poetico-existencial" pois descrevem a obra, nao a secao
-
-#### 5. Atualizar Referencias Textuais
-
-**src/components/Dossies.tsx (linha 189):**
-```text
-Antes:  "Documentos que se aprofundam onde os manifestos apenas tocam"
-Depois: "Documentos que se aprofundam onde os mandamentos apenas tocam"
-```
-
-**src/components/Ecos.tsx:**
-- Manter a citacao original pois e um depoimento de usuario
-- Nao alterar para preservar autenticidade
+- Substituir array `testimonials` com 6 novos depoimentos
+- Adicionar depoimento real do R.A. na posicao 2 (destaque)
+- Atualizar referencia de "manifesto" para "mandamentos" onde aplicavel
+- Manter estrutura de autores com iniciais (A.M., R.A., R.S., L.C., M.T., Anonimo)
 
 ---
 
-### Consideracoes de SEO
+### Tom Emocional
 
-- O sitemap nao precisa de alteracao (nao lista secoes internas)
-- O schema ItemList sera atualizado automaticamente
-- A mudanca de "manifestos" para "mandamentos" pode impactar rankings existentes
-- Recomendo manter alguns termos "manifesto" nas keywords para transicao gradual
+Os novos depoimentos seguem uma jornada:
+
+1. **Descoberta**: "Passei a vida tentando ser..."
+2. **Identificacao**: "Todos ao meu redor me fazem..." (R.A.)
+3. **Conexao**: "Nunca pensei que encontraria..."
+4. **Revelacao**: "Li os mandamentos e chorei..."
+5. **Aceitacao**: "Achei que minha melancolia era defeito..."
+6. **Pertencimento**: "Entrei por curiosidade. Fiquei porque..."
+
+Esta progressao narrativa guia o leitor pela mesma jornada emocional.
 
 ---
 
-### Resumo de Impacto
+### Impacto Esperado
 
 | Aspecto | Antes | Depois |
 |---------|-------|--------|
-| Numero de itens | 5 | 10 |
-| Titulo da secao | Manifestos | Mandamentos |
-| Referencia biblica | Nenhuma | 10 Mandamentos |
-| Tempo animacao total | ~750ms | ~1.5s |
-| Altura da secao | ~1 tela | ~2 telas |
+| Tom | Filosofico/abstrato | Pessoal/vulneravel |
+| Extensao media | 8-12 palavras | 20-35 palavras |
+| Foco | Reflexao individual | Comunidade/pertencimento |
+| Conversao | Passiva | Ativa (incentiva participacao) |
 
----
-
-### Proximos Passos
-
-Apos aprovacao, irei:
-1. Atualizar o componente principal com os 10 mandamentos
-2. Sincronizar todas as referencias no projeto
-3. Atualizar schemas SEO para refletir a mudanca
