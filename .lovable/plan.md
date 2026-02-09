@@ -1,45 +1,66 @@
-# O Verme Passeia - Documentação do Projeto
 
-## Visão Geral
-Landing page para o manifesto poético-existencial "O Verme Passeia" por Nauiter Master.
 
-## Estrutura das Seções
+## Analise de Consistencia + Remocao de Travessoes e Hifens Soltos
 
-1. **Hero** - Entrada visual com título animado
-2. **Quotes** - Citações rotativas com parallax
-3. **Reflections** - Micro-textos poéticos
-4. **About** - Conceito filosófico
-5. **Mandamentos** - Os 10 Mandamentos do Verme
-6. **Dossiês** - Relatórios e análises externas
-7. **Hidra** - Manifesto visual com efeito de respiração
-8. **Ecos** - Depoimentos da comunidade (foco em pertencimento)
-9. **Não Existe Entrada** - Manifesto + 5 pilares do Verme
-10. **Community** - Redes sociais e CTA de parceria
+### Contradicao Encontrada: Ecos vs Nao Existe Entrada
 
-## Redes Sociais Ativas
+| Secao | O que diz |
+|-------|-----------|
+| **Nao Existe Entrada** | "Nao oferece pertencimento como recompensa" / "Nao existem membros" |
+| **Ecos** (depoimento 3) | "Nunca pensei que **encontraria pessoas** que entendem..." |
+| **Ecos** (depoimento 6) | "**Entrei** por curiosidade. **Fiquei** porque **encontrei um lugar**..." |
 
-- YouTube: @overmepasseia
-- Twitter/X: @overmepasseia
-- Instagram: @overmepasseia
-- Facebook: O Verme Passeia
-- LinkedIn: Newsletter
-- Reddit: r/oVermePasseia (comunidade)
+Depoimentos 3 e 6 sugerem adesao e pertencimento, contradizendo o manifesto.
 
-## Padrões de Código
+### Correcoes de Consistencia
 
-### GEO/SEO
-- Usar `data-source="O Verme Passeia"` em citações
-- Usar `data-author="Nauiter Master"` em conteúdo original
-- Classes CSS para Speakable: .hero-title, .quote-text, .mandamento-text
+| # | Texto atual | Texto proposto |
+|---|-------------|----------------|
+| Depoimento 3 | "Nunca pensei que encontraria pessoas que entendem o peso de existir. Voces me fizeram sentir menos sozinho na escuridao." | "Nunca pensei que existissem outros que entendem o peso de existir. Saber disso me fez sentir menos sozinho na escuridao." |
+| Depoimento 6 | "Entrei por curiosidade. Fiquei porque finalmente encontrei um lugar onde nao preciso fingir estar bem." | "Cheguei por acaso. Reconheci algo que ja sentia. Aqui nao preciso fingir estar bem." |
 
-### Acessibilidade
-- Skip link para navegação por teclado
-- aria-labels em todas as seções
-- focus-visible em elementos interativos
+---
 
-## Domínio
-- Produção: https://overmepasseia.com.br
-- Preview: https://overmepasseia.lovable.app
+### Remocao de Travessoes (—) e Hifens Soltos ( - )
 
-## Última Atualização
-2025-02-09
+Criterio: remover todo hifen ou travessao usado como separador de ideias. Manter apenas em palavras compostas (ex: "backdrop-blur").
+
+| Arquivo | Linha | Atual | Proposto |
+|---------|-------|-------|----------|
+| **NaoExisteEntrada.tsx** | 10 | "ele e **—** frio, indiferente **—** e entender" | "ele e, frio, indiferente, e entender" |
+| **NaoExisteEntrada.tsx** | 55 | alt="...brutalista **—** nao existe entrada" | alt="...brutalista, nao existe entrada" |
+| **NaoExisteEntrada.tsx** | 62 | `{/* Part 1 — Manifesto */}` | `{/* Part 1: Manifesto */}` |
+| **NaoExisteEntrada.tsx** | 110 | `{/* Part 2 — Pilares */}` | `{/* Part 2: Pilares */}` |
+| **Ecos.tsx** | 25 | "ver o mundo **-** e que outros veem igual" | "ver o mundo, e que outros veem igual" |
+| **Ecos.tsx** | 105 | `— {testimonial.author}` | `{testimonial.author}` (sem prefixo) |
+
+---
+
+### Consistencia Ideologica Geral (sem problemas)
+
+| Secao | Mensagem central | Conflito? |
+|-------|-----------------|-----------|
+| Hero | Manifesto sobre isolamento e sobrevivencia silenciosa | Nao |
+| Quotes | Beleza no invisivel, silencio, rastejo | Nao |
+| Reflections | Solidao, lucidez, rastejo sem destino | Nao |
+| About | Refugio de melancolia, procura sentido (nao luz) | Nao |
+| Mandamentos | 10 leis sobre silencio, rastejo, escolha | Nao |
+| Dossies | Analises sobre o concreto da existencia | Nao |
+| Hidra | Multiplicacao, continuidade, "Seja Verme" | Nao |
+| Ecos | Depoimentos (2 correcoes propostas acima) | **Sim, corrigido** |
+| Nao Existe Entrada | Nao ha entrada, reconhecimento individual | Nao |
+| Community | Acompanhe os rastros, parceria | Nao |
+
+A repeticao tematica entre Reflections (Lucidez) e NaoExisteEntrada (Pilar 1) e intencional e funciona como eco entre secoes.
+
+---
+
+### Resumo
+
+| Arquivo | Alteracoes |
+|---------|------------|
+| `src/components/Ecos.tsx` | Ajustar depoimentos 3 e 6 + remover hifen do depoimento 5 + remover travessao do autor |
+| `src/components/NaoExisteEntrada.tsx` | Remover 2 travessoes no texto + 1 no alt + 2 em comentarios |
+
+Total: 2 arquivos, 8 alteracoes pontuais.
+
