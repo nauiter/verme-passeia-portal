@@ -7,7 +7,7 @@ const pilares = [
   {
     titulo: "Aceitação e Lucidez",
     texto:
-      "Ver o mundo como ele é — frio, indiferente — e entender que essa percepção não é desesperança, mas liberdade.",
+      "Ver o mundo como ele é, frio, indiferente, e entender que essa percepção não é desesperança, mas liberdade.",
   },
   {
     titulo: "O Ato de Rastejar",
@@ -52,14 +52,14 @@ const NaoExisteEntrada = () => {
       <LazyBackgroundImage
         src={metroStation}
         className="absolute inset-0 bg-cover bg-center opacity-20"
-        alt="Estação de metrô brutalista — não existe entrada"
+        alt="Estação de metrô brutalista, não existe entrada"
       >
         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/80 to-card/40" />
       </LazyBackgroundImage>
 
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto w-full">
-        {/* Part 1 — Manifesto */}
+        {/* Part 1: Manifesto */}
         <div
           className={`space-y-8 transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
@@ -107,7 +107,7 @@ const NaoExisteEntrada = () => {
           <div className="w-24 h-px bg-accent" />
         </div>
 
-        {/* Part 2 — Pilares */}
+        {/* Part 2: Pilares */}
         <div
           className={`transition-all duration-1000 delay-500 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
