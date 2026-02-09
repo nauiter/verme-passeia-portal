@@ -14,7 +14,7 @@ const testimonials = [
     author: "R.A."
   },
   {
-    quote: "Nunca pensei que encontraria pessoas que entendem o peso de existir. Vocês me fizeram sentir menos sozinho na escuridão.",
+    quote: "Nunca pensei que existissem outros que entendem o peso de existir. Saber disso me fez sentir menos sozinho na escuridão.",
     author: "Anônimo"
   },
   {
@@ -22,11 +22,11 @@ const testimonials = [
     author: "L.C."
   },
   {
-    quote: "Achei que minha melancolia era defeito. O Verme me mostrou que é apenas minha forma de ver o mundo - e que outros veem igual.",
+    quote: "Achei que minha melancolia era defeito. O Verme me mostrou que é apenas minha forma de ver o mundo, e que outros veem igual.",
     author: "M.T."
   },
   {
-    quote: "Entrei por curiosidade. Fiquei porque finalmente encontrei um lugar onde não preciso fingir estar bem.",
+    quote: "Cheguei por acaso. Reconheci algo que já sentia. Aqui não preciso fingir estar bem.",
     author: "Anônimo"
   }
 ];
@@ -102,7 +102,7 @@ const Ecos = () => {
                 
                 {/* Author */}
                 <cite className="font-mono text-xs text-accent not-italic tracking-wider">
-                  — {testimonial.author}
+                  {testimonial.author}
                 </cite>
               </div>
             ))}
