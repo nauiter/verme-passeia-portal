@@ -17,6 +17,7 @@ const Manifestos = lazy(() => import("@/components/Manifestos"));
 const Dossies = lazy(() => import("@/components/Dossies"));
 const Hidra = lazy(() => import("@/components/Hidra"));
 const Ecos = lazy(() => import("@/components/Ecos"));
+const NaoExisteEntrada = lazy(() => import("@/components/NaoExisteEntrada"));
 const Community = lazy(() => import("@/components/Community"));
 
 const Index = () => {
@@ -55,6 +56,9 @@ const Index = () => {
           </section>
           <section id="ecos" aria-label="Ecos">
             <Ecos />
+          </section>
+          <section id="nao-existe-entrada" aria-label="Não Existe Entrada">
+            <NaoExisteEntrada />
           </section>
           <section id="community" aria-label="Comunidade">
             <Community />

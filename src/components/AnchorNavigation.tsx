@@ -15,6 +15,7 @@ const navItems: NavItem[] = [
   { id: 'dossies', label: 'Dossiês' },
   { id: 'hidra', label: 'Hidra' },
   { id: 'ecos', label: 'Ecos' },
+  { id: 'nao-existe-entrada', label: 'Entrada' },
   { id: 'community', label: 'Comunidade' },
 ];
 
