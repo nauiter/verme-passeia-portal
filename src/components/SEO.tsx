@@ -139,7 +139,7 @@ const SEO = ({
       }
     },
     "datePublished": "2024-12-01",
-    "dateModified": "2025-02-08",
+    "dateModified": "2025-02-09",
     "mainEntityOfPage": fullUrl,
     "keywords": "poesia existencial, manifesto poético, nihilismo, brutalismo literário, filosofia contemporânea, literatura experimental brasileira",
     "articleSection": "Mandamentos",
