@@ -9,7 +9,7 @@ const Hero = () => {
   });
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-6" aria-label="Seção principal - O Verme Passeia">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-6" aria-label="Seção principal, O Verme Passeia">
       {/* Background Image */}
       <div className="absolute inset-0">
         <img 
