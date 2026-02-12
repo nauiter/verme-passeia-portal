@@ -18,14 +18,14 @@ const dossies: Dossie[] = [
     date: "2025"
   },
   {
-    title: "[CLASSIFICADO]",
-    description: "Documento em preparação. Conteúdo restrito até liberação oficial.",
-    isClassified: true,
-    date: "EM BREVE"
+    title: "É Melhor Ser Cachorro do Que Filho de Pobre no Brasil",
+    description: "Desumanização seletiva e comoção calculada: como o Brasil escolhe quem merece empatia.",
+    url: "https://economia-da-dor.lovable.app/",
+    date: "2026"
   },
   {
     title: "[CLASSIFICADO]",
-    description: "Informações sensíveis. Aguardando autorização para divulgação.",
+    description: "Documento em preparação. Conteúdo restrito até liberação oficial.",
     isClassified: true,
     date: "EM BREVE"
   }
