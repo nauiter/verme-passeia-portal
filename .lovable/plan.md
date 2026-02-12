@@ -1,36 +1,35 @@
 
 
-## Analise Final de Consistencia: Resultado
+## Novo Dossiê: "É Melhor Ser Cachorro do Que Filho de Pobre no Brasil"
 
-### Status Ideologico por Secao
+### Alteração
 
-| Secao | Mensagem | Consistente? |
-|-------|----------|-------------|
-| Hero | Manifesto: isolamento, sobrevivencia silenciosa, rastejo | OK |
-| Quotes | Beleza no invisivel, silencio, continuidade | OK |
-| Reflections | Solidao, lucidez, rastejo sem destino | OK |
-| About | Refugio de melancolia, busca por sentido (nao por luz) | OK |
-| Mandamentos | 10 leis: silencio, rastejo, escolha individual | OK |
-| Dossies | Analises sobre o concreto da existencia | OK |
-| Hidra | Multiplicacao, continuidade, "Seja Verme" | OK |
-| Ecos | Depoimentos de reconhecimento individual (ja corrigidos) | OK |
-| Nao Existe Entrada | Nao ha entrada, pertencimento ou hierarquia | OK |
-| Community | "Acompanhe os rastros" (observacional, sem adesao) | OK |
+Adicionar o novo dossiê como segundo item na lista, mantendo um card `[CLASSIFICADO]` ao final para manter a expectativa de conteúdo futuro.
 
-Nenhuma contradição ideologica restante.
+### Resultado no array `dossies`
 
-### Unico Ajuste Pendente
+| # | Título | Tipo | Data |
+|---|--------|------|------|
+| 1 | Crise Nacional e a Era da Gerontocracia | Ativo | 2025 |
+| 2 | **É Melhor Ser Cachorro do Que Filho de Pobre no Brasil** | **Ativo (novo)** | **2026** |
+| 3 | [CLASSIFICADO] | Classificado | EM BREVE |
 
-| Arquivo | Atual | Proposto |
-|---------|-------|----------|
-| `src/components/Hero.tsx` (linha 12) | `aria-label="Seção principal - O Verme Passeia"` | `aria-label="Seção principal, O Verme Passeia"` |
+O terceiro card classificado será removido para manter o grid equilibrado (3 cards).
 
-Este e o ultimo hifen solto fora de palavras compostas em todo o conteudo do site.
+### Detalhes técnicos
 
-### Resumo
+**Arquivo:** `src/components/Dossies.tsx` (linhas 13-32)
 
-- 0 travessoes (—) restantes
-- 1 hifen solto restante (Hero.tsx, aria-label)
-- 0 contradicoes ideologicas
-- Projeto pronto para deploy apos este unico ajuste
+Novo item a inserir na posição 2 do array:
+
+```typescript
+{
+  title: "É Melhor Ser Cachorro do Que Filho de Pobre no Brasil",
+  description: "Desumanização seletiva e comoção calculada: como o Brasil escolhe quem merece empatia.",
+  url: "https://economia-da-dor.lovable.app/",
+  date: "2026"
+}
+```
+
+Um dos dois cards `[CLASSIFICADO]` será removido para manter 3 cards no grid.
 
