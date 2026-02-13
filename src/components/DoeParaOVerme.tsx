@@ -34,7 +34,7 @@ const DoeParaOVerme = () => {
               </div>
 
               <p className="font-mono text-sm sm:text-base text-white/70">
-                Ajude a levar a palavra do Verme.
+                Juntos somos mais fortes.
               </p>
 
               <p className="font-mono text-xs text-white/40">
