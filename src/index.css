@@ -146,6 +146,11 @@ All colors MUST be HSL.
   }
 }
 
+@keyframes gentlePulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
 /* Acessibilidade: prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
