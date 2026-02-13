@@ -1,49 +1,27 @@
 
 
-## Nova Secao: "Doe para o Verme"
+## Redesign da Secao "Doe para o Verme"
 
-### Posicionamento
+### Problema
+A secao atual ocupa muito espaco vertical com tudo centralizado em coluna. O QR Code esta grande demais.
 
-Inserida entre a secao Community e o Footer, como um encerramento silencioso e emocional.
+### Solucao
 
-### Estrutura Visual
+Reestruturar o layout do componente `DoeParaOVerme.tsx`:
 
-Layout minimalista e centralizado:
+**Desktop (md+):** Layout lado a lado com flexbox
+- Esquerda: titulo, linha accent, subtexto, email e link
+- Direita: QR Code (tamanho menor, ~40x40 / w-40 h-40)
+- Texto alinhado a esquerda
+- Padding vertical reduzido (py-16 md:py-20 em vez de py-24 md:py-32)
 
-1. Headline: "Doe para o Verme" (uppercase, tracking wide)
-2. Linha decorativa (accent)
-3. Texto de suporte: "Leve a palavra do Verme. Sustente a caminhada."
-4. QR Code do Pix (imagem enviada pelo usuario)
-5. Chave Pix exibida discretamente: overmepasseia@gmail.com
-6. Link clicavel para o pagamento Nubank
+**Mobile (<md):** Layout em cascata (coluna), tudo centralizado como esta hoje, mas com QR Code menor (w-40 h-40)
 
-Tom visual: fundo escuro, sem cores vibrantes, sem CTA agressivo. Funciona como um momento de pausa antes do footer.
-
-### Arquivos Envolvidos
-
-| Arquivo | Acao |
-|---------|------|
-| `src/assets/pix-qrcode.webp` | Copiar a imagem do QR Code enviada pelo usuario |
-| `src/components/DoeParaOVerme.tsx` | Novo componente com a secao de doacao |
-| `src/pages/Index.tsx` | Lazy load do novo componente, posicionado apos Community e antes do Footer |
-
-### Detalhes Tecnicos
-
-**Componente `DoeParaOVerme.tsx`:**
-- Utiliza `useScrollAnimation` para fade-in ao entrar na viewport (padrao do projeto)
-- QR Code importado como asset ES6 (`import qrcode from "@/assets/pix-qrcode.webp"`)
-- Link do Nubank como ancora discreta abaixo do QR Code
-- Chave Pix exibida em texto `font-mono` com opacidade reduzida
-- Sem background image, apenas `bg-background` solido para contraste com a secao anterior
-- Separador `accent` de 24px centralizado
-
-**Copy final:**
-- Headline: "Doe para o Verme"
-- Subtexto: "Leve a palavra do Verme. Sustente a caminhada."
-- Label do link: "Fazer doacao via Pix" (discreto, sem icone chamativo)
-- Nenhum uso de "ajuda", "caridade", "apoio financeiro"
-
-**Index.tsx:**
-- Adicionar lazy import: `const DoeParaOVerme = lazy(() => import("@/components/DoeParaOVerme"))`
-- Inserir `<section id="doe" aria-label="Doe para o Verme"><DoeParaOVerme /></section>` apos a secao Community e antes de `</Suspense>`
+### Arquivo
+`src/components/DoeParaOVerme.tsx` - reescrever o layout interno:
+- Container principal: `flex flex-col md:flex-row md:items-center md:justify-between gap-8`
+- Lado esquerdo: `text-center md:text-left` com titulo, subtexto, email e link
+- Lado direito: QR Code centralizado no mobile, alinhado a direita no desktop
+- `max-w-3xl` em vez de `max-w-xl` para acomodar o layout horizontal
+- QR Code reduzido para `w-40 h-40`
 
