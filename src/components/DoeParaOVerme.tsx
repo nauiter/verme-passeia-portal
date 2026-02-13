@@ -41,7 +41,7 @@ const DoeParaOVerme = () => {
                 href="https://nubank.com.br/cobrar/5y9wt/698f9ce6-301d-4e93-8add-5271edb85d4b"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block font-sans text-xs sm:text-sm tracking-widest uppercase text-accent hover:text-foreground border-b border-accent/40 hover:border-accent pb-1 transition-colors duration-300 animate-pulse"
+                className="inline-block font-sans text-xs sm:text-sm tracking-widest uppercase text-accent hover:text-foreground border-b border-accent/40 hover:border-accent pb-1 transition-colors duration-300 animate-[pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]"
               >
                 Fazer doação via Pix
               </a>
