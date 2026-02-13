@@ -1,35 +1,49 @@
 
 
-## Novo Dossiê: "É Melhor Ser Cachorro do Que Filho de Pobre no Brasil"
+## Nova Secao: "Doe para o Verme"
 
-### Alteração
+### Posicionamento
 
-Adicionar o novo dossiê como segundo item na lista, mantendo um card `[CLASSIFICADO]` ao final para manter a expectativa de conteúdo futuro.
+Inserida entre a secao Community e o Footer, como um encerramento silencioso e emocional.
 
-### Resultado no array `dossies`
+### Estrutura Visual
 
-| # | Título | Tipo | Data |
-|---|--------|------|------|
-| 1 | Crise Nacional e a Era da Gerontocracia | Ativo | 2025 |
-| 2 | **É Melhor Ser Cachorro do Que Filho de Pobre no Brasil** | **Ativo (novo)** | **2026** |
-| 3 | [CLASSIFICADO] | Classificado | EM BREVE |
+Layout minimalista e centralizado:
 
-O terceiro card classificado será removido para manter o grid equilibrado (3 cards).
+1. Headline: "Doe para o Verme" (uppercase, tracking wide)
+2. Linha decorativa (accent)
+3. Texto de suporte: "Leve a palavra do Verme. Sustente a caminhada."
+4. QR Code do Pix (imagem enviada pelo usuario)
+5. Chave Pix exibida discretamente: overmepasseia@gmail.com
+6. Link clicavel para o pagamento Nubank
 
-### Detalhes técnicos
+Tom visual: fundo escuro, sem cores vibrantes, sem CTA agressivo. Funciona como um momento de pausa antes do footer.
 
-**Arquivo:** `src/components/Dossies.tsx` (linhas 13-32)
+### Arquivos Envolvidos
 
-Novo item a inserir na posição 2 do array:
+| Arquivo | Acao |
+|---------|------|
+| `src/assets/pix-qrcode.webp` | Copiar a imagem do QR Code enviada pelo usuario |
+| `src/components/DoeParaOVerme.tsx` | Novo componente com a secao de doacao |
+| `src/pages/Index.tsx` | Lazy load do novo componente, posicionado apos Community e antes do Footer |
 
-```typescript
-{
-  title: "É Melhor Ser Cachorro do Que Filho de Pobre no Brasil",
-  description: "Desumanização seletiva e comoção calculada: como o Brasil escolhe quem merece empatia.",
-  url: "https://economia-da-dor.lovable.app/",
-  date: "2026"
-}
-```
+### Detalhes Tecnicos
 
-Um dos dois cards `[CLASSIFICADO]` será removido para manter 3 cards no grid.
+**Componente `DoeParaOVerme.tsx`:**
+- Utiliza `useScrollAnimation` para fade-in ao entrar na viewport (padrao do projeto)
+- QR Code importado como asset ES6 (`import qrcode from "@/assets/pix-qrcode.webp"`)
+- Link do Nubank como ancora discreta abaixo do QR Code
+- Chave Pix exibida em texto `font-mono` com opacidade reduzida
+- Sem background image, apenas `bg-background` solido para contraste com a secao anterior
+- Separador `accent` de 24px centralizado
+
+**Copy final:**
+- Headline: "Doe para o Verme"
+- Subtexto: "Leve a palavra do Verme. Sustente a caminhada."
+- Label do link: "Fazer doacao via Pix" (discreto, sem icone chamativo)
+- Nenhum uso de "ajuda", "caridade", "apoio financeiro"
+
+**Index.tsx:**
+- Adicionar lazy import: `const DoeParaOVerme = lazy(() => import("@/components/DoeParaOVerme"))`
+- Inserir `<section id="doe" aria-label="Doe para o Verme"><DoeParaOVerme /></section>` apos a secao Community e antes de `</Suspense>`
 
