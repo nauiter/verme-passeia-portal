@@ -37,15 +37,11 @@ const DoeParaOVerme = () => {
                 Juntos somos mais fortes.
               </p>
 
-              <p className="font-mono text-xs sm:text-sm text-white/40">
-                overmepasseia@gmail.com
-              </p>
-
               <a
                 href="https://nubank.com.br/cobrar/5y9wt/698f9ce6-301d-4e93-8add-5271edb85d4b"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block font-sans text-xs sm:text-sm tracking-widest uppercase text-white/70 hover:text-accent border-b border-white/20 hover:border-accent pb-1 transition-colors duration-300"
+                className="inline-block font-sans text-xs sm:text-sm tracking-widest uppercase text-accent hover:text-foreground border-b border-accent/40 hover:border-accent pb-1 transition-colors duration-300 animate-pulse"
               >
                 Fazer doação via Pix
               </a>
