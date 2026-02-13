@@ -26,7 +26,7 @@ const DoeParaOVerme = () => {
             <div className="space-y-5">
               <div>
                 <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-[0.15em] uppercase text-white mb-4">
-                  Doe para o Verme
+                  Ajude a levar a palavra do Verme
                 </h2>
                 <div className={`w-24 h-px bg-accent mx-auto md:mx-0 transition-all duration-700 delay-200 ${
                   contentVisible ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"
