@@ -4,7 +4,7 @@ const LanguageToggle = () => {
   const { language, setLanguage } = useLanguage();
 
   return (
-    <div className="fixed top-6 right-6 md:top-6 md:right-6 top-4 right-4 z-50 flex items-center gap-0 font-mono text-xs tracking-widest bg-background/60 backdrop-blur-sm border border-border/30 px-3 py-1.5 select-none">
+    <div className="fixed top-4 right-4 md:top-6 md:right-6 z-50 flex items-center gap-0 font-mono text-xs tracking-widest bg-background/60 backdrop-blur-sm border border-border/30 px-3 py-1.5 select-none">
       <button
         onClick={() => setLanguage("pt")}
         className={`transition-colors duration-300 px-1 ${
