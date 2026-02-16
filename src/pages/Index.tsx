@@ -8,6 +8,8 @@ import LoadingSkeleton from "@/components/LoadingSkeleton";
 import SEO from "@/components/SEO";
 import FloatingParticles from "@/components/FloatingParticles";
 import AnchorNavigation from "@/components/AnchorNavigation";
+import LanguageToggle from "@/components/LanguageToggle";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 // Lazy load components below the fold
 const Quotes = lazy(() => import("@/components/Quotes"));
@@ -22,49 +24,51 @@ const Community = lazy(() => import("@/components/Community"));
 const DoeParaOVerme = lazy(() => import("@/components/DoeParaOVerme"));
 
 const Index = () => {
+  const { t } = useLanguage();
+  
   return (
     <>
       <SEO />
-      {/* Skip link para acessibilidade por teclado */}
       <a href="#main-content" className="skip-link">
-        Pular para o conteúdo
+        {t("skip")}
       </a>
       <FloatingParticles />
+      <LanguageToggle />
       <AnchorNavigation />
       <main id="main-content" className="min-h-screen relative" role="main" tabIndex={-1}>
         <BackgroundMusic />
-        <section id="hero" aria-label="Início">
+        <section id="hero" aria-label={t("section.hero")}>
           <Hero />
         </section>
         <Suspense fallback={<LoadingSkeleton />}>
-          <section id="quotes" aria-label="Citações">
+          <section id="quotes" aria-label={t("section.quotes")}>
             <Quotes />
           </section>
-          <section id="reflections" aria-label="Reflexões">
+          <section id="reflections" aria-label={t("section.reflections")}>
             <Reflections />
           </section>
-          <section id="about" aria-label="Sobre o projeto">
+          <section id="about" aria-label={t("section.about")}>
             <About />
           </section>
-          <section id="manifestos" aria-label="Os 10 Mandamentos">
+          <section id="manifestos" aria-label={t("section.manifestos")}>
             <Manifestos />
           </section>
-          <section id="dossies" aria-label="Dossiês">
+          <section id="dossies" aria-label={t("section.dossies")}>
             <Dossies />
           </section>
-          <section id="hidra" aria-label="A Hidra de Verme">
+          <section id="hidra" aria-label={t("section.hidra")}>
             <Hidra />
           </section>
-          <section id="ecos" aria-label="Ecos">
+          <section id="ecos" aria-label={t("section.ecos")}>
             <Ecos />
           </section>
-          <section id="nao-existe-entrada" aria-label="Não Existe Entrada">
+          <section id="nao-existe-entrada" aria-label={t("section.entrada")}>
             <NaoExisteEntrada />
           </section>
-          <section id="community" aria-label="Comunidade">
+          <section id="community" aria-label={t("section.community")}>
             <Community />
           </section>
-          <section id="doe" aria-label="Doe para o Verme">
+          <section id="doe" aria-label={t("section.donation")}>
             <DoeParaOVerme />
           </section>
         </Suspense>

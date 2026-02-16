@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const FooterNauiterMaster = () => {
+  const { t } = useLanguage();
+  
   return (
     <footer 
       className="w-full bg-void border-t border-border py-8 animate-fade-in-footer shadow-[0_-2px_10px_rgba(0,0,0,0.4)]"
@@ -8,23 +11,14 @@ const FooterNauiterMaster = () => {
       <div className="container mx-auto px-4">
         <div className="text-center space-y-4">
           <div className="flex flex-wrap justify-center gap-4 text-sm">
-            <Link 
-              to="/termos" 
-              className="text-muted-foreground hover:text-accent transition-colors"
-            >
-              Termos de Uso
+            <Link to="/termos" className="text-muted-foreground hover:text-accent transition-colors">
+              {t("footer.terms")}
             </Link>
-            <Link 
-              to="/privacidade" 
-              className="text-muted-foreground hover:text-accent transition-colors"
-            >
-              Privacidade
+            <Link to="/privacidade" className="text-muted-foreground hover:text-accent transition-colors">
+              {t("footer.privacy")}
             </Link>
-            <Link 
-              to="/cookies" 
-              className="text-muted-foreground hover:text-accent transition-colors"
-            >
-              Cookies
+            <Link to="/cookies" className="text-muted-foreground hover:text-accent transition-colors">
+              {t("footer.cookies")}
             </Link>
           </div>
           
@@ -36,13 +30,13 @@ const FooterNauiterMaster = () => {
               className="text-foreground transition-colors hover:text-accent inline-block"
               style={{ fontSize: 'clamp(0.85rem, 1vw, 1rem)' }}
             >
-              © 2025 Developer - Nauiter Master | Todos os direitos reservados
+              {t("footer.copyright")}
             </a>
             <p 
               className="text-muted-foreground italic"
               style={{ fontSize: 'clamp(0.75rem, 0.9vw, 0.9rem)' }}
             >
-              Sic Mundus Creatus Est
+              {t("footer.motto")}
             </p>
           </div>
         </div>
