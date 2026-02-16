@@ -3,35 +3,31 @@ import hidraDeVerme from "@/assets/hidra-de-verme.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { usePrefersReducedMotion } from "@/hooks/useThrottle";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Hidra = () => {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const isVisible = useScrollAnimation(sectionRef, { threshold: 0.2 });
   const prefersReducedMotion = usePrefersReducedMotion();
   const [phase, setPhase] = useState(0);
 
-  // Ciclo de animação periódica - "respiração" da Hidra
   useEffect(() => {
     if (prefersReducedMotion) return;
-
     const interval = setInterval(() => {
       setPhase((prev) => (prev + 1) % 4);
-    }, 4000); // Muda fase a cada 4 segundos
-
+    }, 4000);
     return () => clearInterval(interval);
   }, [prefersReducedMotion]);
 
-  // Calcular transform baseado na fase atual
   const getTransform = () => {
     if (prefersReducedMotion) return {};
-
     const transforms = [
-      { transform: 'translate(0%, 0%) scale(1)' },           // Neutro
-      { transform: 'translate(-0.5%, -0.2%) scale(1.015)' }, // Esquerda
-      { transform: 'translate(0%, 0.1%) scale(1.01)' },      // Centro
-      { transform: 'translate(0.5%, -0.1%) scale(1.02)' },   // Direita
+      { transform: 'translate(0%, 0%) scale(1)' },
+      { transform: 'translate(-0.5%, -0.2%) scale(1.015)' },
+      { transform: 'translate(0%, 0.1%) scale(1.01)' },
+      { transform: 'translate(0.5%, -0.1%) scale(1.02)' },
     ];
-
     return transforms[phase];
   };
 
@@ -39,9 +35,8 @@ const Hidra = () => {
     <section
       ref={sectionRef}
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-card py-20 md:py-32 px-4 sm:px-6 before:absolute before:top-0 before:left-0 before:right-0 before:h-32 before:bg-gradient-to-b before:from-background before:to-transparent before:z-10 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-32 after:bg-gradient-to-t after:from-background after:to-transparent after:z-10"
-      aria-label="A Hidra de Verme"
+      aria-label={t("hidra.aria")}
     >
-      {/* Background Image with Overlay and Breathing Effect */}
       <LazyBackgroundImage
         src={hidraDeVerme}
         className="absolute inset-0 bg-cover bg-center opacity-50"
@@ -49,34 +44,30 @@ const Hidra = () => {
           ...getTransform(),
           transition: 'transform 3s cubic-bezier(0.4, 0, 0.2, 1)'
         }}
-        alt="A Hidra de Verme - arte canônica representando a continuidade estrutural"
+        alt={t("hidra.imgAlt")}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/70 to-card/30"></div>
       </LazyBackgroundImage>
 
-      {/* Text Content */}
       <div className="relative z-10 px-4 sm:px-6 max-w-4xl mx-auto text-center w-full">
         <div className={`space-y-8 md:space-y-12 transition-all duration-1000 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
         }`}>
           <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source="O Verme Passeia" data-author="Nauiter Master">
-            Os vermes habitam este mundo muito antes dos humanos.
+            {t("hidra.p1")}
             <br />
-            E continuarão aqui depois deles.
+            {t("hidra.p1br")}
           </p>
-
           <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source="O Verme Passeia" data-author="Nauiter Master">
-            Porque cada verme que cai
+            {t("hidra.p2")}
             <br />
-            não encerra nada.
+            {t("hidra.p2br")}
           </p>
-
           <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source="O Verme Passeia" data-author="Nauiter Master">
-            Ele apenas se multiplica.
+            {t("hidra.p3")}
           </p>
-
           <p className="font-mono text-xl sm:text-2xl md:text-3xl lg:text-4xl text-accent italic tracking-widest pt-8 md:pt-12" data-source="O Verme Passeia" data-author="Nauiter Master">
-            Seja Verme...
+            {t("hidra.p4")}
           </p>
         </div>
       </div>

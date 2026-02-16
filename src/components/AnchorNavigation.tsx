@@ -1,43 +1,41 @@
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface NavItem {
   id: string;
-  label: string;
+  labelKey: string;
 }
 
 const navItems: NavItem[] = [
-  { id: 'hero', label: 'Início' },
-  { id: 'quotes', label: 'Citações' },
-  { id: 'reflections', label: 'Reflexões' },
-  { id: 'about', label: 'Conceito' },
-  { id: 'manifestos', label: 'Mandamentos' },
-  { id: 'dossies', label: 'Dossiês' },
-  { id: 'hidra', label: 'Hidra' },
-  { id: 'ecos', label: 'Ecos' },
-  { id: 'nao-existe-entrada', label: 'Entrada' },
-  { id: 'community', label: 'Comunidade' },
+  { id: 'hero', labelKey: 'nav.inicio' },
+  { id: 'quotes', labelKey: 'nav.citacoes' },
+  { id: 'reflections', labelKey: 'nav.reflexoes' },
+  { id: 'about', labelKey: 'nav.conceito' },
+  { id: 'manifestos', labelKey: 'nav.mandamentos' },
+  { id: 'dossies', labelKey: 'nav.dossies' },
+  { id: 'hidra', labelKey: 'nav.hidra' },
+  { id: 'ecos', labelKey: 'nav.ecos' },
+  { id: 'nao-existe-entrada', labelKey: 'nav.entrada' },
+  { id: 'community', labelKey: 'nav.comunidade' },
 ];
 
 const AnchorNavigation = () => {
+  const { t } = useLanguage();
   const [activeSection, setActiveSection] = useState('hero');
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Mostrar navegação após scroll inicial
     const handleScroll = () => {
       setIsVisible(window.scrollY > 300);
     };
 
-    // Detectar seção ativa
     const handleSectionDetection = () => {
       const sections = navItems.map(item => ({
         id: item.id,
         element: document.getElementById(item.id),
       }));
-
       const scrollPosition = window.scrollY + window.innerHeight / 3;
-
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
         if (section.element) {
@@ -50,7 +48,6 @@ const AnchorNavigation = () => {
       }
     };
 
-    // Throttle scroll handler
     let ticking = false;
     const onScroll = () => {
       if (!ticking) {
@@ -79,19 +76,17 @@ const AnchorNavigation = () => {
     }
   };
 
-  // Não renderizar em mobile (muito intrusivo) ou quando não visível
   if (!isVisible) return null;
 
   return (
     <nav
       className="fixed left-4 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col items-center gap-2"
-      aria-label="Navegação por seções"
+      aria-label={t("nav.goTo")}
     >
-      {/* Linha conectora */}
       <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-border/20" />
-
-      {navItems.map((item, index) => {
+      {navItems.map((item) => {
         const isActive = activeSection === item.id;
+        const label = t(item.labelKey);
         
         return (
           <button
@@ -101,10 +96,9 @@ const AnchorNavigation = () => {
               "group relative flex items-center gap-3 transition-all duration-300",
               isActive ? "opacity-100" : "opacity-50 hover:opacity-80"
             )}
-            aria-label={`Ir para ${item.label}`}
+            aria-label={`${t("nav.goTo")} ${label}`}
             aria-current={isActive ? 'true' : undefined}
           >
-            {/* Indicador de ponto */}
             <span
               className={cn(
                 "relative z-10 w-2.5 h-2.5 rounded-full border-2 transition-all duration-300",
@@ -113,8 +107,6 @@ const AnchorNavigation = () => {
                   : "bg-background border-muted-foreground/30 group-hover:border-accent/50"
               )}
             />
-
-            {/* Label - aparece no hover */}
             <span
               className={cn(
                 "absolute left-6 whitespace-nowrap font-mono text-xs uppercase tracking-widest transition-all duration-300",
@@ -122,7 +114,7 @@ const AnchorNavigation = () => {
                 isActive ? "text-accent" : "text-muted-foreground"
               )}
             >
-              {item.label}
+              {label}
             </span>
           </button>
         );

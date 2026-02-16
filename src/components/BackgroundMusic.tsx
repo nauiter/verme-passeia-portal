@@ -2,8 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const BackgroundMusic = () => {
+  const { t } = useLanguage();
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(70);
   const [isAudioLoaded, setIsAudioLoaded] = useState(false);
@@ -162,7 +164,7 @@ const BackgroundMusic = () => {
           variant="outline"
           size="icon"
           className="bg-background/80 backdrop-blur-sm border-border/20 hover:border-border/30 hover:bg-background/90 transition-all duration-300"
-          aria-label={isMuted ? "Ativar música" : "Silenciar música"}
+          aria-label={isMuted ? t("music.unmute") : t("music.mute")}
         >
           {isMuted || !isAudioLoaded ? (
             <VolumeX className="h-5 w-5 text-muted-foreground" />

@@ -3,59 +3,26 @@ import { Youtube, Twitter, Linkedin, ExternalLink, Instagram, Facebook } from "l
 import brutalistRoad from "@/assets/brutalist-road.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-// Custom Reddit icon component
 const RedditIcon = ({ className }: { className?: string }) => (
-  <svg 
-    viewBox="0 0 24 24" 
-    fill="currentColor" 
-    className={className}
-    aria-hidden="true"
-  >
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
     <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/>
   </svg>
 );
 
-const socialLinks = [
-  {
-    name: "YouTube",
-    icon: Youtube,
-    url: "https://youtube.com/@overmepasseia",
-    label: "@overmepasseia"
-  },
-  {
-    name: "X / Twitter",
-    icon: Twitter,
-    url: "https://x.com/overmepasseia",
-    label: "@overmepasseia"
-  },
-  {
-    name: "Instagram",
-    icon: Instagram,
-    url: "https://www.instagram.com/overmepasseia",
-    label: "@overmepasseia"
-  },
-  {
-    name: "Facebook",
-    icon: Facebook,
-    url: "https://www.facebook.com/profile.php?id=61581838834536",
-    label: "O Verme Passeia"
-  },
-  {
-    name: "LinkedIn Newsletter",
-    icon: Linkedin,
-    url: "https://www.linkedin.com/newsletters/o-verme-passeia-7322594054557388801",
-    label: "Newsletter"
-  },
-  {
-    name: "Reddit",
-    icon: RedditIcon,
-    url: "https://www.reddit.com/r/oVermePasseia",
-    label: "Comunidade"
-  }
-];
-
 const Community = () => {
+  const { t } = useLanguage();
+  
+  const socialLinks = [
+    { name: "YouTube", icon: Youtube, url: "https://youtube.com/@overmepasseia", label: "@overmepasseia" },
+    { name: "X / Twitter", icon: Twitter, url: "https://x.com/overmepasseia", label: "@overmepasseia" },
+    { name: "Instagram", icon: Instagram, url: "https://www.instagram.com/overmepasseia", label: "@overmepasseia" },
+    { name: "Facebook", icon: Facebook, url: "https://www.facebook.com/profile.php?id=61581838834536", label: "O Verme Passeia" },
+    { name: "LinkedIn Newsletter", icon: Linkedin, url: "https://www.linkedin.com/newsletters/o-verme-passeia-7322594054557388801", label: t("community.newsletter") },
+    { name: "Reddit", icon: RedditIcon, url: "https://www.reddit.com/r/oVermePasseia", label: t("community.reddit") },
+  ];
+
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const isVisible = useScrollAnimation(sectionRef, { threshold: 0.2 });
@@ -66,9 +33,8 @@ const Community = () => {
       ref={sectionRef}
       className="relative min-h-screen flex items-center py-20 md:py-32 px-4 sm:px-6 overflow-hidden bg-card before:absolute before:top-0 before:left-0 before:right-0 before:h-32 before:bg-gradient-to-b before:from-card/50 before:to-transparent before:z-10"
       style={{ perspective: '1000px' }}
-      aria-label="Redes sociais e comunidade"
+      aria-label={t("community.aria")}
     >
-      {/* Background */}
       <LazyBackgroundImage
         src={brutalistRoad}
         className="absolute inset-0 bg-cover bg-center opacity-25"
@@ -84,15 +50,13 @@ const Community = () => {
             contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
           }`}
         >
-          {/* Title */}
           <div>
             <h2 className={`font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[0.15em] uppercase text-foreground mb-6 sm:mb-8 px-4 transition-all duration-700 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
-              Acompanhe os rastros do Verme.
+              {t("community.title")}
             </h2>
             <div className={`w-20 sm:w-24 h-px bg-accent mx-auto transition-all duration-700 delay-200 ${contentVisible ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'}`}></div>
           </div>
           
-          {/* Social Links Grid */}
           <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-1000 delay-400 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
             {socialLinks.map((link, idx) => {
               const Icon = link.icon;
@@ -108,7 +72,7 @@ const Community = () => {
                     transformStyle: 'preserve-3d',
                   }}
                   onMouseMove={(e) => {
-                    if (window.innerWidth < 768) return; // Disable 3D on mobile
+                    if (window.innerWidth < 768) return;
                     const card = e.currentTarget;
                     const rect = card.getBoundingClientRect();
                     const x = e.clientX - rect.left;
@@ -135,21 +99,16 @@ const Community = () => {
                       </p>
                     </div>
                   </div>
-                  
-                  {/* Hover Effect Line */}
                   <div className="absolute bottom-0 left-0 w-full h-px bg-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-                  
-                  {/* 3D Glow Effect */}
                   <div className="absolute inset-0 bg-gradient-to-br from-accent/0 via-accent/0 to-accent/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                 </a>
               );
             })}
           </div>
           
-          {/* Footer Quote & Partnership CTA */}
           <div className={`space-y-6 border border-border p-6 sm:p-8 bg-background/40 backdrop-blur-sm transition-all duration-700 delay-1000 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
             <p className="font-mono text-sm sm:text-base md:text-lg italic text-foreground">
-              "O Verme não procura luz. Ele procura sentido."
+              {t("community.quote")}
             </p>
             <a
               href="https://forms.gle/W5eLQxFcyWpE4HQ1A"
@@ -158,7 +117,7 @@ const Community = () => {
               className="inline-flex items-center gap-2 px-6 py-3 border border-border hover:border-accent bg-background/40 hover:bg-background/80 text-foreground hover:text-accent font-sans text-xs sm:text-sm tracking-widest uppercase transition-all duration-300 hover:shadow-lg hover:shadow-accent/20"
             >
               <ExternalLink className="h-4 w-4" />
-              Seja um parceiro do Verme
+              {t("community.cta")}
             </a>
           </div>
         </div>
