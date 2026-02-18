@@ -23,7 +23,7 @@ const SEO = ({
   const { language } = useLanguage();
   
   const defaultTitle = language === "en" 
-    ? "O Verme Passeia | Nauiter Master" 
+    ? "The Walking Worm | Nauiter Master" 
     : "O Verme Passeia | Nauiter Master";
   const defaultDescription = language === "en"
     ? "No applause, no destination, no meaning... And still, the Worm keeps crawling."
@@ -37,7 +37,7 @@ const SEO = ({
 
   const baseUrl = "https://overmepasseia.com.br";
   const fullUrl = `${baseUrl}${path}`;
-  const siteName = "O Verme Passeia";
+  const siteName = language === "en" ? "The Walking Worm" : "O Verme Passeia";
   const ogImage = `${baseUrl}/og-image.jpg`;
   const twitterHandle = "@overmepasseia";
 
@@ -48,7 +48,7 @@ const SEO = ({
     "url": baseUrl,
     "description": resolvedDescription,
     "inLanguage": inLanguage,
-    "author": { "@type": "Person", "name": "O Verme Passeia" }
+    "author": { "@type": "Person", "name": siteName }
   };
 
   const organizationSchema = {
@@ -70,7 +70,7 @@ const SEO = ({
   const creativeWorkSchema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "name": "O Verme Passeia",
+    "name": siteName,
     "author": { "@type": "Person", "name": "Nauiter Master" },
     "genre": ["Poetry", "Existentialism", "Philosophy", "Experimental Literature"],
     "inLanguage": inLanguage,
@@ -90,10 +90,10 @@ const SEO = ({
     "mainEntity": language === "en" ? [
       {
         "@type": "Question",
-        "name": "What is O Verme Passeia?",
+        "name": "What is The Walking Worm?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "O Verme Passeia is a poetic-existential manifesto created by Nauiter Master. A work that explores themes of isolation, silent survival, and contemporary existential philosophy through experimental poetry and prose."
+          "text": "The Walking Worm is a poetic-existential manifesto created by Nauiter Master. A work that explores themes of isolation, silent survival, and contemporary existential philosophy through experimental poetry and prose."
         }
       },
       {
@@ -101,15 +101,15 @@ const SEO = ({
         "name": "Who is Nauiter Master?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Nauiter Master is the author behind O Verme Passeia, a creator focused on experimental literature, existential poetry, and conceptual art with brutalist aesthetics."
+          "text": "Nauiter Master is the author behind The Walking Worm, a creator focused on experimental literature, existential poetry, and conceptual art with brutalist aesthetics."
         }
       },
       {
         "@type": "Question",
-        "name": "Where can I follow O Verme Passeia?",
+        "name": "Where can I follow The Walking Worm?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can follow O Verme Passeia on social media: YouTube, Instagram, Twitter/X, Facebook, LinkedIn Newsletter, and Reddit."
+          "text": "You can follow The Walking Worm on social media: YouTube, Instagram, Twitter/X, Facebook, LinkedIn Newsletter, and Reddit."
         }
       }
     ] : [
@@ -144,7 +144,7 @@ const SEO = ({
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": language === "en" 
-      ? "O Verme Passeia - Poetic-Existential Manifesto" 
+      ? "The Walking Worm - Poetic-Existential Manifesto" 
       : "O Verme Passeia - Manifesto Poético-Existencial",
     "description": resolvedDescription,
     "author": { "@type": "Person", "name": "Nauiter Master", "url": "https://nauitermaster.com/pt" },
@@ -217,7 +217,7 @@ const SEO = ({
         ? "poetry, existentialism, philosophy, brutalism, melancholy, experimental literature, conceptual art, worm, manifesto, nihilism, contemporary poetry, literary brutalism, dark poetry, underground literature, Nauiter Master"
         : "poesia, existencialismo, filosofia, brutalismo, melancolia, literatura experimental, arte conceitual, verme, manifesto, nihilismo, poesia contemporânea brasileira, literatura experimental brasileira, brutalismo literário, poesia melancólica, manifesto artístico, filosofia existencial, poesia dark, literatura underground, Nauiter Master"
       } />
-      <meta name="author" content="O Verme Passeia" />
+      <meta name="author" content={siteName} />
       <meta name="language" content={language === "en" ? "English" : "Portuguese"} />
       <meta name="revisit-after" content="7 days" />
       <meta name="rating" content="general" />
