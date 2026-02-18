@@ -193,10 +193,10 @@ export const translations: TranslationDictionary = {
 
   en: {
     // Hero
-    "hero.title": "O Verme Passeia",
+    "hero.title": "The Walking Worm",
     "hero.subtitle": "\"No applause, no destination, no meaning... And still, the Worm keeps crawling.\"",
     "hero.description": "A visual and poetic manifesto about isolation, lucidity, and silent survival amid modern ruin.",
-    "hero.aria": "Main section, O Verme Passeia",
+    "hero.aria": "Main section, The Walking Worm",
     "hero.scrollDown": "Scroll down",
     "hero.imgAlt": "Descending spiral staircase in brutalist structure, representing the Worm's introspective path",
 
@@ -221,7 +221,7 @@ export const translations: TranslationDictionary = {
     "about.title": "Concept",
     "about.aria": "About the project concept",
     "about.p1": "Born from urban chaos and hyperconnected solitude,",
-    "about.highlight": "O Verme Passeia",
+    "about.highlight": "The Walking Worm",
     "about.p1end": "is a refuge of melancholy and reflection.",
     "about.p2": "A crawling journey through the concrete ruins of existence, finding beauty in decay and silence in the concrete.",
     "about.p3": "The Worm does not seek light. It seeks meaning.",
@@ -290,7 +290,7 @@ export const translations: TranslationDictionary = {
     "entrada.aria": "There Is No Entry",
     "entrada.imgAlt": "Brutalist metro station, there is no entry",
     "entrada.quote": "\"All who share the Worm idea are worms.\"",
-    "entrada.p0": "O Verme Passeia is not a closed group, a digital community, or an organized movement. There are no members, affiliations, or criteria for joining. There are no leaders, representatives, or authorized voices to speak on behalf of others. This absence is not a structural flaw, but the very foundation of the Worm.",
+    "entrada.p0": "The Walking Worm is not a closed group, a digital community, or an organized movement. There are no members, affiliations, or criteria for joining. There are no leaders, representatives, or authorized voices to speak on behalf of others. This absence is not a structural flaw, but the very foundation of the Worm.",
     "entrada.p1": "The Worm operates as a diffusely shared idea, individually recognized and never imposed. It does not summon, recruit, or offer belonging as a reward. There is no promise of transformation, engagement, or collective redemption. What exists is the silent recognition of a common condition, marked by wear, lucid observation, and continuity despite the weight.",
     "entrada.p2": "That is why one does not follow the Worm. One does not walk behind it, nor expect direction. What happens is a horizontal displacement, on the same level, where each one crawls at their own pace, on the same concrete. Identification does not create an organized \"us\" — it merely confirms an experience that was already underway before any name.",
     "entrada.p3": "The Worm does not seek visibility, growth, or external validation. It does not intend to convince, mobilize, or compete for attention. It simply continues. Without applause, without destination, without meaning. And still, it continues.",
@@ -356,8 +356,8 @@ export const translations: TranslationDictionary = {
     "music.unmute": "Unmute music",
 
     // NotFound
-    "notFound.title": "Page Not Found - 404 | O Verme Passeia",
-    "notFound.description": "The page you are looking for does not exist or has been moved. Return to the O Verme Passeia homepage.",
+    "notFound.title": "Page Not Found - 404 | The Walking Worm",
+    "notFound.description": "The page you are looking for does not exist or has been moved. Return to The Walking Worm homepage.",
     "notFound.breadcrumb": "Page Not Found",
     "notFound.heading": "Lost Path",
     "notFound.message": "\"The Worm searched for this trail, but it does not exist... Perhaps it never did.\"",
