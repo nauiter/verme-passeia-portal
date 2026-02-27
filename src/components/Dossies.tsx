@@ -16,16 +16,10 @@ const Dossies = () => {
   
   const dossies: Dossie[] = [
     {
-      title: t("dossies.0.title"),
-      description: t("dossies.0.desc"),
-      url: "https://crise-nacional.lovable.app/",
-      date: "2025"
-    },
-    {
-      title: t("dossies.1.title"),
-      description: t("dossies.1.desc"),
-      url: "https://economia-da-dor.lovable.app/",
-      date: "2026"
+      title: t("dossies.3.title"),
+      description: t("dossies.3.desc"),
+      isClassified: true,
+      date: t("dossies.comingSoon")
     },
     {
       title: t("dossies.2.title"),
@@ -34,10 +28,16 @@ const Dossies = () => {
       date: "2026"
     },
     {
-      title: t("dossies.3.title"),
-      description: t("dossies.3.desc"),
-      isClassified: true,
-      date: t("dossies.comingSoon")
+      title: t("dossies.1.title"),
+      description: t("dossies.1.desc"),
+      url: "https://economia-da-dor.lovable.app/",
+      date: "2026"
+    },
+    {
+      title: t("dossies.0.title"),
+      description: t("dossies.0.desc"),
+      url: "https://crise-nacional.lovable.app/",
+      date: "2025"
     }
   ];
 
@@ -89,11 +89,11 @@ const Dossies = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {dossies.map((dossie, index) => 
+            {dossies.slice(0, 4).map((dossie, index) => 
               dossie.isClassified ? (
                 <div
                   key={index}
-                  className={`group relative bg-card/20 backdrop-blur-sm border border-destructive/20 p-6 sm:p-8 transition-all duration-700 cursor-not-allowed ${
+                  className={`group relative bg-card/20 backdrop-blur-sm border border-destructive/20 p-6 sm:p-8 flex flex-col h-full transition-all duration-700 cursor-not-allowed ${
                     contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
                   }`}
                   style={{ transitionDelay: `${400 + index * 100}ms` }}
@@ -101,7 +101,7 @@ const Dossies = () => {
                 >
                   <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-destructive/40"></div>
                   <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-destructive/40"></div>
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between mb-4 min-h-[40px]">
                     <div className="flex items-center gap-2">
                       <Lock className="w-5 h-5 text-destructive/70" />
                       <span className="font-mono text-[10px] sm:text-xs font-bold text-destructive uppercase tracking-widest border border-destructive/40 px-2 py-0.5">
@@ -114,13 +114,13 @@ const Dossies = () => {
                       </span>
                     )}
                   </div>
-                  <h3 className="font-sans text-lg sm:text-xl font-bold text-foreground/60 mb-3 uppercase tracking-wide">
+                  <h3 className="font-sans text-base sm:text-lg font-bold text-foreground/60 mb-3 uppercase tracking-wide min-h-[80px]">
                     {dossie.title}
                   </h3>
-                  <p className="font-mono text-sm text-muted-foreground/50 leading-relaxed mb-4">
+                  <p className="font-mono text-sm text-muted-foreground/50 leading-relaxed mb-4 flex-grow">
                     {dossie.description}
                   </p>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1 mt-auto pt-4">
                     <div className="h-2 w-16 bg-muted-foreground/20"></div>
                     <div className="h-2 w-8 bg-muted-foreground/15"></div>
                     <div className="h-2 w-12 bg-muted-foreground/10"></div>
@@ -132,7 +132,7 @@ const Dossies = () => {
                   href={dossie.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group relative bg-card/30 backdrop-blur-sm border border-border/30 p-6 sm:p-8 transition-all duration-700 hover:border-accent/50 hover:bg-card/50 block ${
+                  className={`group relative bg-card/30 backdrop-blur-sm border border-border/30 p-6 sm:p-8 flex flex-col h-full transition-all duration-700 hover:border-accent/50 hover:bg-card/50 block ${
                     contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
                   }`}
                   style={{ transitionDelay: `${400 + index * 100}ms` }}
@@ -140,7 +140,7 @@ const Dossies = () => {
                 >
                   <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-accent/40 transition-all duration-300 group-hover:w-5 group-hover:h-5 group-hover:border-accent/60"></div>
                   <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-accent/40 transition-all duration-300 group-hover:w-5 group-hover:h-5 group-hover:border-accent/60"></div>
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between mb-4 min-h-[40px]">
                     <ScrollText className="w-6 h-6 text-accent/60 transition-colors duration-300 group-hover:text-accent" />
                     {dossie.date && (
                       <span className="font-mono text-xs text-muted-foreground tracking-wider">
@@ -148,13 +148,13 @@ const Dossies = () => {
                       </span>
                     )}
                   </div>
-                  <h3 className="font-sans text-lg sm:text-xl font-bold text-foreground mb-3 uppercase tracking-wide group-hover:text-accent transition-colors duration-300">
+                  <h3 className="font-sans text-base sm:text-lg font-bold text-foreground mb-3 uppercase tracking-wide group-hover:text-accent transition-colors duration-300 min-h-[80px]">
                     {dossie.title}
                   </h3>
-                  <p className="font-mono text-sm text-muted-foreground leading-relaxed mb-4">
+                  <p className="font-mono text-sm text-muted-foreground leading-relaxed mb-4 flex-grow">
                     {dossie.description}
                   </p>
-                  <div className="flex items-center gap-2 font-mono text-xs text-accent/70 uppercase tracking-widest group-hover:text-accent transition-colors duration-300">
+                  <div className="flex items-center gap-2 font-mono text-xs text-accent/70 uppercase tracking-widest group-hover:text-accent transition-colors duration-300 mt-auto pt-4">
                     <span>{t("dossies.explore")}</span>
                     <ExternalLink className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
