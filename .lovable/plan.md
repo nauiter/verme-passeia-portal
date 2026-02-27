@@ -1,23 +1,23 @@
 
 
-# Adicionar Dossiê "Geometria do Caos"
+# Reordenar e alinhar cards dos Dossiês
 
-## Mudancas
+## Mudanças em `src/components/Dossies.tsx`
 
-### 1. `src/i18n/translations.ts`
-- Adicionar chaves `dossies.2.title` e `dossies.2.desc` (PT e EN) para o novo dossiê
-- Renumerar o dossiê classificado de `dossies.2.*` para `dossies.3.*`
+### 1. Reordenar array de dossiês
+Nova ordem (esquerda → direita):
+1. **[CLASSIFICADO]** (TOP SECRET — o que ainda virá)
+2. **Geometria do Caos** (2026 — mais recente)
+3. **É Melhor Ser Cachorro** (2026)
+4. **Crise Nacional** (2025 — mais antigo)
 
-**PT:**
-- `dossies.2.title`: "Geometria do Caos: Eleições 2026 e a Assinatura 666"
-- `dossies.2.desc`: "Análise de inteligência sobre a convergência numérica 666 nas eleições de 2026."
+### 2. Alinhar conteúdo dos cards verticalmente
+Usar `flex flex-col h-full` em cada card para que títulos, descrições e botão "EXPLORAR" fiquem alinhados entre si:
+- Header (ícone + data): altura fixa com `min-h-[40px]`
+- Título: `min-h-[80px]` para alinhar independente do tamanho do texto, com `text-base sm:text-lg` para controlar tamanho
+- Descrição: `flex-grow` para ocupar espaço restante e empurrar o botão para baixo
+- Botão "EXPLORAR" / redacted bars: `mt-auto` para ficar sempre no fundo do card
 
-**EN:**
-- `dossies.2.title`: "Geometry of Chaos: 2026 Elections and the 666 Signature"
-- `dossies.2.desc`: "Intelligence analysis on the numerical convergence of 666 in Brazil's 2026 elections."
-
-### 2. `src/components/Dossies.tsx`
-- Inserir novo dossiê ativo (index 2) com URL `https://geometriadocaos.lovable.app/` e date `"2026"`
-- Atualizar o dossiê classificado para usar chaves `dossies.3.*`
-- Ajustar grid de `lg:grid-cols-3` para `lg:grid-cols-4` (ou `lg:grid-cols-2` com 2 linhas) para acomodar 4 cards
+### 3. Limite de 4 cards
+Adicionar `.slice(0, 4)` no array antes do `.map()` como segurança.
 
