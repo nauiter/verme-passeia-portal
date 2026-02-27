@@ -1,61 +1,23 @@
 
 
-# Renomear projeto para "The Walking Worm" na versao EN
+# Adicionar Dossiê "Geometria do Caos"
 
-## Visao Geral
+## Mudancas
 
-Substituir todas as ocorrencias de "O Verme Passeia" por "The Walking Worm" exclusivamente na versao em ingles, mantendo o portugues inalterado. Inclui ajustes em traducoes, SEO, meta tags e structured data.
+### 1. `src/i18n/translations.ts`
+- Adicionar chaves `dossies.2.title` e `dossies.2.desc` (PT e EN) para o novo dossiê
+- Renumerar o dossiê classificado de `dossies.2.*` para `dossies.3.*`
 
----
+**PT:**
+- `dossies.2.title`: "Geometria do Caos: Eleições 2026 e a Assinatura 666"
+- `dossies.2.desc`: "Análise de inteligência sobre a convergência numérica 666 nas eleições de 2026."
 
-## Arquivos afetados
+**EN:**
+- `dossies.2.title`: "Geometry of Chaos: 2026 Elections and the 666 Signature"
+- `dossies.2.desc`: "Intelligence analysis on the numerical convergence of 666 in Brazil's 2026 elections."
 
-### 1. `src/i18n/translations.ts` (somente bloco `en`)
-
-Trocar "O Verme Passeia" por "The Walking Worm" nas seguintes chaves:
-
-| Chave | Antes | Depois |
-|---|---|---|
-| `hero.title` | O Verme Passeia | The Walking Worm |
-| `hero.aria` | Main section, O Verme Passeia | Main section, The Walking Worm |
-| `about.highlight` | O Verme Passeia | The Walking Worm |
-| `entrada.p0` | O Verme Passeia is not a closed group... | The Walking Worm is not a closed group... |
-| `notFound.title` | ...O Verme Passeia | ...The Walking Worm |
-| `notFound.description` | ...O Verme Passeia homepage | ...The Walking Worm homepage |
-
-### 2. `src/components/SEO.tsx`
-
-Atualizar as referencias dinamicas para EN:
-
-- `defaultTitle` (EN): "The Walking Worm | Nauiter Master"
-- `siteName`: tornar dinamico -- "O Verme Passeia" em PT, "The Walking Worm" em EN
-- `og:site_name`: usar siteName dinamico
-- `og:image:alt`: usar siteName dinamico
-- `twitter:image:alt`: usar siteName dinamico
-- JSON-LD schemas:
-  - `WebSite.name`: dinamico por idioma
-  - `Organization.name`: dinamico por idioma
-  - `CreativeWork.name`: dinamico por idioma
-  - `Article.headline` (EN): "The Walking Worm - Poetic-Existential Manifesto"
-  - `FAQPage` perguntas EN: substituir "O Verme Passeia" por "The Walking Worm"
-
-### 3. `index.html`
-
-Adicionar tag `hreflang="en"` com titulo alternativo. Como o index.html e estatico e serve como fallback para bots que nao executam JS, ele permanece em PT (comportamento padrao). Nenhuma alteracao necessaria aqui -- o SEO.tsx ja sobrescreve dinamicamente via React Helmet.
-
----
-
-## O que NAO muda
-
-- Versao em portugues: "O Verme Passeia" permanece intacto em todas as strings PT
-- URLs e dominio: overmepasseia.com.br permanece (e o dominio registrado)
-- Handles de redes sociais: @overmepasseia permanece
-- `index.html` estatico: mantem PT como fallback para crawlers
-- `sitemap.xml`: mantem em PT (URLs nao mudam)
-
----
-
-## Detalhes tecnicos
-
-A mudanca e puramente de conteudo textual. Nenhuma logica nova, nenhum componente novo, nenhuma dependencia adicional. Apenas atualizacao de strings no dicionario de traducoes e no componente SEO para refletir o nome "The Walking Worm" quando o idioma ativo for ingles.
+### 2. `src/components/Dossies.tsx`
+- Inserir novo dossiê ativo (index 2) com URL `https://geometriadocaos.lovable.app/` e date `"2026"`
+- Atualizar o dossiê classificado para usar chaves `dossies.3.*`
+- Ajustar grid de `lg:grid-cols-3` para `lg:grid-cols-4` (ou `lg:grid-cols-2` com 2 linhas) para acomodar 4 cards
 
