@@ -33,6 +33,7 @@ const SEO = ({
   const resolvedDescription = description || defaultDescription;
   const htmlLang = language === "en" ? "en" : "pt-BR";
   const ogLocale = language === "en" ? "en_US" : "pt_BR";
+  const ogLocaleAlternate = language === "en" ? "pt_BR" : "en_US";
   const inLanguage = language === "en" ? "en" : "pt-BR";
 
   const baseUrl = "https://overmepasseia.com.br";
@@ -48,7 +49,7 @@ const SEO = ({
     "url": baseUrl,
     "description": resolvedDescription,
     "inLanguage": inLanguage,
-    "author": { "@type": "Person", "name": siteName }
+    "author": { "@type": "Person", "name": "Nauiter Master" }
   };
 
   const organizationSchema = {
@@ -57,6 +58,28 @@ const SEO = ({
     "name": siteName,
     "url": baseUrl,
     "logo": ogImage,
+    "description": language === "en"
+      ? "The Walking Worm is a poetic-existential manifesto exploring isolation, silent survival, and contemporary existential philosophy."
+      : "O Verme Passeia é um manifesto poético-existencial que explora isolamento, sobrevivência silenciosa e filosofia existencial contemporânea.",
+    "sameAs": [
+      "https://twitter.com/overmepasseia",
+      "https://www.youtube.com/@overmepasseia",
+      "https://www.instagram.com/overmepasseia",
+      "https://www.linkedin.com/newsletters/o-verme-passeia-7322594054557388801",
+      "https://www.facebook.com/profile.php?id=61581838834536",
+      "https://www.reddit.com/r/oVermePasseia"
+    ]
+  };
+
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nauiter Master",
+    "url": "https://nauitermaster.com/pt",
+    "jobTitle": language === "en" ? "Writer & Creator" : "Escritor & Criador",
+    "description": language === "en"
+      ? "Author of The Walking Worm, focused on experimental literature, existential poetry, and conceptual art with brutalist aesthetics."
+      : "Autor de O Verme Passeia, focado em literatura experimental, poesia existencial e arte conceitual com estética brutalista.",
     "sameAs": [
       "https://twitter.com/overmepasseia",
       "https://www.youtube.com/@overmepasseia",
@@ -150,7 +173,7 @@ const SEO = ({
     "author": { "@type": "Person", "name": "Nauiter Master", "url": "https://nauitermaster.com/pt" },
     "publisher": { "@type": "Organization", "name": siteName, "logo": { "@type": "ImageObject", "url": ogImage } },
     "datePublished": "2024-12-01",
-    "dateModified": "2025-02-09",
+    "dateModified": "2026-02-27",
     "mainEntityOfPage": fullUrl,
     "keywords": language === "en"
       ? "existential poetry, poetic manifesto, nihilism, literary brutalism, contemporary philosophy, experimental Brazilian literature"
@@ -197,6 +220,7 @@ const SEO = ({
       <meta property="og:image:alt" content={siteName} />
       <meta property="og:site_name" content={siteName} />
       <meta property="og:locale" content={ogLocale} />
+      <meta property="og:locale:alternate" content={ogLocaleAlternate} />
       {publishedTime && <meta property="article:published_time" content={publishedTime} />}
       {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
       
@@ -234,6 +258,7 @@ const SEO = ({
       
       <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(personSchema)}</script>
       {breadcrumbSchema && <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>}
       <script type="application/ld+json">{JSON.stringify(creativeWorkSchema)}</script>
       {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}

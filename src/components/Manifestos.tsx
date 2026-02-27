@@ -3,7 +3,8 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const Manifestos = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const dataSource = language === "en" ? "The Walking Worm" : "O Verme Passeia";
   const mandamentos = Array.from({ length: 10 }, (_, i) => t(`manifestos.${i}`));
   const sectionRef = useRef<HTMLElement>(null);
   const isVisible = useScrollAnimation(sectionRef, { threshold: 0.2 });
@@ -47,7 +48,7 @@ const Manifestos = () => {
                   <div className="flex-1 pt-2 sm:pt-3 md:pt-4">
                     <p 
                       className="mandamento-text font-mono text-base sm:text-lg md:text-xl lg:text-2xl text-foreground leading-relaxed group-hover:text-accent/90 transition-colors duration-300"
-                      data-source="O Verme Passeia"
+                      data-source={dataSource}
                       data-author="Nauiter Master"
                     >
                       {mandamento}

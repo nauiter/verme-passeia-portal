@@ -6,7 +6,8 @@ import { Quote } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const Ecos = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const dataSource = language === "en" ? "The Walking Worm" : "O Verme Passeia";
   const testimonials = Array.from({ length: 6 }, (_, i) => ({
     quote: t(`ecos.${i}.quote`),
     author: t(`ecos.${i}.author`),
@@ -64,7 +65,7 @@ const Ecos = () => {
                 <Quote className="w-6 h-6 text-accent/40 mb-4 transition-colors duration-300 group-hover:text-accent/60" />
                 <blockquote 
                   className="font-mono text-sm sm:text-base text-white/90 leading-relaxed italic mb-4"
-                  data-source="O Verme Passeia"
+                  data-source={dataSource}
                   data-testimonial="true"
                 >
                   "{testimonial.quote}"

@@ -3,16 +3,18 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import SEO from "@/components/SEO";
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Cookies = () => {
+  const { language } = useLanguage();
   const publishedTime = "2025-01-01T00:00:00+00:00";
   const modifiedTime = "2025-01-01T00:00:00+00:00";
 
   return (
     <>
       <SEO 
-        title="Política de Cookies | O Verme Passeia"
-        description="Saiba como utilizamos cookies para melhorar sua experiência no site O Verme Passeia."
+        title={language === "en" ? "Cookie Policy | The Walking Worm" : "Política de Cookies | O Verme Passeia"}
+        description={language === "en" ? "Learn how we use cookies to improve your experience on The Walking Worm." : "Saiba como utilizamos cookies para melhorar sua experiência no site O Verme Passeia."}
         path="/cookies"
         type="article"
         publishedTime={publishedTime}
