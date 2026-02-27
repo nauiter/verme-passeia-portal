@@ -30,6 +30,12 @@ const Dossies = () => {
     {
       title: t("dossies.2.title"),
       description: t("dossies.2.desc"),
+      url: "https://geometriadocaos.lovable.app/",
+      date: "2026"
+    },
+    {
+      title: t("dossies.3.title"),
+      description: t("dossies.3.desc"),
       isClassified: true,
       date: t("dossies.comingSoon")
     }
@@ -82,7 +88,7 @@ const Dossies = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {dossies.map((dossie, index) => 
               dossie.isClassified ? (
                 <div
