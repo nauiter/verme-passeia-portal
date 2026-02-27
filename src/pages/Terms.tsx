@@ -3,16 +3,18 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import SEO from "@/components/SEO";
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Terms = () => {
+  const { language } = useLanguage();
   const publishedTime = "2025-01-01T00:00:00+00:00";
   const modifiedTime = "2025-01-01T00:00:00+00:00";
 
   return (
     <>
       <SEO 
-        title="Termos de Uso | O Verme Passeia"
-        description="Leia os Termos de Uso do projeto O Verme Passeia. Condições de acesso e uso do site."
+        title={language === "en" ? "Terms of Use | The Walking Worm" : "Termos de Uso | O Verme Passeia"}
+        description={language === "en" ? "Read the Terms of Use for The Walking Worm project." : "Leia os Termos de Uso do projeto O Verme Passeia. Condições de acesso e uso do site."}
         path="/termos"
         type="article"
         publishedTime={publishedTime}

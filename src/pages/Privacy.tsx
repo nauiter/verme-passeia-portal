@@ -3,16 +3,18 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import SEO from "@/components/SEO";
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Privacy = () => {
+  const { language } = useLanguage();
   const publishedTime = "2025-01-01T00:00:00+00:00";
   const modifiedTime = "2025-01-01T00:00:00+00:00";
 
   return (
     <>
       <SEO 
-        title="Política de Privacidade | O Verme Passeia"
-        description="Conheça nossa Política de Privacidade e como tratamos seus dados de acordo com a LGPD."
+        title={language === "en" ? "Privacy Policy | The Walking Worm" : "Política de Privacidade | O Verme Passeia"}
+        description={language === "en" ? "Learn about our Privacy Policy and how we handle your data." : "Conheça nossa Política de Privacidade e como tratamos seus dados de acordo com a LGPD."}
         path="/privacidade"
         type="article"
         publishedTime={publishedTime}

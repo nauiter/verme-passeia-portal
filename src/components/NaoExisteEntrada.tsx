@@ -5,7 +5,8 @@ import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const NaoExisteEntrada = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const dataSource = language === "en" ? "The Walking Worm" : "O Verme Passeia";
   const paragrafos = [t("entrada.p0"), t("entrada.p1"), t("entrada.p2"), t("entrada.p3")];
   const pilares = Array.from({ length: 5 }, (_, i) => ({
     titulo: t(`entrada.pilar${i}.title`),
@@ -41,7 +42,7 @@ const NaoExisteEntrada = () => {
           <div className="w-16 h-px bg-accent mx-auto" />
           <blockquote
             className="font-mono text-lg md:text-xl italic text-white/90 text-center leading-relaxed"
-            data-source="O Verme Passeia"
+            data-source={dataSource}
             data-author="Nauiter Master"
           >
             {t("entrada.quote")}
@@ -55,7 +56,7 @@ const NaoExisteEntrada = () => {
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
                 style={{ transitionDelay: `${300 + i * 200}ms` }}
-                data-source="O Verme Passeia"
+                data-source={dataSource}
                 data-author="Nauiter Master"
               >
                 {p}
@@ -91,7 +92,7 @@ const NaoExisteEntrada = () => {
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
                 style={{ transitionDelay: `${800 + i * 150}ms` }}
-                data-source="O Verme Passeia"
+                data-source={dataSource}
                 data-author="Nauiter Master"
               >
                 <span className="font-mono text-4xl text-accent/20 absolute top-4 right-4">

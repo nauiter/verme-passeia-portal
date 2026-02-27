@@ -6,7 +6,8 @@ import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const Hidra = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const dataSource = language === "en" ? "The Walking Worm" : "O Verme Passeia";
   const sectionRef = useRef<HTMLElement>(null);
   const isVisible = useScrollAnimation(sectionRef, { threshold: 0.2 });
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -53,20 +54,20 @@ const Hidra = () => {
         <div className={`space-y-8 md:space-y-12 transition-all duration-1000 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
         }`}>
-          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source="O Verme Passeia" data-author="Nauiter Master">
+          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source={dataSource} data-author="Nauiter Master">
             {t("hidra.p1")}
             <br />
             {t("hidra.p1br")}
           </p>
-          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source="O Verme Passeia" data-author="Nauiter Master">
+          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source={dataSource} data-author="Nauiter Master">
             {t("hidra.p2")}
             <br />
             {t("hidra.p2br")}
           </p>
-          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source="O Verme Passeia" data-author="Nauiter Master">
+          <p className="font-mono text-lg sm:text-xl md:text-2xl lg:text-3xl italic text-foreground leading-relaxed" data-source={dataSource} data-author="Nauiter Master">
             {t("hidra.p3")}
           </p>
-          <p className="font-mono text-xl sm:text-2xl md:text-3xl lg:text-4xl text-accent italic tracking-widest pt-8 md:pt-12" data-source="O Verme Passeia" data-author="Nauiter Master">
+          <p className="font-mono text-xl sm:text-2xl md:text-3xl lg:text-4xl text-accent italic tracking-widest pt-8 md:pt-12" data-source={dataSource} data-author="Nauiter Master">
             {t("hidra.p4")}
           </p>
         </div>

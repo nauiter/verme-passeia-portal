@@ -5,7 +5,8 @@ import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const Quotes = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const dataSource = language === "en" ? "The Walking Worm" : "O Verme Passeia";
   const quotes = [t("quotes.0"), t("quotes.1"), t("quotes.2")];
   const [currentQuote, setCurrentQuote] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -42,7 +43,7 @@ const Quotes = () => {
                   ? `opacity-100 translate-y-0 ${isVisible ? '' : 'opacity-0 translate-y-12'}`
                   : "opacity-0 absolute translate-y-8"
               }`}
-              data-source="O Verme Passeia"
+              data-source={dataSource}
               data-author="Nauiter Master"
             >
               "{quote}"
