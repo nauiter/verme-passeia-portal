@@ -63,8 +63,10 @@ export const translations: TranslationDictionary = {
     "dossies.0.desc": "Uma análise sobre o peso da liderança envelhecida e seus reflexos na sociedade contemporânea.",
     "dossies.1.title": "É Melhor Ser Cachorro do Que Filho de Pobre no Brasil",
     "dossies.1.desc": "Desumanização seletiva e comoção calculada: como o Brasil escolhe quem merece empatia.",
-    "dossies.2.title": "[CLASSIFICADO]",
-    "dossies.2.desc": "Documento em preparação. Conteúdo restrito até liberação oficial.",
+    "dossies.2.title": "Geometria do Caos: Eleições 2026 e a Assinatura 666",
+    "dossies.2.desc": "Análise de inteligência sobre a convergência numérica 666 nas eleições de 2026.",
+    "dossies.3.title": "[CLASSIFICADO]",
+    "dossies.3.desc": "Documento em preparação. Conteúdo restrito até liberação oficial.",
     "dossies.comingSoon": "EM BREVE",
 
     // Hidra
@@ -253,8 +255,10 @@ export const translations: TranslationDictionary = {
     "dossies.0.desc": "An analysis of the weight of aged leadership and its reflections on contemporary society.",
     "dossies.1.title": "Better to Be a Dog Than a Poor Man's Child in Brazil",
     "dossies.1.desc": "Selective dehumanization and calculated empathy: how Brazil chooses who deserves compassion.",
-    "dossies.2.title": "[CLASSIFIED]",
-    "dossies.2.desc": "Document in preparation. Content restricted until official release.",
+    "dossies.2.title": "Geometry of Chaos: 2026 Elections and the 666 Signature",
+    "dossies.2.desc": "Intelligence analysis on the numerical convergence of 666 in Brazil's 2026 elections.",
+    "dossies.3.title": "[CLASSIFIED]",
+    "dossies.3.desc": "Document in preparation. Content restricted until official release.",
     "dossies.comingSoon": "COMING SOON",
 
     // Hidra
