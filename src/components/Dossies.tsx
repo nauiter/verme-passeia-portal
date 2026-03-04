@@ -1,6 +1,7 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { ScrollText, ExternalLink, Lock } from "lucide-react";
+import { ScrollText, ExternalLink, Lock, BookOpen } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 interface Dossie {
@@ -170,6 +171,20 @@ const Dossies = () => {
           >
             {t("dossies.footer")}
           </p>
+
+          <div
+            className={`text-center transition-all duration-700 delay-800 ${
+              contentVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+            }`}
+          >
+            <Link
+              to="/caderno"
+              className="inline-flex items-center gap-2 font-mono text-sm text-accent hover:text-accent/80 border border-accent/30 hover:border-accent/60 px-6 py-3 transition-all duration-300"
+            >
+              <BookOpen className="w-4 h-4" />
+              {t("caderno.teaser")}
+            </Link>
+          </div>
         </div>
       </div>
     </section>

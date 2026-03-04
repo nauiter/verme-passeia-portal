@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import SEO from "@/components/SEO";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import FooterNauiterMaster from "@/components/shared/FooterNauiterMaster";
@@ -60,6 +60,9 @@ const CadernoFragmento = () => {
   const { language, t } = useLanguage();
 
   const fragmento = fragmentos.find((f) => f.slug === slug);
+  const currentIndex = fragmentos.findIndex((f) => f.slug === slug);
+  const prevFragmento = currentIndex < fragmentos.length - 1 ? fragmentos[currentIndex + 1] : null;
+  const nextFragmento = currentIndex > 0 ? fragmentos[currentIndex - 1] : null;
 
   if (!fragmento) {
     return <Navigate to="/caderno" replace />;
@@ -128,6 +131,27 @@ const CadernoFragmento = () => {
               <BlocoRenderer key={index} bloco={bloco} />
             ))}
           </article>
+
+          <nav className="flex items-center justify-between mt-16 pt-8 border-t border-border" aria-label="Fragment navigation">
+            {prevFragmento ? (
+              <Link
+                to={`/caderno/${prevFragmento.slug}`}
+                className="group flex items-center gap-2 font-mono text-sm text-muted-foreground hover:text-accent transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+                <span>{t("caderno.prev")}</span>
+              </Link>
+            ) : <span />}
+            {nextFragmento ? (
+              <Link
+                to={`/caderno/${nextFragmento.slug}`}
+                className="group flex items-center gap-2 font-mono text-sm text-muted-foreground hover:text-accent transition-colors"
+              >
+                <span>{t("caderno.next")}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            ) : <span />}
+          </nav>
         </div>
         <FooterNauiterMaster />
       </div>

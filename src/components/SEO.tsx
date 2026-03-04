@@ -62,8 +62,8 @@ const SEO = ({
     "genre": language === "en" ? "Philosophy / Existentialism" : "Filosofia / Existencialismo",
     "inLanguage": inLanguage,
     "description": language === "en"
-      ? "A work born from the weight of existing without explanation. The Walking Worm doesn't offer answers — it offers company in the dark."
-      : "Nascido do peso de existir sem explicação. O Verme Passeia não oferece respostas — oferece companhia na escuridão.",
+      ? "A work born from the weight of existing without explanation. The Walking Worm doesn't offer answers, it offers company in the dark."
+      : "Nascido do peso de existir sem explicação. O Verme Passeia não oferece respostas, oferece companhia na escuridão.",
     "sameAs": [
       "https://twitter.com/overmepasseia",
       "https://www.youtube.com/@overmepasseia",
@@ -234,13 +234,32 @@ const SEO = ({
     "contentRating": "general"
   } : null;
 
+  const isFragment = path.startsWith("/caderno/") && path !== "/caderno";
+
   const breadcrumbSchema = path !== "/" ? {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
+    "itemListElement": isFragment ? [
+      { "@type": "ListItem", "position": 1, "name": language === "en" ? "Home" : "Início", "item": baseUrl },
+      { "@type": "ListItem", "position": 2, "name": language === "en" ? "Worm Notebook" : "Caderno do Verme", "item": `${baseUrl}/caderno` },
+      { "@type": "ListItem", "position": 3, "name": resolvedTitle, "item": fullUrl }
+    ] : [
       { "@type": "ListItem", "position": 1, "name": language === "en" ? "Home" : "Início", "item": baseUrl },
       { "@type": "ListItem", "position": 2, "name": resolvedTitle, "item": fullUrl }
     ]
+  } : null;
+
+  const fragmentArticleSchema = isFragment && publishedTime ? {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": resolvedTitle,
+    "description": resolvedDescription,
+    "author": { "@type": "Person", "name": "Nauiter Master", "url": "https://nauitermaster.com/pt" },
+    "publisher": { "@type": "Organization", "name": language === "en" ? "The Walking Worm" : "O Verme Passeia", "logo": { "@type": "ImageObject", "url": ogImage } },
+    "datePublished": publishedTime,
+    "dateModified": modifiedTime || publishedTime,
+    "mainEntityOfPage": fullUrl,
+    "inLanguage": inLanguage
   } : null;
 
   const speakableSchema = path === "/" ? {
@@ -315,6 +334,7 @@ const SEO = ({
       {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
       {speakableSchema && <script type="application/ld+json">{JSON.stringify(speakableSchema)}</script>}
       {articleSchema && <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>}
+      {fragmentArticleSchema && <script type="application/ld+json">{JSON.stringify(fragmentArticleSchema)}</script>}
     </Helmet>
   );
 };
