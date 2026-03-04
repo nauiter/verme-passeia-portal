@@ -59,8 +59,8 @@ const SEO = ({
     "url": baseUrl,
     "logo": ogImage,
     "description": language === "en"
-      ? "The Walking Worm is a poetic-existential manifesto exploring isolation, silent survival, and contemporary existential philosophy."
-      : "O Verme Passeia é um manifesto poético-existencial que explora isolamento, sobrevivência silenciosa e filosofia existencial contemporânea.",
+      ? "A work born from the weight of existing without explanation. The Walking Worm doesn't offer answers, it offers company in the dark."
+      : "Nascido do peso de existir sem explicação. O Verme Passeia não oferece respostas, oferece companhia na escuridão.",
     "sameAs": [
       "https://twitter.com/overmepasseia",
       "https://www.youtube.com/@overmepasseia",
@@ -116,7 +116,7 @@ const SEO = ({
         "name": "What is The Walking Worm?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Walking Worm is a poetic-existential manifesto created by Nauiter Master. A work that explores themes of isolation, silent survival, and contemporary existential philosophy through experimental poetry and prose."
+          "text": "The Walking Worm is a work created by Nauiter Master for those who have felt the weight of existing without being able to name it. It does not explain. It accompanies."
         }
       },
       {
@@ -141,7 +141,7 @@ const SEO = ({
         "name": "O que é O Verme Passeia?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "O Verme Passeia é um manifesto poético-existencial criado por Nauiter Master. Uma obra que explora temas de isolamento, sobrevivência silenciosa e filosofia existencial contemporânea através de poesia e prosa experimental."
+          "text": "O Verme Passeia é uma obra de Nauiter Master para quem já sentiu o peso de existir sem conseguir nomear. Ele não explica. Ele acompanha."
         }
       },
       {
