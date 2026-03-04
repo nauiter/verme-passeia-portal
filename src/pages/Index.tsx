@@ -7,8 +7,6 @@ import ScrollToTop from "@/components/ScrollToTop";
 import LoadingSkeleton from "@/components/LoadingSkeleton";
 import SEO from "@/components/SEO";
 import FloatingParticles from "@/components/FloatingParticles";
-import AnchorNavigation from "@/components/AnchorNavigation";
-import LanguageToggle from "@/components/LanguageToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 // Lazy load components below the fold
@@ -33,8 +31,6 @@ const Index = () => {
         {t("skip")}
       </a>
       <FloatingParticles />
-      <LanguageToggle />
-      <AnchorNavigation />
       <main id="main-content" className="min-h-screen relative" role="main" tabIndex={-1}>
         <BackgroundMusic />
         <section id="hero" aria-label={t("section.hero")}>

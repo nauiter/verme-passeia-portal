@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import SEO from "@/components/SEO";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import FooterNauiterMaster from "@/components/shared/FooterNauiterMaster";
-import LanguageToggle from "@/components/LanguageToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { fragmentos, type FragmentoBloco } from "@/data/caderno";
 
@@ -81,9 +80,8 @@ const CadernoFragmento = () => {
         publishedTime={isoDate}
         modifiedTime={isoDate}
       />
-      <LanguageToggle />
       <div className="min-h-screen bg-background text-foreground flex flex-col">
-        <div className="container mx-auto px-4 py-16 max-w-3xl flex-1">
+        <div className="container mx-auto px-4 pt-28 md:pt-32 pb-16 max-w-3xl flex-1">
           <Breadcrumb
             items={[
               { label: t("caderno.title"), path: "/caderno" },
