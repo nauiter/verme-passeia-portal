@@ -25,14 +25,7 @@ const TopNavigation = () => {
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 flex items-center justify-between">
-        {/* Logo */}
-        <Link
-          to="/"
-          className="font-mono text-sm md:text-base tracking-widest uppercase text-foreground hover:text-accent transition-colors duration-300"
-        >
-          {logoText}
-        </Link>
+      <div className="container mx-auto px-4 flex items-center justify-end">
 
         {/* Right side */}
         <div className="flex items-center gap-3 font-mono text-xs tracking-widest">
