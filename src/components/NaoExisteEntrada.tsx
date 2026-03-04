@@ -36,7 +36,7 @@ const NaoExisteEntrada = () => {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}
         >
-          <h2 className="font-mono text-2xl md:text-4xl text-accent tracking-widest uppercase text-center">
+          <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-accent tracking-[0.15em] uppercase text-center">
             {t("entrada.title")}
           </h2>
           <div className="w-16 h-px bg-accent mx-auto" />

@@ -27,7 +27,7 @@ const Reflections = () => {
             }`}
           >
             <div className="w-16 h-px bg-accent mx-auto mb-6 md:mb-8"></div>
-            <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-wider uppercase text-foreground">
+            <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[0.15em] uppercase text-foreground">
               {t("reflections.title")}
             </h2>
           </div>
@@ -44,7 +44,7 @@ const Reflections = () => {
                 }}
               >
                 <div className="space-y-4 md:space-y-6">
-                  <h3 className="font-sans text-xl sm:text-2xl md:text-3xl font-bold tracking-wider uppercase text-accent group-hover:text-accent/80 transition-colors duration-300">
+                  <h3 className="font-sans text-xl sm:text-2xl md:text-3xl font-bold tracking-[0.15em] uppercase text-accent group-hover:text-accent/80 transition-colors duration-300">
                     {reflection.title}
                   </h3>
                   <div className="w-12 h-px bg-muted-foreground/30 group-hover:bg-accent/50 transition-colors duration-300"></div>

@@ -29,7 +29,7 @@ const About = () => {
           >
             <div className={`transition-all duration-700 ${textVisible ? 'opacity-100' : 'opacity-0'}`}>
               <div className={`w-16 h-px bg-accent mb-8 transition-all duration-700 delay-100 ${textVisible ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'}`}></div>
-              <h2 className={`font-sans text-4xl md:text-5xl lg:text-6xl font-bold tracking-wider uppercase text-foreground transition-all duration-700 delay-200 ${textVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+              <h2 className={`font-sans text-4xl md:text-5xl lg:text-6xl font-bold tracking-[0.15em] uppercase text-foreground transition-all duration-700 delay-200 ${textVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                 {t("about.title")}
               </h2>
             </div>
