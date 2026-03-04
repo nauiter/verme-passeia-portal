@@ -9,6 +9,8 @@ import Index from "./pages/Index";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import Cookies from "./pages/Cookies";
+import Caderno from "./pages/Caderno";
+import CadernoFragmento from "./pages/CadernoFragmento";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +28,8 @@ const App = () => (
               <Route path="/termos" element={<Terms />} />
               <Route path="/privacidade" element={<Privacy />} />
               <Route path="/cookies" element={<Cookies />} />
+              <Route path="/caderno" element={<Caderno />} />
+              <Route path="/caderno/:slug" element={<CadernoFragmento />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
