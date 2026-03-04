@@ -5,7 +5,7 @@ export const translations: TranslationDictionary = {
     // Hero
     "hero.title": "O Verme Passeia",
     "hero.subtitle": "\"Sem aplauso, sem destino, sem sentido... Ainda assim, o Verme continua a rastejar.\"",
-    "hero.description": "Um manifesto visual e poético sobre isolamento, lucidez e sobrevivência silenciosa em meio à ruína moderna.",
+    "hero.description": "Para quem já sentiu o peso de existir sem conseguir explicar. Para quem rasteja quando o mundo exige que se voe.",
     "hero.aria": "Seção principal, O Verme Passeia",
     "hero.scrollDown": "Rolar para baixo",
     "hero.imgAlt": "Escadaria em espiral descendente em estrutura brutalista, representando o caminho introspectivo do Verme",
@@ -23,9 +23,9 @@ export const translations: TranslationDictionary = {
     "reflections.0.title": "Solidão",
     "reflections.0.text": "No vazio dos espaços esquecidos, o Verme encontra companhia. Não na presença, mas na ausência. Não na luz, mas na sombra que ela projeta.",
     "reflections.1.title": "Lucidez",
-    "reflections.1.text": "Ver o mundo como ele é, frio, indiferente, belo em sua crueldade, não é desesperança. É aceitação. É liberdade.",
+    "reflections.1.text": "Ver o mundo frio e indiferente não parte o coração. O que parte é perceber que você sempre soube disso, e mesmo assim tentou acreditar no contrário.",
     "reflections.2.title": "Rastejo",
-    "reflections.2.text": "Avançar sem pressa, sem destino. O movimento não tem propósito além de si mesmo. O caminho é tudo o que resta.",
+    "reflections.2.text": "Avançar sem destino não é derrota. É a única forma honesta de se mover quando todas as direções prometem o mesmo nada.",
 
     // About
     "about.title": "Conceito",
@@ -33,7 +33,7 @@ export const translations: TranslationDictionary = {
     "about.p1": "Nascido do caos urbano e da solidão hiperconectada,",
     "about.highlight": "O Verme Passeia",
     "about.p1end": "é um refúgio de melancolia e reflexão.",
-    "about.p2": "Um percurso rastejante por ruínas concretas da existência, onde se encontra beleza na decadência e silêncio no concreto.",
+    "about.p2": "Aqui não se oferece resposta. Se oferece companhia no peso. Um lugar onde a melancolia não precisa se justificar.",
     "about.p3": "O Verme não procura luz. Ele procura sentido.",
     "about.imgAlt": "Torre solitária em névoa brutalista",
 
@@ -77,7 +77,7 @@ export const translations: TranslationDictionary = {
     "hidra.p2": "Porque cada verme que cai",
     "hidra.p2br": "não encerra nada.",
     "hidra.p3": "Ele apenas se multiplica.",
-    "hidra.p4": "Seja Verme...",
+    "hidra.p4": "Seja Verme. Como sempre foi.",
 
     // Ecos
     "ecos.title": "Ecos no Concreto",
@@ -122,13 +122,13 @@ export const translations: TranslationDictionary = {
     "community.title": "Acompanhe os rastros do Verme.",
     "community.aria": "Redes sociais e comunidade",
     "community.quote": "\"O Verme não procura luz. Ele procura sentido.\"",
-    "community.cta": "Seja um parceiro do Verme",
+    "community.cta": "Rasteje junto. Do seu jeito.",
     "community.reddit": "Comunidade",
     "community.newsletter": "Newsletter",
 
     // Donation
-    "donation.title": "Ajude a levar a palavra do Verme",
-    "donation.subtitle": "Juntos somos mais fortes.",
+    "donation.title": "Se o Verme chegou até você, talvez valha a pena que ele chegue a outros.",
+    "donation.subtitle": "Não é força. É só continuar.",
     "donation.aria": "Doe para o Verme",
     "donation.link": "Fazer doação via Pix",
     "donation.qrAlt": "QR Code para doação via Pix",
@@ -197,7 +197,7 @@ export const translations: TranslationDictionary = {
     // Hero
     "hero.title": "The Walking Worm",
     "hero.subtitle": "\"No applause, no destination, no meaning... And still, the Worm keeps crawling.\"",
-    "hero.description": "A visual and poetic manifesto about isolation, lucidity, and silent survival amid modern ruin.",
+    "hero.description": "For those who have felt the weight of being alive without being able to explain why. For those who crawl when the world demands flight.",
     "hero.aria": "Main section, The Walking Worm",
     "hero.scrollDown": "Scroll down",
     "hero.imgAlt": "Descending spiral staircase in brutalist structure, representing the Worm's introspective path",
@@ -215,9 +215,9 @@ export const translations: TranslationDictionary = {
     "reflections.0.title": "Solitude",
     "reflections.0.text": "In the emptiness of forgotten spaces, the Worm finds company. Not in presence, but in absence. Not in light, but in the shadow it casts.",
     "reflections.1.title": "Lucidity",
-    "reflections.1.text": "To see the world as it is — cold, indifferent, beautiful in its cruelty — is not despair. It is acceptance. It is freedom.",
+    "reflections.1.text": "Seeing the world cold and indifferent doesn't break you. What breaks you is realizing you always knew and still tried to believe otherwise.",
     "reflections.2.title": "Crawling",
-    "reflections.2.text": "Moving forward without haste, without destination. Movement has no purpose beyond itself. The path is all that remains.",
+    "reflections.2.text": "Moving without destination is not defeat. It is the only honest way to move when every direction promises the same nothing.",
 
     // About
     "about.title": "Concept",
@@ -225,7 +225,7 @@ export const translations: TranslationDictionary = {
     "about.p1": "Born from urban chaos and hyperconnected solitude,",
     "about.highlight": "The Walking Worm",
     "about.p1end": "is a refuge of melancholy and reflection.",
-    "about.p2": "A crawling journey through the concrete ruins of existence, finding beauty in decay and silence in the concrete.",
+    "about.p2": "No answers are offered here. Only company in the weight. A place where melancholy doesn't need to justify itself.",
     "about.p3": "The Worm does not seek light. It seeks meaning.",
     "about.imgAlt": "Lonely tower in brutalist fog",
 
@@ -269,7 +269,7 @@ export const translations: TranslationDictionary = {
     "hidra.p2": "Because every worm that falls",
     "hidra.p2br": "ends nothing.",
     "hidra.p3": "It only multiplies.",
-    "hidra.p4": "Be a Worm...",
+    "hidra.p4": "Be a Worm. Like you always were.",
 
     // Ecos
     "ecos.title": "Echoes in Concrete",
@@ -314,13 +314,13 @@ export const translations: TranslationDictionary = {
     "community.title": "Follow the Worm's trail.",
     "community.aria": "Social media and community",
     "community.quote": "\"The Worm does not seek light. It seeks meaning.\"",
-    "community.cta": "Become a Worm partner",
+    "community.cta": "Crawl with us. At your own pace.",
     "community.reddit": "Community",
     "community.newsletter": "Newsletter",
 
     // Donation
-    "donation.title": "Help spread the word of the Worm",
-    "donation.subtitle": "Together we are stronger.",
+    "donation.title": "If the Worm found its way to you, maybe it's worth letting it find others.",
+    "donation.subtitle": "Not strength. Just continuing.",
     "donation.aria": "Donate to the Worm",
     "donation.link": "Donate via Pix",
     "donation.qrAlt": "QR Code for Pix donation",
