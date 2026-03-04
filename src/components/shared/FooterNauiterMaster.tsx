@@ -20,6 +20,9 @@ const FooterNauiterMaster = () => {
             <Link to="/cookies" className="text-muted-foreground hover:text-accent transition-colors">
               {t("footer.cookies")}
             </Link>
+            <Link to="/caderno" className="text-muted-foreground hover:text-accent transition-colors">
+              {t("nav.caderno")}
+            </Link>
           </div>
           
           <div className="space-y-2">

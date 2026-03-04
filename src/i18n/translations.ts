@@ -169,6 +169,9 @@ export const translations: TranslationDictionary = {
     "caderno.subtitle": "Registros, fragmentos e pesquisas do arquivo.",
     "caderno.back": "Voltar ao Caderno",
     "caderno.readMore": "Ler fragmento",
+    "caderno.teaser": "Acessar o Caderno do Verme",
+    "caderno.prev": "Fragmento anterior",
+    "caderno.next": "Próximo fragmento",
 
     // BackgroundMusic
     "music.mute": "Silenciar música",
@@ -368,6 +371,9 @@ export const translations: TranslationDictionary = {
     "caderno.subtitle": "Records, fragments and research from the archive.",
     "caderno.back": "Back to Notebook",
     "caderno.readMore": "Read fragment",
+    "caderno.teaser": "Access the Worm Notebook",
+    "caderno.prev": "Previous fragment",
+    "caderno.next": "Next fragment",
 
     // BackgroundMusic
     "music.mute": "Mute music",
