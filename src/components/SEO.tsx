@@ -23,8 +23,8 @@ const SEO = ({
   const { language } = useLanguage();
   
   const defaultTitle = language === "en" 
-    ? "The Walking Worm | Nauiter Master" 
-    : "O Verme Passeia | Nauiter Master";
+    ? "The Walking Worm" 
+    : "O Verme Passeia";
   const defaultDescription = language === "en"
     ? "No applause, no destination, no meaning... And still, the Worm keeps crawling."
     : "Sem aplauso, sem destino, sem sentido... Ainda assim, o Verme continua a rastejar.";
