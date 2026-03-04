@@ -42,7 +42,7 @@ const BlocoRenderer = ({ bloco }: { bloco: FragmentoBloco }) => {
         <ul className="space-y-3 my-6 pl-0">
           {bloco.itens?.map((item, i) => (
             <li key={i} className="font-mono text-sm md:text-base text-foreground/80 leading-relaxed flex gap-2">
-              <span className="text-accent shrink-0">,</span>
+              <span className="text-accent shrink-0">—</span>
               <span>{item}</span>
             </li>
           ))}
