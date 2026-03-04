@@ -12,6 +12,7 @@ import Cookies from "./pages/Cookies";
 import Caderno from "./pages/Caderno";
 import CadernoFragmento from "./pages/CadernoFragmento";
 import NotFound from "./pages/NotFound";
+import TopNavigation from "./components/TopNavigation";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +24,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <TopNavigation />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/termos" element={<Terms />} />
