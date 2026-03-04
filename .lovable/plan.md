@@ -1,45 +1,52 @@
 
 
-# Revisao SEO + GEO — Melhorias
+# Revisão de Copy OVP — PT + EN
 
-## Problemas encontrados
-
-1. **Datas desatualizadas**: `dateModified` no Article schema e `lastmod` no sitemap.xml ainda dizem 2025-02. O conteudo foi atualizado agora (2026-02-27).
-2. **WebSite schema author incorreto**: Usa `siteName` em vez de "Nauiter Master" como Person.
-3. **Organization schema sem `description`**.
-4. **robots.txt nao inclui AI crawlers**: GPTBot, ClaudeBot, PerplexityBot, etc. nao estao listados. Para GEO (Generative Engine Optimization), e importante permitir explicitamente esses bots.
-5. **`data-source` hardcoded em PT**: Os atributos `data-source="O Verme Passeia"` nos componentes nao mudam para "The Walking Worm" em EN — prejudica citabilidade por LLMs na versao inglesa.
-6. **Paginas legais (Terms, Privacy, Cookies) com titulo SEO fixo em PT**: Se o usuario esta em EN, o titulo continua "Termos de Uso | O Verme Passeia".
-7. **Falta `og:locale:alternate`** para indicar ao Facebook/LinkedIn que existe versao em outro idioma.
-8. **Falta `Person` schema para Nauiter Master** como entidade independente — ajuda Google Knowledge Panel.
+Substituições diretas de strings, sem alterar estrutura ou lógica.
 
 ---
 
-## Implementacao
+## 1. `src/i18n/translations.ts`
 
-### 1. `public/sitemap.xml`
-- Atualizar `<lastmod>` da homepage para `2026-02-27`
+### PT (7 chaves)
+| Chave | Novo valor |
+|---|---|
+| `hero.description` | "Para quem já sentiu o peso de existir sem conseguir explicar. Para quem rasteja quando o mundo exige que se voe." |
+| `reflections.1.text` | "Ver o mundo frio e indiferente não parte o coração. O que parte é perceber que você sempre soube disso, e mesmo assim tentou acreditar no contrário." |
+| `reflections.2.text` | "Avançar sem destino não é derrota. É a única forma honesta de se mover quando todas as direções prometem o mesmo nada." |
+| `about.p2` | "Aqui não se oferece resposta. Se oferece companhia no peso. Um lugar onde a melancolia não precisa se justificar." |
+| `hidra.p4` | "Seja Verme. Como sempre foi." |
+| `community.cta` | "Rasteje junto. Do seu jeito." |
+| `donation.title` | "Se o Verme chegou até você, talvez valha a pena que ele chegue a outros." |
+| `donation.subtitle` | "Não é força. É só continuar." |
 
-### 2. `public/robots.txt`
-- Adicionar `User-agent: GPTBot`, `User-agent: ClaudeBot`, `User-agent: PerplexityBot`, `User-agent: Bytespider`, `User-agent: CCBot` com `Allow: /`
-
-### 3. `src/components/SEO.tsx`
-- Atualizar `dateModified` no Article schema para `2026-02-27`
-- Corrigir `websiteSchema.author` para `{ "@type": "Person", "name": "Nauiter Master" }`
-- Adicionar `description` ao `organizationSchema`
-- Adicionar `og:locale:alternate` meta tag (pt_BR quando EN, en_US quando PT)
-- Adicionar `PersonSchema` para Nauiter Master com `sameAs` links e `url`
-
-### 4. `src/components/Quotes.tsx`, `Hidra.tsx`, `Manifestos.tsx`, `NaoExisteEntrada.tsx`, `Ecos.tsx`
-- Tornar `data-source` dinamico: usar `useLanguage()` para alternar entre "O Verme Passeia" e "The Walking Worm"
-
-### 5. `src/pages/Terms.tsx`, `Privacy.tsx`, `Cookies.tsx`
-- Tornar titulo e description do SEO dinamicos com `useLanguage()` para que adaptem ao idioma ativo
+### EN (7 chaves)
+| Chave | Novo valor |
+|---|---|
+| `hero.description` | "For those who have felt the weight of being alive without being able to explain why. For those who crawl when the world demands flight." |
+| `reflections.1.text` | "Seeing the world cold and indifferent doesn't break you. What breaks you is realizing you always knew — and still tried to believe otherwise." |
+| `reflections.2.text` | "Moving without destination is not defeat. It is the only honest way to move when every direction promises the same nothing." |
+| `about.p2` | "No answers are offered here. Only company in the weight. A place where melancholy doesn't need to justify itself." |
+| `hidra.p4` | "Be a Worm. Like you always were." |
+| `community.cta` | "Crawl with us. At your own pace." |
+| `donation.title` | "If the Worm found its way to you, maybe it's worth letting it find others." |
+| `donation.subtitle` | "Not strength. Just continuing." |
 
 ---
 
-## O que NAO muda
-- Dominio, handles sociais, URLs do sitemap
-- Estrutura de componentes
-- index.html (fallback estatico em PT permanece)
+## 2. `src/components/SEO.tsx`
+
+### Organization description
+- **PT**: "Nascido do peso de existir sem explicação. O Verme Passeia não oferece respostas — oferece companhia na escuridão."
+- **EN**: "A work born from the weight of existing without explanation. The Walking Worm doesn't offer answers — it offers company in the dark."
+
+### FAQ Answer — "O que é O Verme Passeia?" / "What is The Walking Worm?"
+- **PT**: "O Verme Passeia é uma obra de Nauiter Master para quem já sentiu o peso de existir sem conseguir nomear. Ele não explica. Ele acompanha."
+- **EN**: "The Walking Worm is a work created by Nauiter Master for those who have felt the weight of existing without being able to name it. It does not explain. It accompanies."
+
+---
+
+## O que NÃO muda
+- Nenhuma chave, estrutura, lógica ou componente é alterado
+- Apenas valores de string são substituídos
 
