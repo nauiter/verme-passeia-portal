@@ -26,7 +26,7 @@ const DoeParaOVerme = () => {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 text-center md:text-left">
             <div className="space-y-5">
               <div>
-                <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[0.15em] uppercase text-foreground mb-4">
+                <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.15em] uppercase text-foreground mb-4">
                   {t("donation.title")}
                 </h2>
                 <div className={`w-24 h-px bg-accent mx-auto md:mx-0 transition-all duration-700 delay-200 ${
