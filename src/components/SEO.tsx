@@ -143,7 +143,7 @@ const SEO = ({
         "name": "What are the Commandments of the Worm?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The Commandments of the Worm are poetic-philosophical principles that guide the existential posture of those who crawl. They are not rules — they are recognitions."
+          "text": "The Commandments of the Worm are poetic-philosophical principles that guide the existential posture of those who crawl. They are not rules, they are recognitions."
         }
       },
       {
@@ -151,7 +151,7 @@ const SEO = ({
         "name": "What does it mean to be a Worm?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "To be a Worm is to accept the weight of existing without pretending it is light. It is not weakness — it is honesty in a world that demands performance."
+          "text": "To be a Worm is to accept the weight of existing without pretending it is light. It is not weakness, it is honesty in a world that demands performance."
         }
       },
       {
@@ -192,7 +192,7 @@ const SEO = ({
         "name": "O que são os Mandamentos do Verme?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Os Mandamentos do Verme são princípios poético-filosóficos que orientam a postura existencial de quem rasteja. Não são regras — são reconhecimentos."
+          "text": "Os Mandamentos do Verme são princípios poético-filosóficos que orientam a postura existencial de quem rasteja. Não são regras, são reconhecimentos."
         }
       },
       {
@@ -200,7 +200,7 @@ const SEO = ({
         "name": "O que significa ser Verme?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ser Verme é aceitar o peso de existir sem fingir que é leve. Não é fraqueza — é honestidade num mundo que exige performance."
+          "text": "Ser Verme é aceitar o peso de existir sem fingir que é leve. Não é fraqueza, é honestidade num mundo que exige performance."
         }
       },
       {
