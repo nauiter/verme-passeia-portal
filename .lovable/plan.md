@@ -1,45 +1,43 @@
 
 
-# Consistência Tipográfica OVP
+# Caderno do Verme — Plano de Implementação
 
-5 correções cirúrgicas em classes CSS de h2/h3, sem alterar conteúdo, cores, animações ou lógica.
+Criar o sistema de arquivo de fragmentos filosóficos do OVP: dados, listagem, página individual, rotas, sitemap e traduções.
 
 ---
 
-## 1. `NaoExisteEntrada.tsx` — h2 (linha 39)
-```
-De:   font-mono text-2xl md:text-4xl text-accent tracking-widest uppercase text-center
-Para: font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-accent tracking-[0.15em] uppercase text-center
+## 1. `src/data/caderno.ts` — Arquivo de dados
+Criar com as interfaces `Fragmento` e `FragmentoBloco` e o primeiro fragmento (001 - "A Matemática do Descarte Humano") exatamente como especificado no prompt, com conteúdo bilíngue completo.
+
+## 2. `src/pages/Caderno.tsx` — Página de listagem `/caderno`
+- Layout brutalista com `SEO`, `Breadcrumb`, `FooterNauiterMaster`, `LanguageToggle`
+- Header: "CADERNO DO VERME" / "WORM NOTEBOOK" no padrão tipográfico do projeto
+- Subtítulo em `font-mono text-muted-foreground`
+- Cards dos fragmentos: número (`text-accent font-mono text-xs tracking-widest`), título (`font-sans font-bold`), descrição (`font-mono text-sm text-muted-foreground`), data
+- Link para `/caderno/[slug]`
+
+## 3. `src/pages/CadernoFragmento.tsx` — Página do fragmento `/caderno/:slug`
+- Renderização por tipo de bloco: `paragrafo`, `citacao`, `destaque`, `topicos`, `divisor`
+- Header com número, título (padrão tipográfico), subtítulo, tags como chips, data
+- SEO dinâmico com `type="article"`, `publishedTime`/`modifiedTime`
+- Botão "Voltar ao Caderno" no padrão do `Terms.tsx`
+
+## 4. `src/App.tsx` — Adicionar rotas
+```tsx
+<Route path="/caderno" element={<Caderno />} />
+<Route path="/caderno/:slug" element={<CadernoFragmento />} />
 ```
 
-## 2. `Community.tsx` — h2 (linha 55)
-```
-De:   font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[0.15em] uppercase
-Para: font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[0.15em] uppercase
-```
+## 5. `public/sitemap.xml` — Adicionar URLs
+- `/caderno` com priority 0.8
+- `/caderno/matematica-do-descarte-humano` com priority 0.7
 
-## 3. `DoeParaOVerme.tsx` — h2 (linha 29)
-```
-De:   font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.15em] uppercase
-Para: font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[0.15em] uppercase
-```
-
-## 4. `About.tsx` — h2 (linha 32)
-```
-De:   tracking-wider
-Para: tracking-[0.15em]
-```
-
-## 5. `Reflections.tsx` — h2 (linha 30) e h3 (linha 47)
-```
-h2: tracking-wider → tracking-[0.15em]
-h3: tracking-wider → tracking-[0.15em]
-```
+## 6. `src/i18n/translations.ts` — Chaves de navegação
+Adicionar `nav.caderno`, `caderno.title`, `caderno.subtitle`, `caderno.back`, `caderno.readMore` em PT e EN.
 
 ---
 
 ## O que NÃO muda
-- Conteúdo textual, cores, opacidades, animações, transições
-- Componentes não listados
-- Tamanhos de corpo de texto (p, span)
+- Nenhum componente ou página existente além de `App.tsx` e `translations.ts`
+- Design system, tokens, hooks, contextos existentes
 
