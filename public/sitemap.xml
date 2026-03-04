@@ -41,4 +41,19 @@
     <priority>0.5</priority>
   </url>
   
+  <!-- Caderno do Verme -->
+  <url>
+    <loc>https://overmepasseia.com.br/caderno</loc>
+    <lastmod>2026-03-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/matematica-do-descarte-humano</loc>
+    <lastmod>2026-03-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
 </urlset>

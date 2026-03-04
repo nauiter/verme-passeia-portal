@@ -1,0 +1,138 @@
+import { useParams, Link, Navigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
+import SEO from "@/components/SEO";
+import Breadcrumb from "@/components/shared/Breadcrumb";
+import FooterNauiterMaster from "@/components/shared/FooterNauiterMaster";
+import LanguageToggle from "@/components/LanguageToggle";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { fragmentos, type FragmentoBloco } from "@/data/caderno";
+
+const BlocoRenderer = ({ bloco }: { bloco: FragmentoBloco }) => {
+  switch (bloco.tipo) {
+    case "paragrafo":
+      return (
+        <p className="font-mono text-base md:text-lg text-foreground/80 leading-relaxed">
+          {bloco.texto}
+        </p>
+      );
+    case "citacao":
+      return (
+        <blockquote className="border-l-2 border-accent pl-6 py-2 my-8">
+          <p className="font-mono italic text-foreground text-lg md:text-xl leading-relaxed">
+            {bloco.texto}
+          </p>
+          {bloco.autor && (
+            <cite className="font-mono text-sm text-muted-foreground mt-2 block not-italic">
+              {bloco.autor}
+            </cite>
+          )}
+        </blockquote>
+      );
+    case "destaque":
+      return (
+        <div className="bg-card border border-border p-6 md:p-8 my-8">
+          <p className="font-sans font-bold text-foreground text-lg md:text-xl leading-relaxed">
+            {bloco.texto}
+          </p>
+        </div>
+      );
+    case "topicos":
+      return (
+        <ul className="space-y-3 my-6 pl-0">
+          {bloco.itens?.map((item, i) => (
+            <li key={i} className="font-mono text-sm md:text-base text-foreground/80 leading-relaxed flex gap-2">
+              <span className="text-accent shrink-0">,</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    case "divisor":
+      return <hr className="border-border my-8" />;
+    default:
+      return null;
+  }
+};
+
+const CadernoFragmento = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const { language, t } = useLanguage();
+
+  const fragmento = fragmentos.find((f) => f.slug === slug);
+
+  if (!fragmento) {
+    return <Navigate to="/caderno" replace />;
+  }
+
+  const blocos = fragmento.conteudo[language];
+  const isoDate = `${fragmento.data}T00:00:00+00:00`;
+
+  return (
+    <>
+      <SEO
+        title={`${fragmento.titulo[language]} | ${language === "en" ? "The Walking Worm" : "O Verme Passeia"}`}
+        description={fragmento.descricao[language]}
+        path={`/caderno/${fragmento.slug}`}
+        type="article"
+        publishedTime={isoDate}
+        modifiedTime={isoDate}
+      />
+      <LanguageToggle />
+      <div className="min-h-screen bg-background text-foreground flex flex-col">
+        <div className="container mx-auto px-4 py-16 max-w-3xl flex-1">
+          <Breadcrumb
+            items={[
+              { label: t("caderno.title"), path: "/caderno" },
+              { label: fragmento.titulo[language] },
+            ]}
+          />
+
+          <Link to="/caderno">
+            <Button
+              variant="ghost"
+              className="mb-8 border-2 border-foreground/20 hover:border-foreground/40 hover:bg-secondary"
+            >
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              {t("caderno.back")}
+            </Button>
+          </Link>
+
+          <header className="mb-12">
+            <span className="font-mono text-xs text-accent tracking-widest uppercase block mb-4">
+              {fragmento.numero}
+            </span>
+            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold tracking-[0.15em] uppercase text-foreground mb-4">
+              {fragmento.titulo[language]}
+            </h1>
+            <p className="font-mono text-base md:text-lg italic text-muted-foreground mb-6">
+              {fragmento.subtitulo[language]}
+            </p>
+            <div className="flex flex-wrap gap-2 mb-4">
+              {fragmento.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="font-mono text-xs text-muted-foreground border border-border px-2 py-0.5"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <span className="font-mono text-xs text-muted-foreground/60">
+              {fragmento.data}
+            </span>
+          </header>
+
+          <article className="space-y-6">
+            {blocos.map((bloco, index) => (
+              <BlocoRenderer key={index} bloco={bloco} />
+            ))}
+          </article>
+        </div>
+        <FooterNauiterMaster />
+      </div>
+    </>
+  );
+};
+
+export default CadernoFragmento;

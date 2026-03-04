@@ -161,7 +161,14 @@ export const translations: TranslationDictionary = {
     "nav.ecos": "Ecos",
     "nav.entrada": "Entrada",
     "nav.comunidade": "Comunidade",
+    "nav.caderno": "Caderno",
     "nav.goTo": "Ir para",
+
+    // Caderno
+    "caderno.title": "Caderno do Verme",
+    "caderno.subtitle": "Registros, fragmentos e pesquisas do arquivo.",
+    "caderno.back": "Voltar ao Caderno",
+    "caderno.readMore": "Ler fragmento",
 
     // BackgroundMusic
     "music.mute": "Silenciar música",
@@ -353,7 +360,14 @@ export const translations: TranslationDictionary = {
     "nav.ecos": "Echoes",
     "nav.entrada": "Entry",
     "nav.comunidade": "Community",
+    "nav.caderno": "Notebook",
     "nav.goTo": "Go to",
+
+    // Caderno
+    "caderno.title": "Worm Notebook",
+    "caderno.subtitle": "Records, fragments and research from the archive.",
+    "caderno.back": "Back to Notebook",
+    "caderno.readMore": "Read fragment",
 
     // BackgroundMusic
     "music.mute": "Mute music",
