@@ -1,37 +1,45 @@
 
 
-# Melhorias SEO / GEO / Schema / Indexacao (sem item 3)
+# Consistência Tipográfica OVP
 
-6 alteracoes conforme plano aprovado, excluindo a correcao de `personSchema.sameAs`.
-
----
-
-## 1. `index.html` — Atualizar meta description (linha 7)
-Substituir description antiga por:
-`"Para quem já sentiu o peso de existir sem conseguir explicar. Para quem rasteja quando o mundo exige que se voe."`
-
-## 2. `src/components/SEO.tsx` — Substituir `organizationSchema` por `bookSchema`
-Remover o bloco `organizationSchema` (linhas 55-72) e criar `bookSchema` com tipo `Book`, author/publisher como Person "Nauiter Master", genre, sameAs com links sociais do OVP, sem `logo`. Atualizar o render (linha 260) para usar `bookSchema`.
-
-## 3. `src/components/SEO.tsx` — Expandir FAQ com 3 novas perguntas
-Adicionar ao array `mainEntity` do `faqSchema` (linhas 113-163), em ambos os idiomas:
-- "O que sao os Mandamentos do Verme?" / "What are the Commandments of the Worm?"
-- "O que significa ser Verme?" / "What does it mean to be a Worm?"
-- "O Verme Passeia e gratuito?" / "Is The Walking Worm free?"
-
-## 4. `src/components/SEO.tsx` — Expandir `speakableSchema`
-Adicionar seletores `.reflections-text`, `.entrada-text`, `.hidra-text` ao array `cssSelector` (linha 200).
-
-## 5. `public/sitemap.xml` — Atualizar lastmod das paginas legais
-De `2025-01-01` para `2026-03-04` nas 3 URLs: `/termos`, `/privacidade`, `/cookies`.
-
-## 6. `src/components/SEO.tsx` — Atualizar `articleSchema.dateModified`
-De `2026-02-27` para `2026-03-04` (linha 176).
+5 correções cirúrgicas em classes CSS de h2/h3, sem alterar conteúdo, cores, animações ou lógica.
 
 ---
 
-## O que NAO muda
-- `personSchema.sameAs` (removido do escopo a pedido do usuario)
-- Estrutura de rotas, componentes ou logica de idioma
-- Schemas ja corretos: `websiteSchema`, `creativeWorkSchema`, `breadcrumbSchema`
+## 1. `NaoExisteEntrada.tsx` — h2 (linha 39)
+```
+De:   font-mono text-2xl md:text-4xl text-accent tracking-widest uppercase text-center
+Para: font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-accent tracking-[0.15em] uppercase text-center
+```
+
+## 2. `Community.tsx` — h2 (linha 55)
+```
+De:   font-sans text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[0.15em] uppercase
+Para: font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[0.15em] uppercase
+```
+
+## 3. `DoeParaOVerme.tsx` — h2 (linha 29)
+```
+De:   font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.15em] uppercase
+Para: font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[0.15em] uppercase
+```
+
+## 4. `About.tsx` — h2 (linha 32)
+```
+De:   tracking-wider
+Para: tracking-[0.15em]
+```
+
+## 5. `Reflections.tsx` — h2 (linha 30) e h3 (linha 47)
+```
+h2: tracking-wider → tracking-[0.15em]
+h3: tracking-wider → tracking-[0.15em]
+```
+
+---
+
+## O que NÃO muda
+- Conteúdo textual, cores, opacidades, animações, transições
+- Componentes não listados
+- Tamanhos de corpo de texto (p, span)
 
