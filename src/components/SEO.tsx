@@ -52,15 +52,18 @@ const SEO = ({
     "author": { "@type": "Person", "name": "Nauiter Master" }
   };
 
-  const organizationSchema = {
+  const bookSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "Book",
     "name": siteName,
     "url": baseUrl,
-    "logo": ogImage,
+    "author": { "@type": "Person", "name": "Nauiter Master", "url": "https://nauitermaster.com/pt" },
+    "publisher": { "@type": "Person", "name": "Nauiter Master" },
+    "genre": language === "en" ? "Philosophy / Existentialism" : "Filosofia / Existencialismo",
+    "inLanguage": inLanguage,
     "description": language === "en"
-      ? "A work born from the weight of existing without explanation. The Walking Worm doesn't offer answers, it offers company in the dark."
-      : "Nascido do peso de existir sem explicação. O Verme Passeia não oferece respostas, oferece companhia na escuridão.",
+      ? "A work born from the weight of existing without explanation. The Walking Worm doesn't offer answers — it offers company in the dark."
+      : "Nascido do peso de existir sem explicação. O Verme Passeia não oferece respostas — oferece companhia na escuridão.",
     "sameAs": [
       "https://twitter.com/overmepasseia",
       "https://www.youtube.com/@overmepasseia",
@@ -134,6 +137,30 @@ const SEO = ({
           "@type": "Answer",
           "text": "You can follow The Walking Worm on social media: YouTube, Instagram, Twitter/X, Facebook, LinkedIn Newsletter, and Reddit."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the Commandments of the Worm?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Commandments of the Worm are poetic-philosophical principles that guide the existential posture of those who crawl. They are not rules — they are recognitions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does it mean to be a Worm?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To be a Worm is to accept the weight of existing without pretending it is light. It is not weakness — it is honesty in a world that demands performance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is The Walking Worm free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Walking Worm is entirely free to read and experience. Donations are welcome but never required."
+        }
       }
     ] : [
       {
@@ -159,6 +186,30 @@ const SEO = ({
           "@type": "Answer",
           "text": "Você pode acompanhar O Verme Passeia nas redes sociais: YouTube, Instagram, Twitter/X, Facebook, LinkedIn Newsletter e Reddit."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "O que são os Mandamentos do Verme?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Os Mandamentos do Verme são princípios poético-filosóficos que orientam a postura existencial de quem rasteja. Não são regras — são reconhecimentos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O que significa ser Verme?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ser Verme é aceitar o peso de existir sem fingir que é leve. Não é fraqueza — é honestidade num mundo que exige performance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O Verme Passeia é gratuito?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. O Verme Passeia é inteiramente gratuito para ler e experimentar. Doações são bem-vindas, mas nunca obrigatórias."
+        }
       }
     ]
   } : null;
@@ -173,7 +224,7 @@ const SEO = ({
     "author": { "@type": "Person", "name": "Nauiter Master", "url": "https://nauitermaster.com/pt" },
     "publisher": { "@type": "Organization", "name": siteName, "logo": { "@type": "ImageObject", "url": ogImage } },
     "datePublished": "2024-12-01",
-    "dateModified": "2026-02-27",
+    "dateModified": "2026-03-04",
     "mainEntityOfPage": fullUrl,
     "keywords": language === "en"
       ? "existential poetry, poetic manifesto, nihilism, literary brutalism, contemporary philosophy, experimental Brazilian literature"
@@ -197,7 +248,7 @@ const SEO = ({
     "@type": "WebPage",
     "speakable": {
       "@type": "SpeakableSpecification",
-      "cssSelector": [".hero-title", ".quote-text", ".mandamento-text"]
+      "cssSelector": [".hero-title", ".quote-text", ".mandamento-text", ".reflections-text", ".entrada-text", ".hidra-text"]
     },
     "url": fullUrl
   } : null;
@@ -257,7 +308,7 @@ const SEO = ({
       {!noIndex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
       
       <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
-      <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(bookSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(personSchema)}</script>
       {breadcrumbSchema && <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>}
       <script type="application/ld+json">{JSON.stringify(creativeWorkSchema)}</script>
