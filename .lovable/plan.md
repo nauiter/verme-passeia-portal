@@ -1,45 +1,43 @@
 
 
-# Redesign da Seção de Doação (DoeParaOVerme.tsx)
+# Menu Topo Global (TopNavigation)
 
-Reescrita completa do componente conforme o documento anexado, com 3 zonas verticais e 3 novas chaves de tradução.
+Criar um menu fixo no topo que substitui `LanguageToggle` e `AnchorNavigation`, presente em todas as páginas.
 
 ---
 
 ## Alterações
 
-### 1. `src/components/DoeParaOVerme.tsx` — Reescrever completamente
+### 1. Criar `src/components/TopNavigation.tsx`
+Menu fixo com `fixed top-0 z-[100] h-14 md:h-16`. Transparente no topo (`scrollY <= 20`), transiciona para `bg-background/90 backdrop-blur-sm border-b border-border/20`. Contém:
+- **Esquerda**: Logo linkando para `/` ("O Verme Passeia" / "The Walking Worm")
+- **Direita**: Link "Caderno" (highlight `text-accent` quando em `/caderno*`), separador `|`, toggle PT/EN
 
-O componente atual tem layout simples de 2 colunas. O novo layout terá 3 zonas verticais:
+Usa `useLocation` para detecção de rota e `useLanguage` para idioma.
 
-- **Zona 1**: Label superior `[ APOIO AO PROJETO ]` em `font-mono text-xs text-accent tracking-widest uppercase`
-- **Zona 2**: Corpo principal com flex row (texto `md:w-2/3` + QR code `md:w-1/3` com moldura `border border-border/40 bg-card`)
-  - Titulo `h2` mantém escala `text-2xl sm:text-3xl md:text-4xl`
-  - Linha decorativa `w-16` (reduzida de `w-24`)
-  - Subtítulo com `text-muted-foreground` (corrigindo `text-white/80`)
-  - Botão CTA com borda explícita (`border border-accent/60`), removendo `gentlePulse` animation
-  - QR code com moldura e label "Pix via QR Code"
-- **Zona 3**: Separador + links alternativos (YouTube, Instagram, Newsletter) com `border border-border/30`
+### 2. Editar `src/App.tsx`
+Importar e renderizar `<TopNavigation />` dentro do `<BrowserRouter>`, antes de `<Routes>`.
 
-Padding da seção aumenta de `py-16 md:py-20` para `py-24 md:py-32`.
+### 3. Editar `src/pages/Index.tsx`
+Remover imports e uso de `LanguageToggle` e `AnchorNavigation`.
 
-### 2. `src/i18n/translations.ts` — 3 novas chaves
+### 4. Editar `src/pages/Caderno.tsx`
+Remover import/uso de `LanguageToggle`. Alterar padding de `py-16` para `pt-28 md:pt-32 pb-16`.
 
-PT:
-- `donation.label`: `"[ APOIO AO PROJETO ]"`
-- `donation.qrLabel`: `"Pix via QR Code"`
-- `donation.altLabel`: `"Outras formas de apoiar o rastro"`
+### 5. Editar `src/pages/CadernoFragmento.tsx`
+Remover import/uso de `LanguageToggle`. Alterar padding de `py-16` para `pt-28 md:pt-32 pb-16`.
 
-EN:
-- `donation.label`: `"[ SUPPORT THE PROJECT ]"`
-- `donation.qrLabel`: `"Pix via QR Code"`
-- `donation.altLabel`: `"Other ways to support the trail"`
+### 6. Editar `src/pages/Terms.tsx`, `Privacy.tsx`, `Cookies.tsx`
+Alterar padding de `py-16` para `pt-28 md:pt-32 pb-16` no container principal.
+
+### 7. Deletar `src/components/AnchorNavigation.tsx`
+
+### 8. Deletar `src/components/LanguageToggle.tsx`
 
 ---
 
 ## Sem alterações
-
-- Nenhum outro componente ou arquivo
-- Imports permanecem os mesmos 4 (useRef, useScrollAnimation, qrcode, useLanguage)
-- Links externos (Nubank, YouTube, Instagram, LinkedIn) mantidos exatamente como especificados
+- `BackgroundMusic.tsx`, `ScrollToTop.tsx`, `FloatingParticles.tsx`, `Hero.tsx`
+- `translations.ts` (`nav.caderno` já existe)
+- Hero não precisa de padding-top extra (menu transparente flutua sobre a imagem)
 
