@@ -10,7 +10,7 @@ const BackgroundMusic = () => {
   const [volume, setVolume] = useState(70);
   const [isAudioLoaded, setIsAudioLoaded] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const fadeIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const fadeIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const hasInteractedRef = useRef(false);
 
   // Lazy load do áudio - carrega apenas após primeira interação
@@ -49,7 +49,7 @@ const BackgroundMusic = () => {
       try {
         await audio.play();
       } catch (error) {
-        console.log('[BackgroundMusic] Autoplay bloqueado, aguardando interação');
+        if (import.meta.env.DEV) console.log('[BackgroundMusic] Autoplay bloqueado, aguardando interação');
       }
     };
 

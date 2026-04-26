@@ -40,7 +40,7 @@ export const useTypingEffect = ({ text, speed = 100, delay = 0 }: TypingEffectOp
       return;
     }
 
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout>;
     let currentIndex = 0;
 
     const startTyping = () => {

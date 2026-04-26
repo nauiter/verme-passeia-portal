@@ -313,14 +313,12 @@ const SEO = ({
       } />
       <meta name="author" content={siteName} />
       <meta name="language" content={language === "en" ? "English" : "Portuguese"} />
-      <meta name="revisit-after" content="7 days" />
       <meta name="rating" content="general" />
       
       <meta name="geo.region" content="BR" />
       <meta name="geo.placename" content="Brasil" />
       
       <link rel="alternate" hrefLang="pt-BR" href={fullUrl} />
-      <link rel="alternate" hrefLang="en" href={fullUrl} />
       <link rel="alternate" hrefLang="x-default" href={fullUrl} />
       
       {noIndex && <meta name="robots" content="noindex, nofollow" />}
