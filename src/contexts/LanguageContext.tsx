@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react";
+import { createContext, useContext, useState, ReactNode, useCallback } from "react";
+import { translations } from "@/i18n/translations";
 
 type Language = "pt" | "en";
 
@@ -9,19 +10,6 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
-
-// Lazy import translations to keep context lean
-let translations: Record<string, Record<string, string>> | null = null;
-const getTranslations = async () => {
-  if (!translations) {
-    const mod = await import("@/i18n/translations");
-    translations = mod.translations;
-  }
-  return translations;
-};
-
-// Synchronous fallback — loaded on first render
-import { translations as syncTranslations } from "@/i18n/translations";
 
 const detectLanguage = (): Language => {
   const saved = localStorage.getItem("preferredLanguage");
@@ -40,7 +28,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
   const t = useCallback(
     (key: string): string => {
-      return syncTranslations[language]?.[key] || syncTranslations["pt"]?.[key] || key;
+      return translations[language]?.[key] || translations["pt"]?.[key] || key;
     },
     [language]
   );

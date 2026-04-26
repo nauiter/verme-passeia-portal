@@ -49,7 +49,7 @@ const BackgroundMusic = () => {
       try {
         await audio.play();
       } catch (error) {
-        console.log('[BackgroundMusic] Autoplay bloqueado, aguardando interação');
+        if (import.meta.env.DEV) console.log('[BackgroundMusic] Autoplay bloqueado, aguardando interação');
       }
     };
 
