@@ -3,6 +3,7 @@ import darkTower from "@/assets/dark-tower.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import LazyImage from "@/components/shared/LazyImage";
 import { useLanguage } from "@/contexts/LanguageContext";
+import Publicacoes from "@/components/Publicacoes";
 
 const About = () => {
   const { t } = useLanguage();
@@ -68,6 +69,8 @@ const About = () => {
             <div className="absolute -bottom-6 -right-6 w-32 h-32 border border-accent/20"></div>
           </div>
         </div>
+
+        <Publicacoes />
       </div>
     </section>
   );

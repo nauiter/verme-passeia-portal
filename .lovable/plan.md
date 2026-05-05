@@ -1,61 +1,46 @@
-# Análise & Melhorias Seguras (Pré-Deploy)
+## Contexto
 
-## ✅ Diagnóstico
+Existe a seção `About` (`src/components/About.tsx`), id `about`, traduzida como "Conceito". É o lugar natural para um bloco "Publicações" sem criar nova seção principal e sem quebrar a hierarquia já memorizada das 11 seções da landing.
 
-- **Build de produção**: `vite build` rodou em 4.88s sem erros. O código está saudável.
-- **Versões React/Vite**: compatíveis (React 18.3.1, Vite 5.4.19).
-- **TopNavigation**: funcionando corretamente.
-- **O travamento do "Update"** é, com alta probabilidade, da plataforma — não do código.
+## Plano
 
-## 🟡 Problemas encontrados (não bloqueantes)
+### 1. Asset
+- Copiar a imagem anexada (`user-uploads://ChatGPT-Image-5-de-mai.-de-2026_-09_18_25.webp`) para `src/assets/publicacao-inpi.webp`. Será importada como módulo ES6 e usada via `LazyImage` no aspect 16:9 (padrão do projeto).
 
-### 1. Aviso do build: import duplo de `translations.ts`
-`src/contexts/LanguageContext.tsx` importa `@/i18n/translations` **estaticamente E dinamicamente**, anulando o code-splitting do dynamic import. Resultado: bundle não otimiza.
+### 2. Novo componente `src/components/Publicacoes.tsx`
+Bloco renderizado **dentro** da seção `About`, abaixo do grid existente (sem alterar o conteúdo atual de Conceito). Estrutura visual idêntica ao restante:
 
-### 2. `console.log` em produção
-- `BackgroundMusic.tsx:52` — único `console.log` sem guard `import.meta.env.DEV`.
-- `FloatingParticles.tsx:277` — outro `console.log` sem guard.
+- Wrapper com `max-w-7xl mx-auto` e `mt-24 md:mt-32`.
+- Header no padrão das outras seções: linha `w-16 h-px bg-accent`, título `font-sans text-3xl md:text-4xl font-bold tracking-[0.15em] uppercase` ("Publicações" / "Publications"), subtítulo curto em `font-mono text-white/70`.
+- Grid `grid md:grid-cols-1 lg:grid-cols-2 gap-8` (preparado para mais cards no futuro, começando com 1 card).
+- Animação via `useScrollAnimation` (mesmo padrão de About/Dossies).
 
-### 3. SEO: hreflangs incorretos
-Tanto `index.html` (linhas 12-14) quanto `SEO.tsx` (322-324) apontam **pt-BR e en para a mesma URL**. Isso confunde o Google. Como o site é majoritariamente PT, o ideal é remover o `hreflang="en"` (ou apontar para uma URL real EN, que não existe).
+### 3. Card de publicação
+Reusa tokens já existentes (sem cores ou sombras novas):
 
-### 4. SEO: meta tag obsoleta
-`<meta name="revisit-after">` (SEO.tsx:316) — ignorada pelos buscadores há anos. Pode ser removida.
+- Container: `group relative bg-card border border-border/40 hover:border-accent/40 transition-all duration-500`.
+- Capa 16:9: `aspect-video overflow-hidden` com `LazyImage` da imagem anexada, `hover:scale-105 transition-transform duration-700`, gradient overlay `from-background/60` igual ao About.
+- Badge de destaque opcional no canto superior esquerdo da capa: reutiliza estilo dos badges do projeto (`Dossies` usa "TOP SECRET") — texto "DESTAQUE" / "FEATURED" em `font-mono text-[10px] tracking-[0.2em] uppercase bg-background/80 text-accent border border-accent/30 px-3 py-1`.
+- Corpo `p-6 md:p-8 space-y-4`:
+  - Meta line `font-mono text-xs tracking-[0.2em] uppercase text-white/50` → "Artigo • Nauiter Master".
+  - Título `font-sans text-2xl md:text-3xl font-bold tracking-[0.05em] text-foreground`: "Do Exército ao INPI: como construí 6 plataformas de IA enquanto servia ao Brasil".
+  - Subtítulo `font-mono text-base text-white/70 leading-relaxed`: "Como mais de 14 anos entre telecomunicações militares, IA e estratégia digital culminaram no registro do Avalia Cidade no INPI (BR 51 2025 006241-9)."
+  - Botão "Ler artigo" / "Read article": `<a>` estilizado igual ao botão de parceria já memorizado (border accent, font-mono uppercase tracking, hover invertido), `href="#"` (vazio por enquanto), `target="_blank" rel="noopener noreferrer"`, `aria-label` traduzido. Ícone `ArrowUpRight` do lucide-react à direita.
 
-### 5. Imagens muito pesadas no bundle
-- `hidra-de-verme.webp`: **2.5 MB**
-- `dark-tower.webp`: **1.6 MB**
-- `abandoned-blocks.webp`: **1.5 MB**
-- 7 imagens passando de 1MB cada.
+### 4. Integração
+- Importar e renderizar `<Publicacoes />` **dentro** de `About.tsx`, após o grid principal (mesmo `<section>`, mantendo id `about` e a estrutura atual intocada). Nenhuma mudança em `Index.tsx`, `TopNavigation.tsx`, ordem das seções ou outras features.
 
-Não vou tocar nelas neste plano (precisa reprocessamento de imagens), mas fica registrado para uma próxima rodada.
+### 5. i18n
+Adicionar em `src/i18n/translations.ts` (PT e EN), seguindo a convenção:
+- `publicacoes.title`, `publicacoes.subtitle`, `publicacoes.badge`
+- `publicacoes.0.kicker`, `publicacoes.0.title`, `publicacoes.0.subtitle`, `publicacoes.0.cta`, `publicacoes.0.ctaAria`
 
----
+### 6. Garantias
+- Sem novas cores, fontes, sombras, raios ou animações fora das já existentes.
+- Sem alterar nenhuma outra seção, componente ou rota.
+- Respeita `prefers-reduced-motion` (usa hooks já existentes).
+- Apenas `.webp` (regra de assets) e nada de preload em `index.html`.
 
-## 🛠️ Alterações propostas (mínimas e seguras)
-
-### A. `src/contexts/LanguageContext.tsx`
-Remover o `getTranslations` dinâmico (que nunca é usado de fato — apenas `syncTranslations` é). Limpa o aviso do build.
-
-### B. `src/components/BackgroundMusic.tsx` (linha 52)
-Trocar `console.log(...)` por `if (import.meta.env.DEV) console.log(...)`.
-
-### C. `src/components/FloatingParticles.tsx` (linha 277)
-Adicionar guard `import.meta.env.DEV` no `console.log` restante.
-
-### D. `index.html` (linhas 12-14)
-Remover `hreflang="en"` redundante. Manter apenas `pt-BR` e `x-default`.
-
-### E. `src/components/SEO.tsx`
-- Remover `<meta name="revisit-after">` (linha 316).
-- Remover `hrefLang="en"` redundante (linha 323).
-
----
-
-## ❌ NÃO será alterado
-- TopNavigation, roteamento, estilos, animações.
-- Estrutura do site, dados, traduções.
-- Componentes UI, hooks.
-- Imagens (precisa otimização separada).
-
-Tudo é cosmético/qualidade — zero risco de quebrar funcionalidade.
+## Arquivos
+- **Criar**: `src/assets/publicacao-inpi.webp`, `src/components/Publicacoes.tsx`
+- **Editar**: `src/components/About.tsx` (apenas adicionar `<Publicacoes />` ao final), `src/i18n/translations.ts` (apenas adicionar chaves novas)
