@@ -37,6 +37,18 @@ export const translations: TranslationDictionary = {
     "about.p3": "O Verme não procura luz. Ele procura sentido.",
     "about.imgAlt": "Torre solitária em névoa brutalista",
 
+    // Publicações
+    "publicacoes.title": "Publicações",
+    "publicacoes.subtitle": "Registros do Verme em outros territórios.",
+    "publicacoes.aria": "Publicações e aparições na mídia",
+    "publicacoes.badge": "DESTAQUE",
+    "publicacoes.0.kicker": "Artigo • Nauiter Master",
+    "publicacoes.0.title": "Do Exército ao INPI: como construí 6 plataformas de IA enquanto servia ao Brasil",
+    "publicacoes.0.subtitle": "Mais de 14 anos entre telecomunicações militares, IA e estratégia digital culminam no registro do Avalia Cidade no INPI (BR 51 2025 006241-9).",
+    "publicacoes.0.cta": "Ler artigo",
+    "publicacoes.0.ctaAria": "Ler artigo completo sobre o registro no INPI",
+    "publicacoes.0.imgAlt": "Nauiter Master em palco discursando ao microfone em evento de tecnologia",
+
     // Manifestos
     "manifestos.title": "Mandamentos",
     "manifestos.aria": "Os 10 Mandamentos do Verme",
@@ -241,6 +253,18 @@ export const translations: TranslationDictionary = {
     "about.p2": "No answers are offered here. Only company in the weight. A place where melancholy doesn't need to justify itself.",
     "about.p3": "The Worm does not seek light. It seeks meaning.",
     "about.imgAlt": "Lonely tower in brutalist fog",
+
+    // Publications
+    "publicacoes.title": "Publications",
+    "publicacoes.subtitle": "Traces of the Worm across other territories.",
+    "publicacoes.aria": "Publications and media appearances",
+    "publicacoes.badge": "FEATURED",
+    "publicacoes.0.kicker": "Article • Nauiter Master",
+    "publicacoes.0.title": "From the Army to INPI: how I built 6 AI platforms while serving Brazil",
+    "publicacoes.0.subtitle": "Over 14 years across military telecom, AI and digital strategy culminate in the Avalia Cidade registration at INPI (BR 51 2025 006241-9).",
+    "publicacoes.0.cta": "Read article",
+    "publicacoes.0.ctaAria": "Read the full article about the INPI registration",
+    "publicacoes.0.imgAlt": "Nauiter Master on stage speaking into a microphone at a technology event",
 
     // Manifestos
     "manifestos.title": "Commandments",
