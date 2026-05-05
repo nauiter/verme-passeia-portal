@@ -11,6 +11,7 @@ import Privacy from "./pages/Privacy";
 import Cookies from "./pages/Cookies";
 import Caderno from "./pages/Caderno";
 import CadernoFragmento from "./pages/CadernoFragmento";
+import PublicacaoArtigo from "./pages/PublicacaoArtigo";
 import NotFound from "./pages/NotFound";
 import TopNavigation from "./components/TopNavigation";
 
@@ -32,6 +33,7 @@ const App = () => (
               <Route path="/cookies" element={<Cookies />} />
               <Route path="/caderno" element={<Caderno />} />
               <Route path="/caderno/:slug" element={<CadernoFragmento />} />
+              <Route path="/publicacoes/:slug" element={<PublicacaoArtigo />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

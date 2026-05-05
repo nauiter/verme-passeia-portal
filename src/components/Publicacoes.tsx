@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -58,16 +59,14 @@ const Publicacoes = () => {
             <p className="font-mono text-base text-white/70 leading-relaxed flex-1">
               {t("publicacoes.0.subtitle")}
             </p>
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/publicacoes/exercito-inpi"
               aria-label={t("publicacoes.0.ctaAria")}
               className="group/btn inline-flex items-center justify-center gap-3 self-start mt-2 font-mono text-xs tracking-[0.2em] uppercase border border-accent/60 text-accent px-6 py-3 hover:bg-accent hover:text-background transition-colors duration-300"
             >
               {t("publicacoes.0.cta")}
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-            </a>
+            </Link>
           </div>
         </article>
       </div>

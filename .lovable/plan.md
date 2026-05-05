@@ -1,46 +1,61 @@
 ## Contexto
 
-Existe a seção `About` (`src/components/About.tsx`), id `about`, traduzida como "Conceito". É o lugar natural para um bloco "Publicações" sem criar nova seção principal e sem quebrar a hierarquia já memorizada das 11 seções da landing.
+O bloco "Publicações" já existe dentro da seção `About` (`src/components/Publicacoes.tsx`), com um card cujo botão "Ler artigo" hoje aponta para `href="#"`. O pedido agora é renderizar o artigo completo (texto anexado) como uma página interna navegável do projeto, em vez de link externo. A capa permanece a imagem já presente em `src/assets/publicacao-inpi.webp` (16:9). A nova página deve respeitar o design system existente (mesmas cores, tipografia mono/sans, bordas brutalistas, espaçamentos, header global, footer Nauiter, partículas, idiomas PT/EN).
 
 ## Plano
 
-### 1. Asset
-- Copiar a imagem anexada (`user-uploads://ChatGPT-Image-5-de-mai.-de-2026_-09_18_25.webp`) para `src/assets/publicacao-inpi.webp`. Será importada como módulo ES6 e usada via `LazyImage` no aspect 16:9 (padrão do projeto).
+### 1. Nova rota `/publicacoes/:slug`
+- Criar `src/pages/PublicacaoArtigo.tsx` (página interna de artigo, padrão visual idêntico a `Caderno`/`CadernoFragmento`).
+- Registrar a rota em `src/App.tsx` acima do catch-all `*`, mantendo `TopNavigation` e `LanguageProvider` já globais.
+- Slug do primeiro artigo: `exercito-inpi`.
 
-### 2. Novo componente `src/components/Publicacoes.tsx`
-Bloco renderizado **dentro** da seção `About`, abaixo do grid existente (sem alterar o conteúdo atual de Conceito). Estrutura visual idêntica ao restante:
+### 2. Estrutura da página de artigo
+Layout sob `min-h-screen bg-background pt-24 md:pt-32 pb-20` com `max-w-4xl mx-auto px-4 sm:px-6`:
 
-- Wrapper com `max-w-7xl mx-auto` e `mt-24 md:mt-32`.
-- Header no padrão das outras seções: linha `w-16 h-px bg-accent`, título `font-sans text-3xl md:text-4xl font-bold tracking-[0.15em] uppercase` ("Publicações" / "Publications"), subtítulo curto em `font-mono text-white/70`.
-- Grid `grid md:grid-cols-1 lg:grid-cols-2 gap-8` (preparado para mais cards no futuro, começando com 1 card).
-- Animação via `useScrollAnimation` (mesmo padrão de About/Dossies).
+- **Breadcrumb** reutilizando `src/components/shared/Breadcrumb.tsx` (Início › Publicações › título do artigo). Sem criar novo componente.
+- **Kicker** `font-mono text-xs tracking-[0.2em] uppercase text-white/50` → "Artigo • Nauiter Master".
+- **Título H1** `font-sans text-4xl md:text-6xl font-bold tracking-[0.05em] text-foreground leading-tight`.
+- **Subtítulo** `font-mono text-base md:text-lg text-white/70 leading-relaxed mt-6`.
+- **Meta line** `font-mono text-xs text-white/50 tracking-[0.2em] uppercase`: data + tempo de leitura ("5 MIN").
+- **Capa 16:9** `aspect-video overflow-hidden mt-12` com `LazyImage` de `publicacao-inpi.webp`, gradient overlay padrão.
+- **Corpo do artigo** em `prose-like` manual (sem dependência nova): wrapper `space-y-8 mt-16 font-mono text-base md:text-lg text-white/80 leading-relaxed max-w-3xl`. Headings de seção em `font-sans uppercase tracking-[0.15em] text-foreground` com a barrinha `w-12 h-px bg-accent mb-4`. Listas com bullets quadrados `before:content-[''] before:w-1.5 before:h-1.5 before:bg-accent`.
+- **Final**: bloco de assinatura "Nauiter Master | AI Strategist, Digital Artist & Automation" em `font-mono uppercase tracking-[0.2em] text-white/60 border-t border-border/40 pt-8 mt-16`. **Sem link externo, sem CTA.**
+- **Botão "Voltar"** discreto no topo (`Link` para `/#about`) usando `ArrowLeft` do lucide, mesmo estilo do botão de parceria (border accent, mono uppercase). Navegação interna apenas.
+- `FooterNauiterMaster`, `FloatingParticles`, `ScrollToTop`, `SEO` (com title/description/canonical do artigo) e `BackgroundMusic` opcional? Manter padrão da página `CadernoFragmento` para consistência (verificar e replicar; sem música nas páginas internas).
 
-### 3. Card de publicação
-Reusa tokens já existentes (sem cores ou sombras novas):
+### 3. Conteúdo do artigo
+Renderizado integralmente a partir do anexo, dividido em seções (PT e EN):
 
-- Container: `group relative bg-card border border-border/40 hover:border-accent/40 transition-all duration-500`.
-- Capa 16:9: `aspect-video overflow-hidden` com `LazyImage` da imagem anexada, `hover:scale-105 transition-transform duration-700`, gradient overlay `from-background/60` igual ao About.
-- Badge de destaque opcional no canto superior esquerdo da capa: reutiliza estilo dos badges do projeto (`Dossies` usa "TOP SECRET") — texto "DESTAQUE" / "FEATURED" em `font-mono text-[10px] tracking-[0.2em] uppercase bg-background/80 text-accent border border-accent/30 px-3 py-1`.
-- Corpo `p-6 md:p-8 space-y-4`:
-  - Meta line `font-mono text-xs tracking-[0.2em] uppercase text-white/50` → "Artigo • Nauiter Master".
-  - Título `font-sans text-2xl md:text-3xl font-bold tracking-[0.05em] text-foreground`: "Do Exército ao INPI: como construí 6 plataformas de IA enquanto servia ao Brasil".
-  - Subtítulo `font-mono text-base text-white/70 leading-relaxed`: "Como mais de 14 anos entre telecomunicações militares, IA e estratégia digital culminaram no registro do Avalia Cidade no INPI (BR 51 2025 006241-9)."
-  - Botão "Ler artigo" / "Read article": `<a>` estilizado igual ao botão de parceria já memorizado (border accent, font-mono uppercase tracking, hover invertido), `href="#"` (vazio por enquanto), `target="_blank" rel="noopener noreferrer"`, `aria-label` traduzido. Ícone `ArrowUpRight` do lucide-react à direita.
+1. Intro (3 parágrafos: "Não é todo dia…", "Mas foi exatamente…", "Esse registro não foi um acidente…").
+2. **O começo: telecomunicações militares como escola de sistemas críticos** (3 parágrafos).
+3. **A virada: quando percebi que IA era o próximo nível** (2 parágrafos).
+4. **Os projetos: 6 plataformas ativas** com sub-blocos: Avalia Macapá, Sweet Life Animes, Sweet Life Academy, O Verme Passeia, Chaos Oracle (subtítulos `h3`, descrições em parágrafo, URL como texto puro, **não como link externo**).
+5. **O que aprendi construindo enquanto servia** (lista de 4 itens).
+6. **Onde estou agora** (parágrafo).
+7. Assinatura final.
 
-### 4. Integração
-- Importar e renderizar `<Publicacoes />` **dentro** de `About.tsx`, após o grid principal (mesmo `<section>`, mantendo id `about` e a estrutura atual intocada). Nenhuma mudança em `Index.tsx`, `TopNavigation.tsx`, ordem das seções ou outras features.
+Conteúdo armazenado em `src/data/publicacoes.ts` (estrutura `{ slug, title, subtitle, kicker, date, readTime, cover, sections: [...] }`) para PT e EN, no mesmo padrão do `src/data/caderno.ts`. A página lê do array via `useParams().slug` e `useLanguage()`.
+
+### 4. Atualizar o card em `Publicacoes.tsx`
+- Trocar `<a href="#" target="_blank">` por `<Link to="/publicacoes/exercito-inpi">` (react-router-dom), mantendo classes, ícone `ArrowUpRight` e `aria-label` traduzido.
+- Remover `target="_blank"`/`rel` (navegação interna).
 
 ### 5. i18n
-Adicionar em `src/i18n/translations.ts` (PT e EN), seguindo a convenção:
-- `publicacoes.title`, `publicacoes.subtitle`, `publicacoes.badge`
-- `publicacoes.0.kicker`, `publicacoes.0.title`, `publicacoes.0.subtitle`, `publicacoes.0.cta`, `publicacoes.0.ctaAria`
+Adicionar em `src/i18n/translations.ts` (PT e EN) chaves do artigo:
+- `artigo.exercito-inpi.kicker`, `.title`, `.subtitle`, `.date`, `.readTime`, `.back`, `.signature`
+- `artigo.exercito-inpi.s1.title` … `s7.title` + parágrafos/itens (`s4.projects.0.name`, `.0.desc`, …; `s5.items.0`…`.3`).
+- `breadcrumb.publicacoes`, `breadcrumb.home`.
 
-### 6. Garantias
-- Sem novas cores, fontes, sombras, raios ou animações fora das já existentes.
-- Sem alterar nenhuma outra seção, componente ou rota.
+### 6. SEO
+Reusar `src/components/SEO.tsx` na nova página com title/description/canonical do artigo (`https://overmepasseia.com.br/publicacoes/exercito-inpi`), seguindo a memória de domínio canônico.
+
+### 7. Garantias
+- Nenhuma alteração em outras seções, componentes ou rotas.
+- Sem novas cores, fontes, sombras, raios, bibliotecas.
+- Apenas `.webp`, sem preload em `index.html`.
 - Respeita `prefers-reduced-motion` (usa hooks já existentes).
-- Apenas `.webp` (regra de assets) e nada de preload em `index.html`.
+- Sem em-dashes ou hífens soltos no copy editorial.
 
 ## Arquivos
-- **Criar**: `src/assets/publicacao-inpi.webp`, `src/components/Publicacoes.tsx`
-- **Editar**: `src/components/About.tsx` (apenas adicionar `<Publicacoes />` ao final), `src/i18n/translations.ts` (apenas adicionar chaves novas)
+- **Criar**: `src/pages/PublicacaoArtigo.tsx`, `src/data/publicacoes.ts`
+- **Editar**: `src/App.tsx` (nova rota), `src/components/Publicacoes.tsx` (trocar `<a>` por `<Link>` interno), `src/i18n/translations.ts` (chaves do artigo + breadcrumb)
