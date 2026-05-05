@@ -14,6 +14,7 @@ import CadernoFragmento from "./pages/CadernoFragmento";
 import PublicacaoArtigo from "./pages/PublicacaoArtigo";
 import NotFound from "./pages/NotFound";
 import TopNavigation from "./components/TopNavigation";
+import RouteScrollReset from "./components/shared/RouteScrollReset";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <RouteScrollReset />
             <TopNavigation />
             <Routes>
               <Route path="/" element={<Index />} />
