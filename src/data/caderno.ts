@@ -224,5 +224,156 @@ export const fragmentos: Fragmento[] = [
     tags: ["biopolitica", "trabalho", "capitalismo", "foucault", "alienacao"],
     data: "2026-03-04",
     slug: "matematica-do-descarte-humano"
+  },
+  {
+    id: "002",
+    numero: "FRAGMENTO 002",
+    titulo: {
+      pt: "O Que É o Bem?",
+      en: "What Is the Good?"
+    },
+    subtitulo: {
+      pt: "A Pergunta que o Concreto Esconde",
+      en: "The Question the Concrete Conceals"
+    },
+    descricao: {
+      pt: "Três palavras. A pergunta mais antiga da história. Você a respondeu hoje, em silêncio, sem saber de onde veio a resposta.",
+      en: "Three words. The oldest question in history. You answered it today, in silence, not knowing where the answer came from."
+    },
+    conteudo: {
+      pt: [
+        {
+          tipo: "citacao",
+          texto: "Sem aplauso, sem destino, sem sentido. Mas o Verme não para."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "Três palavras. A pergunta mais antiga da história. Ela construiu impérios e justificou guerras. Você a respondeu hoje, em silêncio, ao escolher o que postar, o que comer ou o que defender. O problema não é a resposta. É o fato de você não saber de onde ela veio."
+        },
+        {
+          tipo: "destaque",
+          texto: "Identificar de onde vem o que você chama de Bem é talvez o único gesto genuinamente intelectual que resta em um mundo que responde antes de pensar."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "Em 800 d.C., no coração de Bagdá, o califa Al-Mamun sonhou com Aristóteles. Perguntou ao filósofo: o que é o Bem? A resposta organizou centros intelectuais e dividiu o mundo entre os que sabem e os que precisam ser guiados."
+        },
+        {
+          tipo: "topicos",
+          itens: [
+            "Razão: o bem que pode ser provado e verificado. Não depende de quem você é ou no que acredita. É a lógica pura.",
+            "Lei Divina: valores que estruturam a convivência quando a razão sozinha não alcança a todos. É o que orienta o comportamento coletivo.",
+            "Opinião Pública: o que a maioria chama de certo. O que o grupo aprova. O que ninguém questiona porque todos repetem."
+          ]
+        },
+        {
+          tipo: "divisor"
+        },
+        {
+          tipo: "paragrafo",
+          texto: "Vivemos em um mundo que produz mais informação do que conseguimos processar. Nesse caos, quem não possui uma hierarquia interna de validação torna-se refém."
+        },
+        {
+          tipo: "destaque",
+          texto: "Algoritmos e engenharia social são desenhados para ocupar o andar da opinião pública antes que a razão chegue. A maioria das brigas online acontece inteiramente na base da pirâmide."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "O Verme não procura luz. Ele procura sentido. Para o Verme, a verdade reside na inspeção antes da reação. Três perguntas. Antes de compartilhar, decidir ou defender."
+        },
+        {
+          tipo: "topicos",
+          itens: [
+            "Razão: eu consigo demonstrar isso? Existe evidência verificável ou estou assumindo porque parece lógico?",
+            "Valores: isso está alinhado com o que eu realmente acredito ou com valores que apenas herdei sem questionar?",
+            "Consenso: estou pensando isso porque é verdade ou porque todos ao meu redor pensam igual?"
+          ]
+        },
+        {
+          tipo: "divisor"
+        },
+        {
+          tipo: "paragrafo",
+          texto: "Se você não passou pelos três andares antes de apertar um botão ou emitir um veredito, não foi você quem decidiu. Foi uma manipulação externa operando no automático."
+        },
+        {
+          tipo: "citacao",
+          texto: "Ver o mundo como ele é, frio, indiferente e real, não é desesperança. É lucidez."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "O Verme observa. Não conclui. Não convida. Continua."
+        }
+      ],
+      en: [
+        {
+          tipo: "citacao",
+          texto: "No applause, no destination, no meaning. And still, the Worm keeps crawling."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "Three words. The oldest question in history. It built empires and justified wars. You answered it today, in silence, when you chose what to post, what to eat, or what to defend. The problem is not the answer. It is the fact that you do not know where it came from."
+        },
+        {
+          tipo: "destaque",
+          texto: "Identifying where what you call the Good comes from is perhaps the only genuinely intellectual gesture left in a world that answers before it thinks."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "In 800 AD, at the heart of Baghdad, Caliph Al-Mamun dreamed of Aristotle. He asked the philosopher: what is the Good? The answer organized intellectual centers and divided the world between those who know and those who need to be guided."
+        },
+        {
+          tipo: "topicos",
+          itens: [
+            "Reason: the good that can be proven and verified. It does not depend on who you are or what you believe. It is pure logic.",
+            "Divine Law: values that structure coexistence when reason alone cannot reach everyone. It is what guides collective behavior.",
+            "Public Opinion: what the majority calls right. What the group approves. What no one questions because everyone repeats it."
+          ]
+        },
+        {
+          tipo: "divisor"
+        },
+        {
+          tipo: "paragrafo",
+          texto: "We live in a world that produces more information than we can process. In this chaos, those without an internal hierarchy of validation become hostages."
+        },
+        {
+          tipo: "destaque",
+          texto: "Algorithms and social engineering are designed to occupy the public opinion floor before reason arrives. Most online fights happen entirely at the base of the pyramid."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "The Worm does not seek light. It seeks meaning. For the Worm, truth lies in inspection before reaction. Three questions. Before sharing, deciding, or defending."
+        },
+        {
+          tipo: "topicos",
+          itens: [
+            "Reason: can I demonstrate this? Is there verifiable evidence, or am I assuming because it seems logical?",
+            "Values: is this aligned with what I genuinely believe, or with values I simply inherited without questioning?",
+            "Consensus: am I thinking this because it is true, or because everyone around me thinks the same?"
+          ]
+        },
+        {
+          tipo: "divisor"
+        },
+        {
+          tipo: "paragrafo",
+          texto: "If you did not pass through the three floors before pressing a button or issuing a verdict, it was not you who decided. It was an external manipulation running on autopilot."
+        },
+        {
+          tipo: "citacao",
+          texto: "Seeing the world as it is, cold, indifferent, and real, is not despair. It is lucidity."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "The Worm observes. Does not conclude. Does not invite. Continues."
+        }
+      ]
+    },
+    tags: ["filosofia", "razao", "manipulacao", "lucidez", "etica", "niilismo"],
+    data: "2026-05-07",
+    lastmod: "2026-05-07",
+    slug: "o-que-e-o-bem",
+    videoUrl: "https://www.youtube.com/watch?v=OzrznMEFXM8"
   }
 ];

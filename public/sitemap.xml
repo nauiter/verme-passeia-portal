@@ -34,6 +34,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Fragmento 002 -->
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/o-que-e-o-bem</loc>
+    <lastmod>2026-05-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Tags do Caderno -->
   <url>
     <loc>https://overmepasseia.com.br/caderno/tag/biopolitica</loc>
@@ -62,6 +70,42 @@
   <url>
     <loc>https://overmepasseia.com.br/caderno/tag/alienacao</loc>
     <lastmod>2026-03-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/filosofia</loc>
+    <lastmod>2026-05-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/razao</loc>
+    <lastmod>2026-05-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/manipulacao</loc>
+    <lastmod>2026-05-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/lucidez</loc>
+    <lastmod>2026-05-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/etica</loc>
+    <lastmod>2026-05-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/niilismo</loc>
+    <lastmod>2026-05-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

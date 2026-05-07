@@ -153,6 +153,7 @@ Não alterar `data`, `slug` ou `id`.
 | # | Fragmento | Publicação | Última edição | Slug |
 |---|---|---|---|---|
 | 001 | A Matemática do Descarte Humano | 2026-03-04 | 2026-03-04 | matematica-do-descarte-humano |
+| 002 | O Que É o Bem? | 2026-05-07 | 2026-05-07 | o-que-e-o-bem |
 
 ---
 
