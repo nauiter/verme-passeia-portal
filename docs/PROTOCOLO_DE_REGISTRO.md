@@ -131,6 +131,7 @@ Antes de commitar um fragmento novo:
 [ ] data preenchida (YYYY-MM-DD)
 [ ] lastmod = data (será atualizado em edições futuras)
 [ ] versões PT e EN com mesma quantidade de blocos
+[ ] último bloco PT = "Seja Verme." | último bloco EN = "Be a Worm."
 [ ] URL do fragmento adicionada ao sitemap.xml (priority 0.8)
 [ ] URLs de tags novas adicionadas ao sitemap.xml (priority 0.6)
 ```

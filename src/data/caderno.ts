@@ -132,6 +132,10 @@ export const fragmentos: Fragmento[] = [
         {
           tipo: "paragrafo",
           texto: "A verdade é a única defesa contra o algoritmo."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "Seja Verme."
         }
       ],
       en: [
@@ -218,6 +222,10 @@ export const fragmentos: Fragmento[] = [
         {
           tipo: "paragrafo",
           texto: "Truth is the only defense against the algorithm."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "Be a Worm."
         }
       ]
     },
@@ -303,6 +311,10 @@ export const fragmentos: Fragmento[] = [
         {
           tipo: "paragrafo",
           texto: "O Verme observa. Não conclui. Não convida. Continua."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "Seja Verme."
         }
       ],
       en: [
@@ -367,6 +379,10 @@ export const fragmentos: Fragmento[] = [
         {
           tipo: "paragrafo",
           texto: "The Worm observes. Does not conclude. Does not invite. Continues."
+        },
+        {
+          tipo: "paragrafo",
+          texto: "Be a Worm."
         }
       ]
     },

@@ -137,6 +137,11 @@ export const FRAGMENTO_TEMPLATE: Fragmento = {
         texto:
           "Última linha. O Verme não conclui. Ele apenas para de observar por aqui.",
       },
+      {
+        tipo: "paragrafo",
+        texto: "Seja Verme.",
+        // CTA fixo. Sempre o último bloco de todo fragmento. Nunca remover ou alterar.
+      },
     ],
 
     en: [
@@ -188,6 +193,11 @@ export const FRAGMENTO_TEMPLATE: Fragmento = {
         texto:
           "Final line. The Worm does not conclude. It simply stops observing here.",
       },
+      {
+        tipo: "paragrafo",
+        texto: "Be a Worm.",
+        // Fixed CTA. Always the last block of every fragment. Never remove or change.
+      },
     ],
   },
 };
@@ -204,6 +214,7 @@ export const FRAGMENTO_TEMPLATE: Fragmento = {
  * [ ] data preenchida (YYYY-MM-DD)
  * [ ] lastmod = data (será atualizado em edições futuras)
  * [ ] versões PT e EN com mesma quantidade de blocos
+ * [ ] último bloco PT = "Seja Verme." | último bloco EN = "Be a Worm."
  * [ ] URL do fragmento adicionada ao sitemap.xml (priority 0.8)
  * [ ] URLs de tags novas adicionadas ao sitemap.xml (priority 0.6)
  */
