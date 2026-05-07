@@ -19,6 +19,7 @@ export interface Fragmento {
   };
   tags: string[];
   data: string;
+  lastmod?: string;
   slug: string;
   videoUrl?: string;
 }

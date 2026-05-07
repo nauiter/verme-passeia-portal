@@ -12,8 +12,8 @@ import Cookies from "./pages/Cookies";
 import Caderno from "./pages/Caderno";
 import CadernoFragmento from "./pages/CadernoFragmento";
 import PublicacaoArtigo from "./pages/PublicacaoArtigo";
+import CadernoTag from "./pages/CadernoTag";
 import NotFound from "./pages/NotFound";
-import TopNavigation from "./components/TopNavigation";
 import RouteScrollReset from "./components/shared/RouteScrollReset";
 
 const queryClient = new QueryClient();
@@ -34,6 +34,7 @@ const App = () => (
               <Route path="/privacidade" element={<Privacy />} />
               <Route path="/cookies" element={<Cookies />} />
               <Route path="/caderno" element={<Caderno />} />
+              <Route path="/caderno/tag/:tag" element={<CadernoTag />} />
               <Route path="/caderno/:slug" element={<CadernoFragmento />} />
               <Route path="/publicacoes/:slug" element={<PublicacaoArtigo />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

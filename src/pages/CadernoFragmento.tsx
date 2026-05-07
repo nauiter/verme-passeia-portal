@@ -69,6 +69,33 @@ const CadernoFragmento = () => {
 
   const blocos = fragmento.conteudo[language];
   const isoDate = `${fragmento.data}T00:00:00+00:00`;
+  const isoLastmod = fragmento.lastmod
+    ? `${fragmento.lastmod}T00:00:00+00:00`
+    : isoDate;
+
+  // Derive word count from all text blocks
+  const wordCount = blocos.reduce((acc, bloco) => {
+    const textoWords = bloco.texto ? bloco.texto.split(/\s+/).length : 0;
+    const itensWords = bloco.itens
+      ? bloco.itens.reduce((a, item) => a + item.split(/\s+/).length, 0)
+      : 0;
+    return acc + textoWords + itensWords;
+  }, 0);
+
+  // Extract philosopher/author mentions from topics and paragraphs
+  const knownMentions = [
+    "Michel Foucault", "Giorgio Agamben", "Achille Mbembe",
+    "Karl Marx", "Friedrich Nietzsche", "Arthur Schopenhauer",
+    "Franz Kafka", "Albert Camus", "Jean-Paul Sartre",
+    "Søren Kierkegaard", "Barry Schwartz", "Sheena Iyengar",
+    "Erich Fromm", "Guy Debord"
+  ];
+  const allText = blocos
+    .map(b => [b.texto || "", ...(b.itens || [])].join(" "))
+    .join(" ");
+  const mentions = knownMentions.filter(name =>
+    allText.includes(name.split(" ").pop() || name)
+  );
 
   return (
     <>
@@ -78,7 +105,10 @@ const CadernoFragmento = () => {
         path={`/caderno/${fragmento.slug}`}
         type="article"
         publishedTime={isoDate}
-        modifiedTime={isoDate}
+        modifiedTime={isoLastmod}
+        tags={fragmento.tags}
+        wordCount={wordCount}
+        mentions={mentions}
       />
       <div className="min-h-screen bg-background text-foreground flex flex-col">
         <div className="container mx-auto px-4 pt-28 md:pt-32 pb-16 max-w-3xl flex-1">
@@ -111,12 +141,13 @@ const CadernoFragmento = () => {
             </p>
             <div className="flex flex-wrap gap-2 mb-4">
               {fragmento.tags.map((tag) => (
-                <span
+                <Link
                   key={tag}
-                  className="font-mono text-xs text-muted-foreground border border-border px-2 py-0.5"
+                  to={`/caderno/tag/${tag}`}
+                  className="font-mono text-xs text-muted-foreground border border-border px-2 py-0.5 hover:border-accent/60 hover:text-accent transition-colors duration-200"
                 >
                   {tag}
-                </span>
+                </Link>
               ))}
             </div>
             <span className="font-mono text-xs text-muted-foreground/60">

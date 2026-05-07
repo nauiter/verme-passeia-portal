@@ -9,6 +9,9 @@ interface SEOProps {
   type?: 'website' | 'article';
   publishedTime?: string;
   modifiedTime?: string;
+  tags?: string[];
+  wordCount?: number;
+  mentions?: string[];
 }
 
 const SEO = ({ 
@@ -18,7 +21,10 @@ const SEO = ({
   noIndex = false,
   type = "website",
   publishedTime,
-  modifiedTime
+  modifiedTime,
+  tags = [],
+  wordCount,
+  mentions = []
 }: SEOProps) => {
   const { language } = useLanguage();
   
@@ -251,7 +257,7 @@ const SEO = ({
 
   const fragmentArticleSchema = isFragment && publishedTime ? {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     "headline": resolvedTitle,
     "description": resolvedDescription,
     "author": { "@type": "Person", "name": "Nauiter Master", "url": "https://nauitermaster.com/pt" },
@@ -259,7 +265,28 @@ const SEO = ({
     "datePublished": publishedTime,
     "dateModified": modifiedTime || publishedTime,
     "mainEntityOfPage": fullUrl,
-    "inLanguage": inLanguage
+    "inLanguage": inLanguage,
+    "image": ogImage,
+    "url": fullUrl,
+    ...(wordCount ? { "wordCount": wordCount } : {}),
+    ...(wordCount ? { "timeRequired": `PT${Math.ceil(wordCount / 200)}M` } : {}),
+    ...(tags.length > 0 ? { "keywords": tags.join(", ") } : {}),
+    "isPartOf": {
+      "@type": "Blog",
+      "name": language === "en" ? "Worm Notebook" : "Caderno do Verme",
+      "url": `${baseUrl}/caderno`,
+      "description": language === "en"
+        ? "Philosophical records, research and fragments from The Walking Worm archive."
+        : "Registros filosóficos, pesquisas e fragmentos do arquivo de O Verme Passeia."
+    },
+    "about": tags.map(tag => ({ "@type": "Thing", "name": tag })),
+    ...(mentions.length > 0 ? {
+      "mentions": mentions.map(m => ({ "@type": "Person", "name": m }))
+    } : {}),
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["h1", "blockquote", ".destaque-text", "article p:first-of-type"]
+    }
   } : null;
 
   const speakableSchema = path === "/" ? {
@@ -307,9 +334,14 @@ const SEO = ({
       <meta property="og:image:type" content="image/jpeg" />
       
       <meta name="theme-color" content="#1a1d24" />
-      <meta name="keywords" content={language === "en"
-        ? "poetry, existentialism, philosophy, brutalism, melancholy, experimental literature, conceptual art, worm, manifesto, nihilism, contemporary poetry, literary brutalism, dark poetry, underground literature, Nauiter Master"
-        : "poesia, existencialismo, filosofia, brutalismo, melancolia, literatura experimental, arte conceitual, verme, manifesto, nihilismo, poesia contemporânea brasileira, literatura experimental brasileira, brutalismo literário, poesia melancólica, manifesto artístico, filosofia existencial, poesia dark, literatura underground, Nauiter Master"
+      <meta name="keywords" content={
+        tags.length > 0
+          ? `${tags.join(", ")}, ${language === "en"
+              ? "poetry, existentialism, philosophy, brutalism, melancholy, experimental literature, Nauiter Master"
+              : "poesia, existencialismo, filosofia, brutalismo, melancolia, literatura experimental, Nauiter Master"}`
+          : language === "en"
+            ? "poetry, existentialism, philosophy, brutalism, melancholy, experimental literature, conceptual art, worm, manifesto, nihilism, contemporary poetry, literary brutalism, dark poetry, underground literature, Nauiter Master"
+            : "poesia, existencialismo, filosofia, brutalismo, melancolia, literatura experimental, arte conceitual, verme, manifesto, nihilismo, poesia contemporânea brasileira, literatura experimental brasileira, brutalismo literário, poesia melancólica, manifesto artístico, filosofia existencial, poesia dark, literatura underground, Nauiter Master"
       } />
       <meta name="author" content={siteName} />
       <meta name="language" content={language === "en" ? "English" : "Portuguese"} />
