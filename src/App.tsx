@@ -15,6 +15,7 @@ import PublicacaoArtigo from "./pages/PublicacaoArtigo";
 import CadernoTag from "./pages/CadernoTag";
 import NotFound from "./pages/NotFound";
 import RouteScrollReset from "./components/shared/RouteScrollReset";
+import TopNavigation from "./components/TopNavigation";
 
 const queryClient = new QueryClient();
 
