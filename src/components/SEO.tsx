@@ -381,6 +381,7 @@ const SEO = ({
       {speakableSchema && <script type="application/ld+json">{JSON.stringify(speakableSchema)}</script>}
       {articleSchema && <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>}
       {fragmentArticleSchema && <script type="application/ld+json">{JSON.stringify(fragmentArticleSchema)}</script>}
+      {publicacaoArticleSchema && <script type="application/ld+json">{JSON.stringify(publicacaoArticleSchema)}</script>}
     </Helmet>
   );
 };
