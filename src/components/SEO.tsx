@@ -289,6 +289,22 @@ const SEO = ({
     }
   } : null;
 
+  const isPublicacao = path.startsWith("/publicacoes/");
+  const publicacaoArticleSchema = isPublicacao && publishedTime ? {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": resolvedTitle,
+    "description": resolvedDescription,
+    "author": { "@type": "Person", "name": "Nauiter Master", "url": "https://nauitermaster.com/pt" },
+    "publisher": { "@type": "Organization", "name": siteName, "logo": { "@type": "ImageObject", "url": ogImage } },
+    "datePublished": publishedTime,
+    "dateModified": modifiedTime || publishedTime,
+    "mainEntityOfPage": fullUrl,
+    "inLanguage": inLanguage,
+    "image": ogImage,
+    "url": fullUrl
+  } : null;
+
   const speakableSchema = path === "/" ? {
     "@context": "https://schema.org",
     "@type": "WebPage",
