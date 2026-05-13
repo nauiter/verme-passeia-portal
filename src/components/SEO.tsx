@@ -29,8 +29,8 @@ const SEO = ({
   const { language } = useLanguage();
   
   const defaultTitle = language === "en" 
-    ? "The Walking Worm" 
-    : "O Verme Passeia";
+    ? "The Walking Worm — Poetic-Existential Manifesto" 
+    : "O Verme Passeia — Manifesto Poético-Existencial";
   const defaultDescription = language === "en"
     ? "No applause, no destination, no meaning... And still, the Worm keeps crawling."
     : "Sem aplauso, sem destino, sem sentido... Ainda assim, o Verme continua a rastejar.";
