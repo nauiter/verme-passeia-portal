@@ -1,0 +1,26 @@
+# O Verme Passeia
+
+> Manifesto poético-existencial de Nauiter Master. Para quem já sentiu o peso de existir sem conseguir nomear. Não explica, acompanha.
+
+O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura experimental, poesia existencial e arte conceitual com estética brutalista. Inclui mandamentos, manifestos, ensaios filosóficos curtos (Caderno do Verme) e publicações editoriais do autor.
+
+## Páginas
+
+- [Início](/): Hero, mandamentos, manifestos, ecos, dossiês e a seção "Não Existe Entrada".
+- [Caderno do Verme](/caderno): Arquivo de fragmentos filosóficos publicados em PT e EN.
+- [Publicações](/#about): Artigos editoriais do autor sobre tecnologia, IA e trajetória.
+
+## Caderno (exemplos)
+
+- [Matemática do descarte humano](/caderno/matematica-do-descarte-humano): Biopolítica, trabalho e descarte no capitalismo tardio.
+- [O que é o bem](/caderno/o-que-e-o-bem): Ética, razão e niilismo.
+
+## Publicações (exemplos)
+
+- [Do Exército ao INPI](/publicacoes/exercito-inpi): Como Nauiter Master construiu 6 plataformas de IA enquanto servia ao Exército Brasileiro.
+
+## Optional
+
+- [Termos](/termos)
+- [Privacidade](/privacidade)
+- [Cookies](/cookies)
