@@ -42,6 +42,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Publicações -->
+  <url>
+    <loc>https://overmepasseia.com.br/publicacoes/exercito-inpi</loc>
+    <lastmod>2025-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Tags do Caderno -->
   <url>
     <loc>https://overmepasseia.com.br/caderno/tag/biopolitica</loc>
