@@ -29,8 +29,8 @@ const SEO = ({
   const { language } = useLanguage();
   
   const defaultTitle = language === "en" 
-    ? "The Walking Worm" 
-    : "O Verme Passeia";
+    ? "The Walking Worm — Poetic-Existential Manifesto" 
+    : "O Verme Passeia — Manifesto Poético-Existencial";
   const defaultDescription = language === "en"
     ? "No applause, no destination, no meaning... And still, the Worm keeps crawling."
     : "Sem aplauso, sem destino, sem sentido... Ainda assim, o Verme continua a rastejar.";
@@ -289,6 +289,22 @@ const SEO = ({
     }
   } : null;
 
+  const isPublicacao = path.startsWith("/publicacoes/");
+  const publicacaoArticleSchema = isPublicacao && publishedTime ? {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": resolvedTitle,
+    "description": resolvedDescription,
+    "author": { "@type": "Person", "name": "Nauiter Master", "url": "https://nauitermaster.com/pt" },
+    "publisher": { "@type": "Organization", "name": siteName, "logo": { "@type": "ImageObject", "url": ogImage } },
+    "datePublished": publishedTime,
+    "dateModified": modifiedTime || publishedTime,
+    "mainEntityOfPage": fullUrl,
+    "inLanguage": inLanguage,
+    "image": ogImage,
+    "url": fullUrl
+  } : null;
+
   const speakableSchema = path === "/" ? {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -365,6 +381,7 @@ const SEO = ({
       {speakableSchema && <script type="application/ld+json">{JSON.stringify(speakableSchema)}</script>}
       {articleSchema && <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>}
       {fragmentArticleSchema && <script type="application/ld+json">{JSON.stringify(fragmentArticleSchema)}</script>}
+      {publicacaoArticleSchema && <script type="application/ld+json">{JSON.stringify(publicacaoArticleSchema)}</script>}
     </Helmet>
   );
 };
