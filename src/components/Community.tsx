@@ -24,6 +24,7 @@ const Community = () => {
     { name: "YouTube", icon: Youtube, url: "https://youtube.com/@overmepasseia", label: "@overmepasseia" },
     { name: "X / Twitter", icon: Twitter, url: "https://x.com/overmepasseia", label: "@overmepasseia" },
     { name: "Instagram", icon: Instagram, url: "https://www.instagram.com/overmepasseia", label: "@overmepasseia" },
+    { name: "TikTok", icon: TikTokIcon, url: "https://www.tiktok.com/@overmepasseia", label: "@overmepasseia" },
     { name: "Facebook", icon: Facebook, url: "https://www.facebook.com/profile.php?id=61581838834536", label: "O Verme Passeia" },
     { name: "LinkedIn Newsletter", icon: Linkedin, url: "https://www.linkedin.com/newsletters/o-verme-passeia-7322594054557388801", label: t("community.newsletter") },
     // Reddit temporariamente offline — reativar quando houver novo destino
