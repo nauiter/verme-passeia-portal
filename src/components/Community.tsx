@@ -6,8 +6,17 @@ import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.91 2.89 2.89 0 0 1-2.88-2.91 2.89 2.89 0 0 1 2.88-2.91c.27 0 .53.04.77.11V9.54a6.37 6.37 0 0 0-.77-.05A6.34 6.34 0 0 0 5 15.82a6.34 6.34 0 0 0 6.33 6.33 6.34 6.34 0 0 0 6.33-6.33V8.77a8.26 8.26 0 0 0 4.83 1.54V6.85a4.82 4.82 0 0 1-2.9-.16z"/>
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M9 12a4 4 0 1 0 4 4V4c.667.667 2 2 4 2" />
   </svg>
 );
 
