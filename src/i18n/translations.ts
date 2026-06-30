@@ -4,6 +4,7 @@ export const translations: TranslationDictionary = {
   pt: {
     // Hero
     "hero.title": "O Verme Passeia",
+    "hero.h1Descriptor": " — Manifesto poético-existencial sobre melancolia, ruína e o concreto da existência",
     "hero.subtitle": "\"Sem aplauso, sem destino, sem sentido... Ainda assim, o Verme continua a rastejar.\"",
     "hero.description": "Para quem já sentiu o peso de existir sem conseguir explicar. Para quem rasteja quando o mundo exige que se voe.",
     "hero.aria": "Seção principal, O Verme Passeia",
