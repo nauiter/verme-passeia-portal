@@ -222,6 +222,7 @@ export const translations: TranslationDictionary = {
   en: {
     // Hero
     "hero.title": "The Walking Worm",
+    "hero.h1Descriptor": " — A poetic-existential manifesto on melancholy, ruin, and the concrete of existence",
     "hero.subtitle": "\"No applause, no destination, no meaning... And still, the Worm keeps crawling.\"",
     "hero.description": "For those who have felt the weight of being alive without being able to explain why. For those who crawl when the world demands flight.",
     "hero.aria": "Main section, The Walking Worm",
