@@ -4,6 +4,7 @@ export const translations: TranslationDictionary = {
   pt: {
     // Hero
     "hero.title": "O Verme Passeia",
+    "hero.h1Descriptor": " — Manifesto poético-existencial sobre melancolia, ruína e o concreto da existência",
     "hero.subtitle": "\"Sem aplauso, sem destino, sem sentido... Ainda assim, o Verme continua a rastejar.\"",
     "hero.description": "Para quem já sentiu o peso de existir sem conseguir explicar. Para quem rasteja quando o mundo exige que se voe.",
     "hero.aria": "Seção principal, O Verme Passeia",
@@ -221,6 +222,7 @@ export const translations: TranslationDictionary = {
   en: {
     // Hero
     "hero.title": "The Walking Worm",
+    "hero.h1Descriptor": " — A poetic-existential manifesto on melancholy, ruin, and the concrete of existence",
     "hero.subtitle": "\"No applause, no destination, no meaning... And still, the Worm keeps crawling.\"",
     "hero.description": "For those who have felt the weight of being alive without being able to explain why. For those who crawl when the world demands flight.",
     "hero.aria": "Main section, The Walking Worm",

@@ -28,6 +28,7 @@ const Hero = () => {
           <span className="inline-block">
             {displayedText}
             <span className={`inline-block w-1 h-[0.8em] bg-accent ml-2 align-middle ${isComplete ? 'animate-pulse' : 'animate-pulse'}`} aria-hidden="true"></span>
+            <span className="sr-only">{t("hero.h1Descriptor")}</span>
           </span>
         </h1>
         
