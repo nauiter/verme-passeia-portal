@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { SISTEMA_VERME_CHECKOUT_URL } from '@/data/sistemaVerme';
 
 interface SEOProps {
   title?: string;
@@ -58,7 +59,9 @@ const SEO = ({
     "author": { "@type": "Person", "name": "Nauiter Master" }
   };
 
-  const bookSchema = {
+  const isHome = path === "/";
+
+  const bookSchema = isHome ? {
     "@context": "https://schema.org",
     "@type": "Book",
     "name": siteName,
@@ -78,7 +81,7 @@ const SEO = ({
       "https://www.facebook.com/profile.php?id=61581838834536",
       "https://www.reddit.com/r/oVermePasseia"
     ]
-  };
+  } : null;
 
   const personSchema = {
     "@context": "https://schema.org",
@@ -99,7 +102,7 @@ const SEO = ({
     ]
   };
 
-  const creativeWorkSchema = {
+  const creativeWorkSchema = isHome ? {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     "name": siteName,
@@ -114,7 +117,7 @@ const SEO = ({
     "keywords": language === "en"
       ? "existential poetry, nihilism, literary brutalism, poetic manifesto"
       : "poesia existencial, nihilismo, brutalismo literário, manifesto poético"
-  };
+  } : null;
 
   const faqSchema = path === "/" ? {
     "@context": "https://schema.org",
@@ -315,6 +318,70 @@ const SEO = ({
     "url": fullUrl
   } : null;
 
+  const isSistemaVerme = path === "/sistema-verme";
+
+  const productSchema = isSistemaVerme ? {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Sistema Verme",
+    "description": resolvedDescription,
+    "brand": { "@type": "Brand", "name": "Nauiter Master" },
+    "url": fullUrl,
+    "image": ogImage,
+    "offers": {
+      "@type": "Offer",
+      "url": SISTEMA_VERME_CHECKOUT_URL,
+      "priceCurrency": "BRL",
+      "price": "97.90",
+      "availability": "https://schema.org/InStock",
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 7,
+        "applicableCountry": "BR"
+      }
+    }
+  } : null;
+
+  const sistemaVermeFaqSchema = isSistemaVerme ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "O que é o Sistema Verme?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "É um framework de produção de conteúdo para criadores solo de YouTube: thumbnail orientado a dado, roteiro em 3 atos, metadados e pipeline de produção, testado em canal real sem equipe."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Preciso de equipe ou editor para aplicar o Sistema Verme?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não. O sistema foi construído para ser aplicado por um criador sozinho, sem editor, redator ou agência contratados."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual o preço do Sistema Verme e como funciona a garantia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "R$ 97,90 à vista ou em até 3x, com garantia incondicional de 7 dias e reembolso total."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Por quanto tempo tenho acesso ao Sistema Verme?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Acesso sem prazo: o conteúdo e suas atualizações ficam liberados permanentemente após a compra."
+        }
+      }
+    ]
+  } : null;
+
   return (
     <Helmet>
       <html lang={htmlLang} />
@@ -373,12 +440,14 @@ const SEO = ({
       {!noIndex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
       
       <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
-      <script type="application/ld+json">{JSON.stringify(bookSchema)}</script>
+      {bookSchema && <script type="application/ld+json">{JSON.stringify(bookSchema)}</script>}
       <script type="application/ld+json">{JSON.stringify(personSchema)}</script>
       {breadcrumbSchema && <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>}
-      <script type="application/ld+json">{JSON.stringify(creativeWorkSchema)}</script>
+      {creativeWorkSchema && <script type="application/ld+json">{JSON.stringify(creativeWorkSchema)}</script>}
       {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
       {speakableSchema && <script type="application/ld+json">{JSON.stringify(speakableSchema)}</script>}
+      {productSchema && <script type="application/ld+json">{JSON.stringify(productSchema)}</script>}
+      {sistemaVermeFaqSchema && <script type="application/ld+json">{JSON.stringify(sistemaVermeFaqSchema)}</script>}
       {articleSchema && <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>}
       {fragmentArticleSchema && <script type="application/ld+json">{JSON.stringify(fragmentArticleSchema)}</script>}
       {publicacaoArticleSchema && <script type="application/ld+json">{JSON.stringify(publicacaoArticleSchema)}</script>}

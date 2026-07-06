@@ -2,13 +2,14 @@
 
 > Manifesto poético-existencial de Nauiter Master. Para quem já sentiu o peso de existir sem conseguir nomear. Não explica, acompanha.
 
-O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura experimental, poesia existencial e arte conceitual com estética brutalista. Inclui mandamentos, manifestos, ensaios filosóficos curtos (Caderno do Verme) e publicações editoriais do autor.
+O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura experimental, poesia existencial e arte conceitual com estética brutalista. Inclui mandamentos, manifestos, ensaios filosóficos curtos (Caderno do Verme) e publicações editoriais do autor. O domínio também hospeda o Sistema Verme, um produto digital pago de Nauiter Master, sem relação com a persona ou a obra "O Verme Passeia".
 
 ## Páginas
 
 - [Início](/): Hero, mandamentos, manifestos, ecos, dossiês e a seção "Não Existe Entrada".
 - [Caderno do Verme](/caderno): Arquivo de fragmentos filosóficos publicados em PT e EN.
 - [Publicações](/#about): Artigos editoriais do autor sobre tecnologia, IA e trajetória.
+- [Sistema Verme](/sistema-verme): Produto digital pago — framework de produção de conteúdo para criadores solo de YouTube.
 
 ## Caderno (exemplos)
 
@@ -18,6 +19,14 @@ O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura exp
 ## Publicações (exemplos)
 
 - [Do Exército ao INPI](/publicacoes/exercito-inpi): Como Nauiter Master construiu 6 plataformas de IA enquanto servia ao Exército Brasileiro.
+
+## Sistema Verme (produto)
+
+- Nome comercial: Sistema Verme, vendido pela marca Nauiter Master (não usar a persona "Verme" para se referir a este produto).
+- O que é: framework de produção de conteúdo para criadores solo de YouTube — thumbnail orientado a dado, roteiro em 3 atos, metadados e pipeline de produção sem equipe.
+- Formato: 6 módulos práticos + bônus "Estética de Nicho".
+- Preço: R$ 97,90 à vista (ou em até 3x), com garantia incondicional de 7 dias.
+- Checkout: processado via Kiwify, link disponível em [/sistema-verme](/sistema-verme).
 
 ## Optional
 
