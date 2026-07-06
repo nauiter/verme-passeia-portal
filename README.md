@@ -1,76 +1,88 @@
-# The Worm Takes a Walk
+# O Verme Passeia
 
-> **"A literary journey through urban decay and contemporary existentialism."**
+> **"Sem aplauso, sem destino, sem sentido... Ainda assim, o Verme continua a rastejar."**
 
-This repository contains the source code for the official landing page of **The Worm Takes a Walk** e-book by Nauiter Master. An immersive and visually striking web experience that reflects the brutalist aesthetic and dark atmosphere of the work.
+Repositório do portal oficial de **O Verme Passeia** (*The Walking Worm*), obra de Nauiter Master. Uma experiência web brutalista que funciona como manifesto poético-existencial, arquivo editorial (Caderno do Verme) e, mais recentemente, vitrine de produtos digitais (Sistema Verme).
 
-## 🌑 Project Overview
+Site em produção: **overmepasseia.com.br**
 
-This project is a minimalist **Single Page Application (SPA)** featuring:
-- **Brutalist Design:** Raw and minimalist aesthetic with dark palette and cinematic imagery.
-- **Immersive Experience:** Thematic background music and smooth navigation.
-- **Structured Sections:** Hero, quotes, about the work, download, and community.
-- **Optimized Performance:** WebP format images for fast loading.
-- **Full Responsiveness:** Adaptive layout for all devices.
+## 🌑 Visão geral
 
-## 🚀 Tech Stack
+O projeto é uma **Single Page Application (SPA)** bilíngue (PT-BR / EN) com quatro frentes de conteúdo:
 
-The project was built using modern technologies from the React ecosystem:
+- **Home (manifesto):** hero, citações, reflexões, conceito, mandamentos, dossiês, hidra, ecos, comunidade e doação — todas as seções renderizadas em `/`.
+- **Caderno do Verme (`/caderno`):** arquivo editorial de fragmentos filosóficos, com página por fragmento (`/caderno/:slug`) e por tag (`/caderno/tag/:tag`). Ver `docs/PROTOCOLO_DE_REGISTRO.md` para o fluxo de publicação de novos fragmentos.
+- **Publicações (`/publicacoes/:slug`):** artigos/aparições de Nauiter Master fora do domínio do Verme.
+- **Sistema Verme (`/sistema-verme`):** landing page de vendas de produto digital (framework de produção de conteúdo para criadores solo), com checkout via Kiwify. Ver `docs/SISTEMA_VERME.md`.
+
+Outras rotas: `/termos`, `/privacidade`, `/cookies` (páginas legais) e catch-all 404.
+
+## 🚀 Stack técnica
 
 - **Core:** [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vitejs.dev/)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **UI Components:** [shadcn/ui](https://ui.shadcn.com/) (Radix UI)
-- **Routing:** [React Router DOM](https://reactrouter.com/)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Animations:** Smooth transitions and micro-interactions
+- **Estilo:** [Tailwind CSS](https://tailwindcss.com/) com design system brutalista via CSS variables (`src/index.css`)
+- **Componentes de UI:** [shadcn/ui](https://ui.shadcn.com/) (Radix UI)
+- **Roteamento:** [React Router DOM](https://reactrouter.com/)
+- **i18n:** contexto próprio (`src/contexts/LanguageContext.tsx` + `src/i18n/translations.ts`), PT/EN
+- **SEO:** `react-helmet-async` + componente `SEO` central (schema.org, Open Graph, Twitter Cards, sitemap)
+- **Ícones:** [Lucide React](https://lucide.dev/)
+- **Backend opcional:** Supabase (chaves públicas via `VITE_SUPABASE_*`, ver `.env`)
 
-## 🛠️ Installation & Local Development
+## 🛠️ Instalação e desenvolvimento local
 
-To run this project locally, follow the steps below:
+### Pré-requisitos
+- Node.js 18+
+- npm (ou bun, há `bun.lock` no repositório)
 
-### Prerequisites
-- Node.js (Version 18 or higher)
-- npm or yarn
+### Passos
 
-### Steps
+```bash
+git clone <url-do-repositorio>
+cd verme-passeia-portal
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/the-worm-takes-a-walk.git
-   cd the-worm-takes-a-walk
-   ```
+npm install        # ou: bun install
+npm run dev        # servidor de desenvolvimento (Vite)
+npm run build      # build de produção em /dist
+npm run preview    # serve o build de produção localmente
+npm run lint       # eslint
+```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+## 📄 Estrutura do projeto
 
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
+```
+src/
+  components/            Componentes de seções da home (Hero, Quotes, About, Dossies...)
+  components/sistema-verme/  Seções da landing page /sistema-verme
+  components/shared/      Componentes reutilizáveis entre páginas (Breadcrumb, Footer, LazyImage...)
+  components/ui/          Componentes shadcn/ui
+  pages/                  Páginas roteadas (Index, Caderno, SistemaVerme, Terms...)
+  data/                   Dados estruturados (caderno.ts, sistemaVerme.ts)
+  contexts/               LanguageContext (i18n)
+  i18n/                   Dicionário de traduções PT/EN
+  hooks/                  Hooks utilitários (scroll animation, throttle, typing effect...)
+public/
+  audio/                  Trilha de fundo (toca em todas as páginas via BackgroundMusic)
+  sitemap.xml, robots.txt Indexação e SEO técnico
+docs/
+  PROTOCOLO_DE_REGISTRO.md   Fluxo de publicação de fragmentos no Caderno
+  SEO_GEO_MELHORIAS.md       Histórico de melhorias de SEO/GEO no Caderno
+  SISTEMA_VERME.md           Estrutura e manutenção da página de vendas Sistema Verme
+  FRAGMENTO_TEMPLATE.ts      Template de fragmento para o Caderno
+```
 
-4. **Build for production**
-   ```bash
-   npm run build
-   ```
+## 🎨 Design system
 
-## 📄 Project Structure
+Tema escuro brutalista, definido inteiramente via CSS variables HSL em `src/index.css` e mapeado no `tailwind.config.ts`. Todo componente novo deve reutilizar esses tokens (`background`, `foreground`, `accent`, `border`, `card`...) em vez de introduzir cores ou fontes fora do sistema.
 
-- `/src/components`: Modular components (Hero, Quotes, About, Download, Community).
-- `/src/components/ui`: Reusable UI components from shadcn.
-- `/src/assets`: Optimized images and static resources.
-- `/src/pages`: Main application pages.
-- `/public/audio`: Audio files for background music.
+- **Tipografia:** Inter (`font-sans`, usada em títulos com tracking largo e uppercase) e IBM Plex Sans (`font-mono`, usada no corpo de texto e labels).
+- **Ritmo vertical:** seções full-bleed seguem `py-20 md:py-32`.
+- **Tracking:** kickers/labels em `tracking-widest`; h2/h3 de seção em `tracking-[0.15em]` uppercase; títulos-frase longos (sentenças completas) sem uppercase, `tracking-[0.05em]`.
+- **Efeitos:** grain sutil no `body`, `prefers-reduced-motion` respeitado em todas as animações de scroll.
 
-## 🎨 Design System
+## 🎵 Música de fundo
 
-The project uses a minimalist and brutalist design system with:
-- **Color Palette:** Dark and neutral tones (black, gray, white).
-- **Typography:** System fonts with clear hierarchy and optimized readability.
-- **Spacing:** Coherent spacing system (8, 12, 16, 24, 40, 64, 96px).
-- **Images:** Cinematic photography of decadent urban architecture.
+O componente `BackgroundMusic` é montado uma única vez em `App.tsx` (fora do `<Routes>`), então toca de forma persistente em qualquer rota do site sem reiniciar ao navegar. O áudio só carrega após a primeira interação do usuário (lazy load) para não travar performance/autoplay.
 
 ---
 
-© 2025 Nauiter Master. All rights reserved.
+© 2026 Nauiter Master. Todos os direitos reservados.
