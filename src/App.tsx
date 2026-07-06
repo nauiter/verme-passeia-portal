@@ -13,6 +13,7 @@ import Caderno from "./pages/Caderno";
 import CadernoFragmento from "./pages/CadernoFragmento";
 import PublicacaoArtigo from "./pages/PublicacaoArtigo";
 import CadernoTag from "./pages/CadernoTag";
+import SistemaVerme from "./pages/SistemaVerme";
 import NotFound from "./pages/NotFound";
 import RouteScrollReset from "./components/shared/RouteScrollReset";
 import TopNavigation from "./components/TopNavigation";
@@ -38,6 +39,7 @@ const App = () => (
               <Route path="/caderno/tag/:tag" element={<CadernoTag />} />
               <Route path="/caderno/:slug" element={<CadernoFragmento />} />
               <Route path="/publicacoes/:slug" element={<PublicacaoArtigo />} />
+              <Route path="/sistema-verme" element={<SistemaVerme />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
