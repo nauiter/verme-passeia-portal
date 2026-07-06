@@ -141,15 +141,15 @@ Ao publicar novo fragmento em `caderno.ts`, seguir este checklist:
 
 ---
 
-## Scan geral 2026-07-06 — SEO, GEO, sitemap e robots
+## Scan geral 2026-07-06: SEO, GEO, sitemap e robots
 
 Contexto: scan geral solicitado antes de deploy, com foco no que mudou desde a
 adição do Sistema Verme (`/sistema-verme`).
 
 ### 1. Schemas `Book`/`CreativeWork` vazavam para todas as páginas (`src/components/SEO.tsx`)
 
-**Problema:** `bookSchema` e `creativeWorkSchema` — que descrevem a obra literária
-"O Verme Passeia" — eram emitidos incondicionalmente em **qualquer** rota,
+**Problema:** `bookSchema` e `creativeWorkSchema`, que descrevem a obra literária
+"O Verme Passeia", eram emitidos incondicionalmente em **qualquer** rota,
 incluindo `/sistema-verme` (produto comercial) e páginas legais. Um crawler ou
 motor de IA lendo o JSON-LD de uma página de venda encontrava schema de "Book"
 sobre um manifesto poético, o que é semanticamente incorreto e dilui o sinal
@@ -162,7 +162,7 @@ legitimamente sitewide).
 
 ### 2. Schema `Product`/`Offer` ausente em `/sistema-verme` (`src/components/SEO.tsx`)
 
-**Problema:** a página de vendas não tinha nenhum schema de produto/preço —
+**Problema:** a página de vendas não tinha nenhum schema de produto/preço,
 zero sinal estruturado para rich results de preço no Google ou para
 assistentes de IA/shopping entenderem o que está à venda e por quanto.
 
@@ -170,7 +170,7 @@ assistentes de IA/shopping entenderem o que está à venda e por quanto.
 `priceCurrency` (BRL), `availability` e `hasMerchantReturnPolicy` (7 dias,
 espelhando a garantia real exibida na página). Adicionado também um
 `FAQPage` específico da página (o que é, precisa de equipe, preço/garantia,
-prazo de acesso) — schemas próprios, não reaproveitando o FAQ da home.
+prazo de acesso), schemas próprios, não reaproveitando o FAQ da home.
 
 ### 3. `llms.txt` sem nenhuma menção ao Sistema Verme
 
@@ -179,7 +179,7 @@ literária; um motor de IA lendo esse arquivo não teria como saber que o
 domínio também vende um produto digital.
 
 **Solução:** adicionada seção `## Sistema Verme (produto)` com nome comercial,
-o que é, formato, preço, garantia e canal de checkout — dados factuais curtos,
+o que é, formato, preço, garantia e canal de checkout, dados factuais curtos,
 fáceis de citar por um LLM.
 
 ### 4. `robots.txt` sem os crawlers de IA mais recentes
@@ -192,7 +192,7 @@ Gemini/AI Overviews, distinto do `Googlebot` de busca), `OAI-SearchBot` e
 **Solução:** todos adicionados com `Allow: /`, mesma política do restante do
 arquivo.
 
-### 5. `sitemap.xml` — `lastmod` da home desatualizado
+### 5. `sitemap.xml`: `lastmod` da home desatualizado
 
 **Problema:** `lastmod` de `/` ainda apontava para 2026-05-07, mas a home
 ganhou a seção de chamada do Sistema Verme em 2026-07-06.
@@ -204,17 +204,17 @@ estava correto desde a criação da página.
 
 - **`hrefLang`** duplicado (pt-BR e x-default apontam para a mesma URL): é uma
   limitação arquitetural conhecida (já listada em "Próximas melhorias
-  mapeadas" antes deste scan) — corrigir de verdade exigiria URLs distintas
+  mapeadas" antes deste scan). Corrigir de verdade exigiria URLs distintas
   por idioma (`/en/...`), fora do escopo de um scan pontual.
 - **`AggregateRating` em `/sistema-verme`**: não adicionado propositalmente. Os
-  5 depoimentos da página são placeholders (ver `docs/SISTEMA_VERME.md`) —
-  publicar rating agregado sobre avaliação fictícia é risco de dado
+  5 depoimentos da página são placeholders (ver `docs/SISTEMA_VERME.md`).
+  Publicar rating agregado sobre avaliação fictícia é risco de dado
   estruturado enganoso perante o Google.
 - **`og:image` dedicada por página**: mantido `/og-image.jpg` genérico por
   falta de asset próprio; ver item em "Próximas melhorias mapeadas".
 - **Vulnerabilidades de `npm audit`**: nenhuma tem exposição real em produção
   (todas em dependências de build ou em componente shadcn não importado por
-  nenhuma página) — não é um item de SEO/GEO, registrado aqui só para
+  nenhuma página). Não é um item de SEO/GEO, registrado aqui só para
   contexto do scan.
 
 ---

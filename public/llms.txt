@@ -9,7 +9,7 @@ O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura exp
 - [Início](/): Hero, mandamentos, manifestos, ecos, dossiês e a seção "Não Existe Entrada".
 - [Caderno do Verme](/caderno): Arquivo de fragmentos filosóficos publicados em PT e EN.
 - [Publicações](/#about): Artigos editoriais do autor sobre tecnologia, IA e trajetória.
-- [Sistema Verme](/sistema-verme): Produto digital pago — framework de produção de conteúdo para criadores solo de YouTube.
+- [Sistema Verme](/sistema-verme): Produto digital pago, framework de produção de conteúdo para criadores solo de YouTube.
 
 ## Caderno (exemplos)
 
@@ -23,7 +23,7 @@ O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura exp
 ## Sistema Verme (produto)
 
 - Nome comercial: Sistema Verme, vendido pela marca Nauiter Master (não usar a persona "Verme" para se referir a este produto).
-- O que é: framework de produção de conteúdo para criadores solo de YouTube — thumbnail orientado a dado, roteiro em 3 atos, metadados e pipeline de produção sem equipe.
+- O que é: framework de produção de conteúdo para criadores solo de YouTube: thumbnail orientado a dado, roteiro em 3 atos, metadados e pipeline de produção sem equipe.
 - Formato: 6 módulos práticos + bônus "Estética de Nicho".
 - Preço: R$ 97,90 à vista (ou em até 3x), com garantia incondicional de 7 dias.
 - Checkout: processado via Kiwify, link disponível em [/sistema-verme](/sistema-verme).

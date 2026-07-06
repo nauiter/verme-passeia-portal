@@ -10,7 +10,7 @@ Site em produção: **overmepasseia.com.br**
 
 O projeto é uma **Single Page Application (SPA)** bilíngue (PT-BR / EN) com quatro frentes de conteúdo:
 
-- **Home (manifesto):** hero, citações, reflexões, conceito, mandamentos, dossiês, hidra, ecos, comunidade e doação — todas as seções renderizadas em `/`.
+- **Home (manifesto):** hero, citações, reflexões, conceito, mandamentos, dossiês, hidra, ecos, comunidade e doação, todas as seções renderizadas em `/`.
 - **Caderno do Verme (`/caderno`):** arquivo editorial de fragmentos filosóficos, com página por fragmento (`/caderno/:slug`) e por tag (`/caderno/tag/:tag`). Ver `docs/PROTOCOLO_DE_REGISTRO.md` para o fluxo de publicação de novos fragmentos.
 - **Publicações (`/publicacoes/:slug`):** artigos/aparições de Nauiter Master fora do domínio do Verme.
 - **Sistema Verme (`/sistema-verme`):** landing page de vendas de produto digital (framework de produção de conteúdo para criadores solo), com checkout via Kiwify. Ver `docs/SISTEMA_VERME.md`.
@@ -24,7 +24,7 @@ Outras rotas: `/termos`, `/privacidade`, `/cookies` (páginas legais) e catch-al
 - **Componentes de UI:** [shadcn/ui](https://ui.shadcn.com/) (Radix UI)
 - **Roteamento:** [React Router DOM](https://reactrouter.com/)
 - **i18n:** contexto próprio (`src/contexts/LanguageContext.tsx` + `src/i18n/translations.ts`), PT/EN
-- **SEO:** `react-helmet-async` + componente `SEO` central (schema.org, Open Graph, Twitter Cards, sitemap)
+- **SEO/GEO:** `react-helmet-async` + componente `SEO` central (schema.org por rota, Open Graph, Twitter Cards, sitemap, `llms.txt` para citação por motores de IA)
 - **Ícones:** [Lucide React](https://lucide.dev/)
 - **Backend opcional:** Supabase (chaves públicas via `VITE_SUPABASE_*`, ver `.env`)
 
@@ -63,6 +63,7 @@ src/
 public/
   audio/                  Trilha de fundo (toca em todas as páginas via BackgroundMusic)
   sitemap.xml, robots.txt Indexação e SEO técnico
+  llms.txt                Sumário do site para citação por motores de IA (GEO)
 docs/
   PROTOCOLO_DE_REGISTRO.md   Fluxo de publicação de fragmentos no Caderno
   SEO_GEO_MELHORIAS.md       Histórico de melhorias de SEO/GEO no Caderno
@@ -78,6 +79,7 @@ Tema escuro brutalista, definido inteiramente via CSS variables HSL em `src/inde
 - **Ritmo vertical:** seções full-bleed seguem `py-20 md:py-32`.
 - **Tracking:** kickers/labels em `tracking-widest`; h2/h3 de seção em `tracking-[0.15em]` uppercase; títulos-frase longos (sentenças completas) sem uppercase, `tracking-[0.05em]`.
 - **Efeitos:** grain sutil no `body`, `prefers-reduced-motion` respeitado em todas as animações de scroll.
+- **Pontuação:** não usar travessão "—" em texto visível, aria-label ou título de SEO (preferência editorial do projeto); usar vírgula, dois-pontos, ponto-e-vírgula ou um marcador visual (ex: bullet quadrado) conforme o contexto.
 
 ## 🎵 Música de fundo
 
