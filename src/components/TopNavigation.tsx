@@ -64,17 +64,18 @@ const TopNavigation = () => {
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
-        <Link
-          to="/"
-          className={`font-mono text-xs tracking-widest uppercase transition-colors duration-300 ${
-            isHome ? "text-accent" : "text-muted-foreground hover:text-foreground"
-          }`}
-        >
-          {t("nav.inicio")}
-        </Link>
-
+      <div className="container mx-auto px-4 sm:px-6 h-full flex items-center justify-end">
         <div className="flex items-center gap-4 md:gap-5 font-mono text-xs tracking-widest">
+          <Link
+            to="/"
+            className={`uppercase transition-colors duration-300 ${
+              isHome ? "text-accent" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {t("nav.inicio")}
+          </Link>
+          <span className="text-border/50">|</span>
+
           {/* Desktop-only section links */}
           <div className="hidden md:flex items-center gap-4 md:gap-5">
             <SectionLink id="manifestos" labelKey="nav.mandamentos" />
