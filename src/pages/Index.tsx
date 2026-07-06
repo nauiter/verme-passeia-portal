@@ -19,6 +19,7 @@ const Hidra = lazy(() => import("@/components/Hidra"));
 const Ecos = lazy(() => import("@/components/Ecos"));
 const NaoExisteEntrada = lazy(() => import("@/components/NaoExisteEntrada"));
 const Community = lazy(() => import("@/components/Community"));
+const SistemaVermeChamada = lazy(() => import("@/components/SistemaVermeChamada"));
 const DoeParaOVerme = lazy(() => import("@/components/DoeParaOVerme"));
 
 const Index = () => {
@@ -63,6 +64,9 @@ const Index = () => {
           </section>
           <section id="community" aria-label={t("section.community")}>
             <Community />
+          </section>
+          <section id="sistema-verme" aria-label="Sistema Verme">
+            <SistemaVermeChamada />
           </section>
           <section id="doe" aria-label={t("section.donation")}>
             <DoeParaOVerme />

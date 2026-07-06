@@ -85,6 +85,17 @@ const TopNavigation = () => {
             {t("nav.caderno")}
           </Link>
           <span className="text-border/50">|</span>
+          <Link
+            to="/sistema-verme"
+            className={`uppercase transition-colors duration-300 ${
+              location.pathname === "/sistema-verme"
+                ? "text-accent"
+                : "text-accent/80 hover:text-accent"
+            }`}
+          >
+            Sistema Verme
+          </Link>
+          <span className="text-border/50">|</span>
           <button
             onClick={() => setLanguage("pt")}
             className={`transition-colors duration-300 px-0.5 ${
