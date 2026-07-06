@@ -32,7 +32,7 @@ const SVProva = () => {
           </p>
           <div className="w-16 h-px bg-accent mx-auto mb-8" />
           <p className="font-mono text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Construído sozinho: roteiro, edição, thumbnail e publicação —
+            Construído sozinho: roteiro, edição, thumbnail e publicação,
             sem equipe, sem agência, sem redator contratado.
           </p>
         </div>

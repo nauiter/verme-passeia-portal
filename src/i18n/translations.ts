@@ -4,7 +4,7 @@ export const translations: TranslationDictionary = {
   pt: {
     // Hero
     "hero.title": "O Verme Passeia",
-    "hero.h1Descriptor": " — Manifesto poético-existencial sobre melancolia, ruína e o concreto da existência",
+    "hero.h1Descriptor": ": Manifesto poético-existencial sobre melancolia, ruína e o concreto da existência",
     "hero.subtitle": "\"Sem aplauso, sem destino, sem sentido... Ainda assim, o Verme continua a rastejar.\"",
     "hero.description": "Para quem já sentiu o peso de existir sem conseguir explicar. Para quem rasteja quando o mundo exige que se voe.",
     "hero.aria": "Seção principal, O Verme Passeia",
@@ -222,7 +222,7 @@ export const translations: TranslationDictionary = {
   en: {
     // Hero
     "hero.title": "The Walking Worm",
-    "hero.h1Descriptor": " — A poetic-existential manifesto on melancholy, ruin, and the concrete of existence",
+    "hero.h1Descriptor": ": A poetic-existential manifesto on melancholy, ruin, and the concrete of existence",
     "hero.subtitle": "\"No applause, no destination, no meaning... And still, the Worm keeps crawling.\"",
     "hero.description": "For those who have felt the weight of being alive without being able to explain why. For those who crawl when the world demands flight.",
     "hero.aria": "Main section, The Walking Worm",
@@ -272,7 +272,7 @@ export const translations: TranslationDictionary = {
     "manifestos.title": "Commandments",
     "manifestos.aria": "The 10 Commandments of the Worm",
     "manifestos.0": "There is no greatness in spectacle. There is only truth in silence.",
-    "manifestos.1": "Concrete does not lie. It ages, cracks, crumbles — and still remains.",
+    "manifestos.1": "Concrete does not lie. It ages, cracks, crumbles, and still remains.",
     "manifestos.2": "We crawl not out of weakness, but by choice. The ground knows more secrets than the sky.",
     "manifestos.3": "Beauty does not need to be seen to exist. It survives better that way.",
     "manifestos.4": "The Worm does not seek redemption. It accepts the weight of existing without purpose.",
@@ -335,11 +335,11 @@ export const translations: TranslationDictionary = {
     "entrada.quote": "\"All who share the Worm idea are worms.\"",
     "entrada.p0": "The Walking Worm is not a closed group, a digital community, or an organized movement. There are no members, affiliations, or criteria for joining. There are no leaders, representatives, or authorized voices to speak on behalf of others. This absence is not a structural flaw, but the very foundation of the Worm.",
     "entrada.p1": "The Worm operates as a diffusely shared idea, individually recognized and never imposed. It does not summon, recruit, or offer belonging as a reward. There is no promise of transformation, engagement, or collective redemption. What exists is the silent recognition of a common condition, marked by wear, lucid observation, and continuity despite the weight.",
-    "entrada.p2": "That is why one does not follow the Worm. One does not walk behind it, nor expect direction. What happens is a horizontal displacement, on the same level, where each one crawls at their own pace, on the same concrete. Identification does not create an organized \"us\" — it merely confirms an experience that was already underway before any name.",
+    "entrada.p2": "That is why one does not follow the Worm. One does not walk behind it, nor expect direction. What happens is a horizontal displacement, on the same level, where each one crawls at their own pace, on the same concrete. Identification does not create an organized \"us\"; it merely confirms an experience that was already underway before any name.",
     "entrada.p3": "The Worm does not seek visibility, growth, or external validation. It does not intend to convince, mobilize, or compete for attention. It simply continues. Without applause, without destination, without meaning. And still, it continues.",
     "entrada.pilares.title": "What it means to be a Worm",
     "entrada.pilar0.title": "Acceptance and Lucidity",
-    "entrada.pilar0.text": "To see the world as it is — cold, indifferent — and understand that this perception is not despair, but freedom.",
+    "entrada.pilar0.text": "To see the world as it is, cold, indifferent, and understand that this perception is not despair, but freedom.",
     "entrada.pilar1.title": "The Act of Crawling",
     "entrada.pilar1.text": "Moving forward without haste and without destination. Movement needs no purpose beyond itself. Those who crawl know secrets that those looking at the sky will never perceive.",
     "entrada.pilar2.title": "Rejection of the Tyranny of Positivity",

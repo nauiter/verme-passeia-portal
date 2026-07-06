@@ -10,7 +10,7 @@ const SistemaVermeChamada = () => {
     <section
       ref={sectionRef}
       className="relative py-24 md:py-32 px-4 sm:px-6 bg-background border-t border-border/40"
-      aria-label="Sistema Verme — framework de produção para criadores solo"
+      aria-label="Sistema Verme: framework de produção para criadores solo"
     >
       <div className="container mx-auto px-4 sm:px-6">
         <div
