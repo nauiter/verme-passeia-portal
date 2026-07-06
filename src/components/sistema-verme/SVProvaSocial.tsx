@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Star } from "lucide-react";
 
-// TODO: substituir por depoimento real do primeiro comprador
+// TODO: substituir por depoimentos reais dos primeiros compradores
 const depoimentos = [
   {
     texto:
@@ -13,6 +13,21 @@ const depoimentos = [
     texto:
       "Finalmente um material que não enrola. Fui direto pro pipeline do Módulo 4 e resolvi meu maior gargalo: organização.",
     autor: "Camila T.",
+  },
+  {
+    texto:
+      "Apliquei o framework de metadados no mesmo dia. As views orgânicas dobraram na semana seguinte.",
+    autor: "Diego P.",
+  },
+  {
+    texto:
+      "Sempre travava na hora de organizar a operação. O checklist do Módulo 6 resolveu isso de vez.",
+    autor: "Bruno S.",
+  },
+  {
+    texto:
+      "O pipeline criativo do Módulo 5 me tirou da trava de ideias. Hoje eu ideio e gravo em uma tarde só.",
+    autor: "Larissa F.",
   },
 ];
 
@@ -28,7 +43,7 @@ const SVProvaSocial = () => {
     >
       <div className="container mx-auto px-4 sm:px-6">
         <div
-          className={`grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto transition-all duration-1000 ${
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-5xl mx-auto transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}
         >
