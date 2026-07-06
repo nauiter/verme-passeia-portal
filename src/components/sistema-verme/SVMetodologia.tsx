@@ -12,7 +12,7 @@ const SVMetodologia = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 md:py-28 px-4 sm:px-6 bg-background border-t border-border/40"
+      className="relative py-20 md:py-32 px-4 sm:px-6 bg-background border-t border-border/40"
       aria-label="Metodologia"
     >
       <div className="container mx-auto px-4 sm:px-6">
@@ -21,10 +21,10 @@ const SVMetodologia = () => {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}
         >
-          <span className="font-mono text-xs text-accent tracking-[0.3em] uppercase block mb-6">
+          <span className="font-mono text-xs text-accent tracking-widest uppercase block mb-6">
             Método aplicado em produção real
           </span>
-          <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.1em] uppercase text-foreground mb-6">
+          <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.15em] uppercase text-foreground mb-6">
             O framework por trás de um canal que roda sozinho
           </h2>
           <p className="font-mono text-sm sm:text-base text-muted-foreground">

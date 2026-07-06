@@ -15,7 +15,7 @@ const SVDestravar = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 md:py-28 px-4 sm:px-6 bg-background border-t border-border/40"
+      className="relative py-20 md:py-32 px-4 sm:px-6 bg-background border-t border-border/40"
       aria-label="O que você vai destravar"
     >
       <div className="container mx-auto px-4 sm:px-6">
@@ -24,7 +24,7 @@ const SVDestravar = () => {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}
         >
-          <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.1em] uppercase text-foreground text-center mb-12 sm:mb-16">
+          <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.15em] uppercase text-foreground text-center mb-12 sm:mb-16">
             Do zero à publicação consistente
           </h2>
 

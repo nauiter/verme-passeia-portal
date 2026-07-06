@@ -9,7 +9,7 @@ const SVOferta = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 md:py-28 px-4 sm:px-6 bg-background border-t border-border/40"
+      className="relative py-20 md:py-32 px-4 sm:px-6 bg-background border-t border-border/40"
       aria-label="Oferta"
     >
       <div className="container mx-auto px-4 sm:px-6">
@@ -18,7 +18,7 @@ const SVOferta = () => {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}
         >
-          <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-[0.1em] uppercase text-foreground mb-10">
+          <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-[0.15em] uppercase text-foreground mb-10">
             O primeiro passo é agora.
           </h2>
 

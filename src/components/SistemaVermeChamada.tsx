@@ -18,11 +18,11 @@ const SistemaVermeChamada = () => {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}
         >
-          <span className="font-mono text-xs text-accent tracking-[0.3em] uppercase block mb-8">
+          <span className="font-mono text-xs text-accent tracking-widest uppercase block mb-8">
             Framework de produção para criadores solo
           </span>
 
-          <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold tracking-[0.1em] uppercase text-foreground mb-6">
+          <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold tracking-[0.15em] uppercase text-foreground mb-6">
             Sistema Verme
           </h2>
 

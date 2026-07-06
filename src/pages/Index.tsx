@@ -1,7 +1,6 @@
 import { lazy, Suspense } from "react";
 import Hero from "@/components/Hero";
 import FooterNauiterMaster from "@/components/shared/FooterNauiterMaster";
-import BackgroundMusic from "@/components/BackgroundMusic";
 import CookieBanner from "@/components/CookieBanner";
 import ScrollToTop from "@/components/ScrollToTop";
 import LoadingSkeleton from "@/components/LoadingSkeleton";
@@ -33,7 +32,6 @@ const Index = () => {
       </a>
       <FloatingParticles />
       <main id="main-content" className="min-h-screen relative" role="main" tabIndex={-1}>
-        <BackgroundMusic />
         <section id="hero" aria-label={t("section.hero")}>
           <Hero />
         </section>

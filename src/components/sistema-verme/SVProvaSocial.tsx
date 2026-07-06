@@ -23,7 +23,7 @@ const SVProvaSocial = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 md:py-28 px-4 sm:px-6 bg-background border-t border-border/40"
+      className="relative py-20 md:py-32 px-4 sm:px-6 bg-background border-t border-border/40"
       aria-label="Prova social"
     >
       <div className="container mx-auto px-4 sm:px-6">

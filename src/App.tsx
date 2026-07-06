@@ -17,6 +17,7 @@ import SistemaVerme from "./pages/SistemaVerme";
 import NotFound from "./pages/NotFound";
 import RouteScrollReset from "./components/shared/RouteScrollReset";
 import TopNavigation from "./components/TopNavigation";
+import BackgroundMusic from "./components/BackgroundMusic";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +31,7 @@ const App = () => (
           <BrowserRouter>
             <RouteScrollReset />
             <TopNavigation />
+            <BackgroundMusic />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/termos" element={<Terms />} />
