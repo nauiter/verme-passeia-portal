@@ -53,7 +53,10 @@ const BackgroundMusic = () => {
       }
     };
 
-    audio.addEventListener('canplaythrough', playAudio, { once: true });
+    // 'canplay' dispara assim que há buffer suficiente para começar a
+    // tocar, sem esperar o download completo do arquivo (relevante em
+    // conexões móveis mais lentas).
+    audio.addEventListener('canplay', playAudio, { once: true });
 
     return () => {
       if (audio) {

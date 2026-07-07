@@ -147,7 +147,6 @@ export const translations: TranslationDictionary = {
     "donation.qrAlt": "QR Code para doação via Pix",
     "donation.label": "[ APOIO AO PROJETO ]",
     "donation.qrLabel": "Pix via QR Code",
-    "donation.altLabel": "Outras formas de apoiar o rastro",
 
     // Cookie Banner
     "cookie.title": "Consentimento de Cookies",
@@ -365,7 +364,6 @@ export const translations: TranslationDictionary = {
     "donation.qrAlt": "QR Code for Pix donation",
     "donation.label": "[ SUPPORT THE PROJECT ]",
     "donation.qrLabel": "Pix via QR Code",
-    "donation.altLabel": "Other ways to support the trail",
 
     // Cookie Banner
     "cookie.title": "Cookie Consent",

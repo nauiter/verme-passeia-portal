@@ -2,7 +2,6 @@ import { lazy, Suspense } from "react";
 import Hero from "@/components/Hero";
 import FooterNauiterMaster from "@/components/shared/FooterNauiterMaster";
 import CookieBanner from "@/components/CookieBanner";
-import ScrollToTop from "@/components/ScrollToTop";
 import LoadingSkeleton from "@/components/LoadingSkeleton";
 import SEO from "@/components/SEO";
 import FloatingParticles from "@/components/FloatingParticles";
@@ -72,7 +71,6 @@ const Index = () => {
         </Suspense>
         <FooterNauiterMaster />
         <CookieBanner />
-        <ScrollToTop />
       </main>
     </>
   );

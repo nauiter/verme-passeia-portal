@@ -69,39 +69,6 @@ const DoeParaOVerme = () => {
               </span>
             </div>
           </div>
-
-          {/* Zona 3 — Links alternativos */}
-          <div className="mt-20 pt-10 border-t border-border/30 text-center md:text-left">
-            <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground block mb-6">
-              {t("donation.altLabel")}
-            </span>
-            <div className="flex flex-wrap justify-center md:justify-start gap-6">
-              <a
-                href="https://www.youtube.com/@overmepasseia"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs text-accent hover:text-foreground border border-border/30 px-4 py-2 transition-colors duration-300"
-              >
-                YouTube
-              </a>
-              <a
-                href="https://www.instagram.com/overmepasseia"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs text-accent hover:text-foreground border border-border/30 px-4 py-2 transition-colors duration-300"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://www.linkedin.com/in/overmepasseia"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs text-accent hover:text-foreground border border-border/30 px-4 py-2 transition-colors duration-300"
-              >
-                LinkedIn
-              </a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
