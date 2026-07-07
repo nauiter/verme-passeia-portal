@@ -24,7 +24,7 @@ Outras rotas: `/termos`, `/privacidade`, `/cookies` (páginas legais) e catch-al
 - **Componentes de UI:** [shadcn/ui](https://ui.shadcn.com/) (Radix UI)
 - **Roteamento:** [React Router DOM](https://reactrouter.com/)
 - **i18n:** contexto próprio (`src/contexts/LanguageContext.tsx` + `src/i18n/translations.ts`), PT/EN
-- **SEO/GEO:** `react-helmet-async` + componente `SEO` central (schema.org por rota, Open Graph, Twitter Cards, sitemap, `llms.txt` para citação por motores de IA)
+- **SEO/GEO:** `react-helmet-async` + componente `SEO` central, que resolve meta tags e delega a `src/lib/seo/` os schemas.org por rota, Open Graph, Twitter Cards, sitemap e `llms.txt` para citação por motores de IA
 - **Ícones:** [Lucide React](https://lucide.dev/)
 - **Backend opcional:** Supabase (chaves públicas via `VITE_SUPABASE_*`, ver `.env`)
 
@@ -53,13 +53,15 @@ npm run lint       # eslint
 src/
   components/            Componentes de seções da home (Hero, Quotes, About, Dossies...)
   components/sistema-verme/  Seções da landing page /sistema-verme
-  components/shared/      Componentes reutilizáveis entre páginas (Breadcrumb, Footer, LazyImage...)
+  components/caderno/     Componentes reutilizados pelo Caderno (FragmentoCard)
+  components/shared/      Componentes reutilizáveis entre páginas (Breadcrumb, Footer, LazyImage, LegalPageLayout...)
   components/ui/          Componentes shadcn/ui
   pages/                  Páginas roteadas (Index, Caderno, SistemaVerme, Terms...)
-  data/                   Dados estruturados (caderno.ts, sistemaVerme.ts)
+  data/                   Dados estruturados (caderno.ts, publicacoes.ts, sistemaVerme.ts)
   contexts/               LanguageContext (i18n)
   i18n/                   Dicionário de traduções PT/EN
-  hooks/                  Hooks utilitários (scroll animation, throttle, typing effect...)
+  hooks/                  Hooks utilitários (usePrefersReducedMotion, useScrollAnimation, useIntersectionObserver, useTypingEffect...)
+  lib/                    Lógica pura sem JSX (lib/seo/ para schemas.org e metadados, lib/particles.ts para o sistema de partículas)
 public/
   audio/                  Trilha de fundo (toca em todas as páginas via BackgroundMusic)
   sitemap.xml, robots.txt Indexação e SEO técnico
