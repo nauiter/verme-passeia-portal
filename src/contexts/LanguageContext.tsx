@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, ReactNode, useCallback } from "react";
 import { translations } from "@/i18n/translations";
 
-type Language = "pt" | "en";
+export type Language = "pt" | "en";
 
 interface LanguageContextType {
   language: Language;

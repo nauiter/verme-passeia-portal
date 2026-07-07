@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import hidraDeVerme from "@/assets/hidra-de-verme.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { usePrefersReducedMotion } from "@/hooks/useThrottle";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { useLanguage } from "@/contexts/LanguageContext";
 

@@ -393,3 +393,30 @@ export const fragmentos: Fragmento[] = [
     videoUrl: "https://www.youtube.com/watch?v=OzrznMEFXM8"
   }
 ];
+
+// Menções conhecidas de autores/filósofos, usadas para enriquecer o JSON-LD
+const KNOWN_MENTIONS = [
+  "Michel Foucault", "Giorgio Agamben", "Achille Mbembe",
+  "Karl Marx", "Friedrich Nietzsche", "Arthur Schopenhauer",
+  "Franz Kafka", "Albert Camus", "Jean-Paul Sartre",
+  "Søren Kierkegaard", "Barry Schwartz", "Sheena Iyengar",
+  "Erich Fromm", "Guy Debord"
+];
+
+export const countFragmentoWords = (blocos: FragmentoBloco[]): number =>
+  blocos.reduce((acc, bloco) => {
+    const textoWords = bloco.texto ? bloco.texto.split(/\s+/).length : 0;
+    const itensWords = bloco.itens
+      ? bloco.itens.reduce((a, item) => a + item.split(/\s+/).length, 0)
+      : 0;
+    return acc + textoWords + itensWords;
+  }, 0);
+
+export const extractFragmentoMentions = (blocos: FragmentoBloco[]): string[] => {
+  const allText = blocos
+    .map((b) => [b.texto || "", ...(b.itens || [])].join(" "))
+    .join(" ");
+  return KNOWN_MENTIONS.filter((name) =>
+    allText.includes(name.split(" ").pop() || name)
+  );
+};

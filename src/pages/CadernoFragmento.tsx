@@ -5,7 +5,12 @@ import SEO from "@/components/SEO";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import FooterNauiterMaster from "@/components/shared/FooterNauiterMaster";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { fragmentos, type FragmentoBloco } from "@/data/caderno";
+import {
+  countFragmentoWords,
+  extractFragmentoMentions,
+  fragmentos,
+  type FragmentoBloco,
+} from "@/data/caderno";
 
 const BlocoRenderer = ({ bloco }: { bloco: FragmentoBloco }) => {
   switch (bloco.tipo) {
@@ -73,29 +78,8 @@ const CadernoFragmento = () => {
     ? `${fragmento.lastmod}T00:00:00+00:00`
     : isoDate;
 
-  // Derive word count from all text blocks
-  const wordCount = blocos.reduce((acc, bloco) => {
-    const textoWords = bloco.texto ? bloco.texto.split(/\s+/).length : 0;
-    const itensWords = bloco.itens
-      ? bloco.itens.reduce((a, item) => a + item.split(/\s+/).length, 0)
-      : 0;
-    return acc + textoWords + itensWords;
-  }, 0);
-
-  // Extract philosopher/author mentions from topics and paragraphs
-  const knownMentions = [
-    "Michel Foucault", "Giorgio Agamben", "Achille Mbembe",
-    "Karl Marx", "Friedrich Nietzsche", "Arthur Schopenhauer",
-    "Franz Kafka", "Albert Camus", "Jean-Paul Sartre",
-    "Søren Kierkegaard", "Barry Schwartz", "Sheena Iyengar",
-    "Erich Fromm", "Guy Debord"
-  ];
-  const allText = blocos
-    .map(b => [b.texto || "", ...(b.itens || [])].join(" "))
-    .join(" ");
-  const mentions = knownMentions.filter(name =>
-    allText.includes(name.split(" ").pop() || name)
-  );
+  const wordCount = countFragmentoWords(blocos);
+  const mentions = extractFragmentoMentions(blocos);
 
   return (
     <>

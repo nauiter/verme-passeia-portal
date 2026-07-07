@@ -1,30 +1,12 @@
 import { useEffect, useState, RefObject } from 'react';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 interface ScrollAnimationOptions {
   threshold?: number;
   rootMargin?: string;
 }
 
-// Hook para detectar preferência de movimento reduzido
-export const usePrefersReducedMotion = () => {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    typeof window !== 'undefined' 
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches 
-      : false
-  );
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handler = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
-  }, []);
-
-  return prefersReducedMotion;
-};
+export { usePrefersReducedMotion };
 
 export const useScrollAnimation = (
   ref: RefObject<HTMLElement>,
@@ -69,7 +51,7 @@ export const useScrollAnimation = (
 
 export const useParallax = (speed: number = 0.5) => {
   const [offsetY, setOffsetY] = useState(0);
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     // Skip parallax if user prefers reduced motion
