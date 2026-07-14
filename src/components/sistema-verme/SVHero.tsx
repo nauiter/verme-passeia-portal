@@ -12,7 +12,7 @@ const SVHero = () => {
           src={brutalistRoad}
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
-          fetchpriority="high"
+          fetchPriority="high"
           loading="eager"
           aria-hidden="true"
         />
