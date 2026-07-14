@@ -7,7 +7,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 const BackgroundMusic = () => {
   const { t } = useLanguage();
   const [isMuted, setIsMuted] = useState(false);
-  const [volume, setVolume] = useState(70);
+  const [volume, setVolume] = useState(40);
   const [isAudioLoaded, setIsAudioLoaded] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const fadeIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -66,7 +66,7 @@ const BackgroundMusic = () => {
         clearInterval(fadeIntervalRef.current);
       }
     };
-  }, [isAudioLoaded, volume]);
+  }, [isAudioLoaded]);
 
   const toggleMute = async () => {
     const audio = audioRef.current;
