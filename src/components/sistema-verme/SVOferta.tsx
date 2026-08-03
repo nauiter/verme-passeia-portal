@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { SISTEMA_VERME_CHECKOUT_URL } from "@/data/sistemaVerme";
 
 const SVOferta = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -39,14 +38,12 @@ const SVOferta = () => {
             ou em até 3x
           </p>
 
-          <a
-            href={SISTEMA_VERME_CHECKOUT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block font-sans text-sm sm:text-base tracking-widest uppercase text-accent hover:text-foreground border border-accent/60 hover:border-accent px-8 py-4 transition-colors duration-300 mb-8"
+          <button
+            disabled
+            className="inline-block font-sans text-sm sm:text-base tracking-widest uppercase text-muted-foreground/60 border border-muted-foreground/30 px-8 py-4 cursor-not-allowed mb-8"
           >
-            Quero o sistema →
-          </a>
+            Vendas pausadas
+          </button>
 
           <p className="font-mono text-xs sm:text-sm text-muted-foreground tracking-wide">
             ✓ Garantia de 7 dias. Reembolso total, sem perguntas.
