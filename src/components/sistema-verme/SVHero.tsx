@@ -1,5 +1,4 @@
 import brutalistRoad from "@/assets/brutalist-road.webp";
-import { SISTEMA_VERME_CHECKOUT_URL } from "@/data/sistemaVerme";
 
 const SVHero = () => {
   return (
@@ -33,14 +32,12 @@ const SVHero = () => {
           produção testado em canal real, sem equipe, sem terceirização.
         </p>
 
-        <a
-          href={SISTEMA_VERME_CHECKOUT_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block font-sans text-sm sm:text-base tracking-widest uppercase text-accent hover:text-foreground border border-accent/60 hover:border-accent px-8 py-4 transition-colors duration-300"
+        <button
+          disabled
+          className="inline-block font-sans text-sm sm:text-base tracking-widest uppercase text-muted-foreground/60 border border-muted-foreground/30 px-8 py-4 cursor-not-allowed"
         >
-          Quero o sistema →
-        </a>
+          Vendas pausadas
+        </button>
       </div>
     </section>
   );
