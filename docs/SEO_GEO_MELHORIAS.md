@@ -221,3 +221,62 @@ estava correto desde a criação da página.
 
 *Documento mantido por Claude (Anthropic) a pedido de Nauiter Master.*  
 *Última atualização: 2026-07-06*
+
+---
+
+## Revisão geral 2026-09-10: SEO, GEO, robots, tags e conteúdo
+
+Contexto: revisão pré-deploy cobrindo tudo que mudou desde o scan de 2026-07-06.
+
+### 1. Caderno do Verme: fragmentos 003 a 006
+
+Publicados quatro novos fragmentos bilíngues em `src/data/caderno.ts`:
+
+| Nº | Slug | Tema |
+|---|---|---|
+| 003 | `1971-o-ano-em-que-o-dinheiro-deixou-de-existir` | Fim do padrão-ouro, inflação, geopolítica |
+| 004 | `o-brasil-nunca-quis-te-educar` | Modelo prussiano de escola e obediência |
+| 005 | `seis-de-cada-dez-nao-sabem-ler` | Analfabetismo funcional como controle |
+| 006 | `nao-te-odeiam-por-ser-diferente` | Nivelamento por baixo e ressentimento |
+
+`KNOWN_MENTIONS` ampliado (Tesla, Nixon, De Gaulle, Volcker, Harry Dexter White, Connally, Pompidou, Frederico II, Horace Mann, Von Roon). URLs dos quatro fragmentos e das tags novas adicionadas a `public/sitemap.xml` e a `public/llms.txt`.
+
+### 2. Metadados estáticos de `index.html` limpos
+
+- `<title>` e `description` de fallback reescritos em PT-BR (antes: texto autogerado em inglês).
+- Removidos `keywords`, `language`, `rating`, `revisit-after` (sinais obsoletos, ignorados por buscadores).
+- Removido o `preload` da `og-image`, que competia com a imagem visível do hero.
+- Removidos os `link rel="alternate"` estáticos, agora emitidos dinamicamente (ver item 3).
+- Removidas as `og:*`/`twitter:*`/`canonical` duplicadas que brigavam com as do componente `SEO`.
+- Mantida uma `description` estática de fallback, de propósito, para crawlers sociais que não executam JS.
+
+### 3. `hrefLang` dinâmico (`src/components/SEO.tsx`)
+
+Os alternates agora refletem o idioma ativo (`pt-BR` ou `en`) mais `x-default`, em vez de emitir sempre o par fixo. A limitação arquitetural continua a mesma: sem URLs distintas por idioma (`/en/...`), a internacionalização real segue em "Próximas melhorias mapeadas".
+
+### 4. GEO / AI
+
+- `public/llms.txt` atualizado com os fragmentos novos e com o bloco de publicações.
+- Schema `Article` emitido nas rotas `/publicacoes/*`.
+- Atributos `data-source` / `data-author` mantidos nas seções de conteúdo.
+
+### 5. Conteúdo e links sociais
+
+- H1 da home com descritor acessível (`sr-only`) para reforço semântico.
+- TikTok (`@overmepasseia`) e Reddit (`/user/Particular-Tension90`) ativos em `Community.tsx` e refletidos em `SOCIAL_PROFILES` (`src/lib/seo/constants.ts`), que alimenta o `sameAs` do schema `Person`.
+- Nova rota interna `/publicacoes/:slug` com artigo completo, capa 16:9 e breadcrumb, sem redirecionamento externo.
+- `RouteScrollReset` garante topo da página ao navegar entre rotas, preservando âncoras com hash.
+
+### 6. Verificação de busca
+
+Token META do Google Search Console inserido em `index.html`. A verificação só conclui após o deploy; em seguida, registrar o domínio e submeter `sitemap.xml`.
+
+### Não alterado (avaliado e mantido)
+
+- `public/robots.txt`: já cobre buscadores e crawlers de IA atuais, nada a acrescentar.
+- `lastmod` do sitemap: mantidos os valores por rota, sem carimbar data de build.
+- `og:image` genérica: segue sem asset dedicado por página.
+
+---
+
+*Última atualização: 2026-09-10*

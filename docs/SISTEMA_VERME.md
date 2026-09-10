@@ -38,13 +38,15 @@ Rota registrada em `src/App.tsx`:
 
 ## Link de checkout
 
+> **Status atual (desde 2026-09): vendas pausadas.** Os CTAs em `SVHero` e `SVOferta` foram substituídos por botões inertes com o texto "Vendas pausadas" (`cursor-not-allowed`, sem link). A constante de checkout permanece em `src/data/sistemaVerme.ts` mas não é importada por nenhum componente.
+
 Centralizado em `src/data/sistemaVerme.ts`:
 
 ```ts
 export const SISTEMA_VERME_CHECKOUT_URL = "https://pay.kiwify.com.br/10fXjAY";
 ```
 
-Todo CTA de compra (`SVHero`, `SVOferta`) importa essa constante. **Nunca hardcodar o link do Kiwify diretamente em um componente.** Trocar apenas neste arquivo caso o checkout mude.
+Para reativar as vendas: voltar a importar essa constante em `SVHero` e `SVOferta` e restaurar o CTA "QUERO O SISTEMA →". **Nunca hardcodar o link do Kiwify diretamente em um componente.** Trocar apenas neste arquivo caso o checkout mude.
 
 ---
 
