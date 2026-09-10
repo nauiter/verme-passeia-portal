@@ -13,7 +13,7 @@ O projeto é uma **Single Page Application (SPA)** bilíngue (PT-BR / EN) com qu
 - **Home (manifesto):** hero, citações, reflexões, conceito, mandamentos, dossiês, hidra, ecos, comunidade e doação, todas as seções renderizadas em `/`.
 - **Caderno do Verme (`/caderno`):** arquivo editorial de fragmentos filosóficos, com página por fragmento (`/caderno/:slug`) e por tag (`/caderno/tag/:tag`). Ver `docs/PROTOCOLO_DE_REGISTRO.md` para o fluxo de publicação de novos fragmentos.
 - **Publicações (`/publicacoes/:slug`):** artigos/aparições de Nauiter Master fora do domínio do Verme.
-- **Sistema Verme (`/sistema-verme`):** landing page de vendas de produto digital (framework de produção de conteúdo para criadores solo), com checkout via Kiwify. Ver `docs/SISTEMA_VERME.md`.
+- **Sistema Verme (`/sistema-verme`):** landing page de produto digital (framework de produção de conteúdo para criadores solo). **Vendas pausadas desde 2026-09:** os CTAs de checkout (Kiwify) estão desativados e exibem "Vendas pausadas". Ver `docs/SISTEMA_VERME.md`.
 
 Outras rotas: `/termos`, `/privacidade`, `/cookies` (páginas legais) e catch-all 404.
 
