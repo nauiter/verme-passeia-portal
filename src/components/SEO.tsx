@@ -94,16 +94,14 @@ const SEO = ({
       <meta property="og:image:type" content="image/jpeg" />
 
       <meta name="theme-color" content="#1a1d24" />
-      <meta name="keywords" content={keywords} />
       <meta name="author" content={siteName} />
-      <meta name="language" content={language === "en" ? "English" : "Portuguese"} />
-      <meta name="rating" content="general" />
 
       <meta name="geo.region" content="BR" />
       <meta name="geo.placename" content="Brasil" />
 
-      <link rel="alternate" hrefLang="pt-BR" href={fullUrl} />
+      <link rel="alternate" hrefLang={htmlLang} href={fullUrl} />
       <link rel="alternate" hrefLang="x-default" href={fullUrl} />
+
 
       {noIndex && <meta name="robots" content="noindex, nofollow" />}
       {!noIndex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
