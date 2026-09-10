@@ -46,15 +46,8 @@ const SEO = ({
   const fullUrl = getFullUrl(path);
   const siteName = getSiteName(language);
 
-  const baseKeywords = language === "en"
-    ? "poetry, existentialism, philosophy, brutalism, melancholy, experimental literature, Nauiter Master"
-    : "poesia, existencialismo, filosofia, brutalismo, melancolia, literatura experimental, Nauiter Master";
-  const defaultKeywords = language === "en"
-    ? "poetry, existentialism, philosophy, brutalism, melancholy, experimental literature, conceptual art, worm, manifesto, nihilism, contemporary poetry, literary brutalism, dark poetry, underground literature, Nauiter Master"
-    : "poesia, existencialismo, filosofia, brutalismo, melancolia, literatura experimental, arte conceitual, verme, manifesto, nihilismo, poesia contemporânea brasileira, literatura experimental brasileira, brutalismo literário, poesia melancólica, manifesto artístico, filosofia existencial, poesia dark, literatura underground, Nauiter Master";
-  const keywords = tags.length > 0 ? `${tags.join(", ")}, ${baseKeywords}` : defaultKeywords;
-
   const schemas = buildPageSchemas({
+
     language,
     path,
     title: resolvedTitle,
