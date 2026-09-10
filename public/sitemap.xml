@@ -42,6 +42,38 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Fragmento 003 -->
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/1971-o-ano-em-que-o-dinheiro-deixou-de-existir</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Fragmento 004 -->
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/o-brasil-nunca-quis-te-educar</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Fragmento 005 -->
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/seis-de-cada-dez-nao-sabem-ler</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Fragmento 006 -->
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/nao-te-odeiam-por-ser-diferente</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Publicações -->
   <url>
     <loc>https://overmepasseia.com.br/publicacoes/exercito-inpi</loc>
@@ -117,6 +149,97 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/dinheiro</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/historia</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/inflacao</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/geopolitica</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/brasil</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/educacao</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/obediencia</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/controle</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/analfabetismo</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/desigualdade</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/talento</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/nivelamento</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/ressentimento</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/liberdade</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/tag/cultura</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 
   <!-- Sistema Verme -->
   <url>
