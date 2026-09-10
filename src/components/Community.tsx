@@ -36,8 +36,7 @@ const Community = () => {
     { name: "TikTok", icon: TikTokIcon, url: "https://www.tiktok.com/@overmepasseia", label: "@overmepasseia" },
     { name: "Facebook", icon: Facebook, url: "https://www.facebook.com/profile.php?id=61581838834536", label: "O Verme Passeia" },
     { name: "LinkedIn Newsletter", icon: Linkedin, url: "https://www.linkedin.com/newsletters/o-verme-passeia-7322594054557388801", label: t("community.newsletter") },
-    // Reddit temporariamente offline — reativar quando houver novo destino
-    // { name: "Reddit", icon: RedditIcon, url: "https://www.reddit.com/r/oVermePasseia", label: t("community.reddit") },
+    { name: "Reddit", icon: RedditIcon, url: "https://www.reddit.com/user/Particular-Tension90", label: t("community.reddit") },
   ];
 
   const sectionRef = useRef<HTMLElement>(null);

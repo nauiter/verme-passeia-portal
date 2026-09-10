@@ -13,7 +13,7 @@ export const SOCIAL_PROFILES = [
   "https://www.instagram.com/overmepasseia",
   "https://www.linkedin.com/newsletters/o-verme-passeia-7322594054557388801",
   "https://www.facebook.com/profile.php?id=61581838834536",
-  "https://www.reddit.com/r/oVermePasseia",
+  "https://www.reddit.com/user/Particular-Tension90",
 ];
 
 export const getSiteName = (language: Language) =>
