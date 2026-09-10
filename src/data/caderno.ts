@@ -1574,7 +1574,12 @@ const KNOWN_MENTIONS = [
   "Karl Marx", "Friedrich Nietzsche", "Arthur Schopenhauer",
   "Franz Kafka", "Albert Camus", "Jean-Paul Sartre",
   "Søren Kierkegaard", "Barry Schwartz", "Sheena Iyengar",
-  "Erich Fromm", "Guy Debord"
+  "Erich Fromm", "Guy Debord",
+  "Nikola Tesla", "Richard Nixon", "Charles de Gaulle",
+  "Paul Volcker", "Harry Dexter White", "John Connally",
+  "Georges Pompidou", "Frederico II", "Horace Mann",
+  "Albrecht von Roon"
+
 ];
 
 export const countFragmentoWords = (blocos: FragmentoBloco[]): number =>
