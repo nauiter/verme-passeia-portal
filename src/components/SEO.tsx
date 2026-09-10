@@ -46,15 +46,8 @@ const SEO = ({
   const fullUrl = getFullUrl(path);
   const siteName = getSiteName(language);
 
-  const baseKeywords = language === "en"
-    ? "poetry, existentialism, philosophy, brutalism, melancholy, experimental literature, Nauiter Master"
-    : "poesia, existencialismo, filosofia, brutalismo, melancolia, literatura experimental, Nauiter Master";
-  const defaultKeywords = language === "en"
-    ? "poetry, existentialism, philosophy, brutalism, melancholy, experimental literature, conceptual art, worm, manifesto, nihilism, contemporary poetry, literary brutalism, dark poetry, underground literature, Nauiter Master"
-    : "poesia, existencialismo, filosofia, brutalismo, melancolia, literatura experimental, arte conceitual, verme, manifesto, nihilismo, poesia contemporânea brasileira, literatura experimental brasileira, brutalismo literário, poesia melancólica, manifesto artístico, filosofia existencial, poesia dark, literatura underground, Nauiter Master";
-  const keywords = tags.length > 0 ? `${tags.join(", ")}, ${baseKeywords}` : defaultKeywords;
-
   const schemas = buildPageSchemas({
+
     language,
     path,
     title: resolvedTitle,
@@ -101,16 +94,14 @@ const SEO = ({
       <meta property="og:image:type" content="image/jpeg" />
 
       <meta name="theme-color" content="#1a1d24" />
-      <meta name="keywords" content={keywords} />
       <meta name="author" content={siteName} />
-      <meta name="language" content={language === "en" ? "English" : "Portuguese"} />
-      <meta name="rating" content="general" />
 
       <meta name="geo.region" content="BR" />
       <meta name="geo.placename" content="Brasil" />
 
-      <link rel="alternate" hrefLang="pt-BR" href={fullUrl} />
+      <link rel="alternate" hrefLang={htmlLang} href={fullUrl} />
       <link rel="alternate" hrefLang="x-default" href={fullUrl} />
+
 
       {noIndex && <meta name="robots" content="noindex, nofollow" />}
       {!noIndex && <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
