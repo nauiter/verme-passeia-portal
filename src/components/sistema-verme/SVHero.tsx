@@ -1,4 +1,5 @@
 import brutalistRoad from "@/assets/brutalist-road.webp";
+import brutalistRoadSm from "@/assets/brutalist-road-800w.webp";
 
 const SVHero = () => {
   return (
@@ -9,6 +10,10 @@ const SVHero = () => {
       <div className="absolute inset-0">
         <img
           src={brutalistRoad}
+          srcSet={`${brutalistRoadSm} 800w, ${brutalistRoad} 1408w`}
+          sizes="100vw"
+          width="1408"
+          height="736"
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
           fetchPriority="high"

@@ -5,6 +5,7 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LazyImage from "@/components/shared/LazyImage";
 import publicacaoInpi from "@/assets/publicacao-inpi.webp";
+import publicacaoInpiSm from "@/assets/publicacao-inpi-800w.webp";
 
 const Publicacoes = () => {
   const { t } = useLanguage();
@@ -38,6 +39,8 @@ const Publicacoes = () => {
           <div className="relative aspect-video overflow-hidden">
             <LazyImage
               src={publicacaoInpi}
+              srcSet={`${publicacaoInpiSm} 800w, ${publicacaoInpi} 1672w`}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               alt={t("publicacoes.0.imgAlt")}
               width="1600"
               height="900"

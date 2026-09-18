@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import darkTower from "@/assets/dark-tower.webp";
+import darkTowerSm from "@/assets/dark-tower-800w.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import LazyImage from "@/components/shared/LazyImage";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -59,6 +60,8 @@ const About = () => {
             <div className="relative overflow-hidden">
               <LazyImage 
                 src={darkTower} 
+                srcSet={`${darkTowerSm} 800w, ${darkTower} 1408w`}
+                sizes="(max-width: 768px) 100vw, 50vw"
                 alt={t("about.imgAlt")}
                 width="600"
                 height="327"

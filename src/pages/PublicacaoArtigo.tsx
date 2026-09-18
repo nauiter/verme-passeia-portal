@@ -8,6 +8,7 @@ import LazyImage from "@/components/shared/LazyImage";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { artigos, type ArtigoBloco } from "@/data/publicacoes";
 import publicacaoInpi from "@/assets/publicacao-inpi.webp";
+import publicacaoInpiSm from "@/assets/publicacao-inpi-800w.webp";
 
 const BlocoRenderer = ({ bloco }: { bloco: ArtigoBloco }) => {
   switch (bloco.tipo) {
@@ -118,6 +119,8 @@ const PublicacaoArtigo = () => {
           <figure className="relative aspect-video overflow-hidden border border-border/40 mb-16">
             <LazyImage
               src={publicacaoInpi}
+              srcSet={`${publicacaoInpiSm} 800w, ${publicacaoInpi} 1672w`}
+              sizes="(max-width: 768px) 100vw, 768px"
               alt={artigo.capaAlt[language]}
               width="1600"
               height="900"

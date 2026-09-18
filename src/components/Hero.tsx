@@ -1,4 +1,5 @@
 import spiralStaircase from "@/assets/spiral-staircase.webp";
+import spiralStaircaseSm from "@/assets/spiral-staircase-800w.webp";
 import { useTypingEffect } from "@/hooks/useTypingEffect";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -15,6 +16,10 @@ const Hero = () => {
       <div className="absolute inset-0">
         <img 
           src={spiralStaircase} 
+          srcSet={`${spiralStaircaseSm} 800w, ${spiralStaircase} 1408w`}
+          sizes="100vw"
+          width="1408"
+          height="736"
           alt={t("hero.imgAlt")}
           className="absolute inset-0 w-full h-full object-cover"
           fetchPriority="high"
