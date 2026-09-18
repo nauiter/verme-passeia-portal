@@ -3,6 +3,7 @@ import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 
 interface LazyBackgroundImageProps {
   src: string;
+  mobileSrc?: string;
   className?: string;
   children?: ReactNode;
   alt?: string;
@@ -11,6 +12,7 @@ interface LazyBackgroundImageProps {
 
 const LazyBackgroundImage = ({ 
   src, 
+  mobileSrc,
   className = '', 
   children,
   alt = 'Background image',
