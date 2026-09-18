@@ -45,6 +45,8 @@ const LazyImage = ({
     <img
       ref={imageRef}
       src={imageSrc}
+      srcSet={imageSrc ? srcSet : undefined}
+      sizes={imageSrc ? sizes : undefined}
       alt={alt}
       width={width}
       height={height}
