@@ -8,6 +8,8 @@ interface LazyImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   width?: string | number;
   height?: string | number;
   fallbackColor?: string;
+  srcSet?: string;
+  sizes?: string;
 }
 
 const LazyImage = ({ 
@@ -17,6 +19,8 @@ const LazyImage = ({
   width, 
   height,
   fallbackColor = 'bg-muted/10',
+  srcSet,
+  sizes,
   ...props 
 }: LazyImageProps) => {
   const imageRef = useRef<HTMLImageElement>(null);
@@ -41,6 +45,8 @@ const LazyImage = ({
     <img
       ref={imageRef}
       src={imageSrc}
+      srcSet={imageSrc ? srcSet : undefined}
+      sizes={imageSrc ? sizes : undefined}
       alt={alt}
       width={width}
       height={height}

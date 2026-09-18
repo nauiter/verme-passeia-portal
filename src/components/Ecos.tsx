@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import abandonedBlocks from "@/assets/abandoned-blocks.webp";
+import abandonedBlocksSm from "@/assets/abandoned-blocks-800w.webp";
 import { useScrollAnimation, useParallax } from "@/hooks/useScrollAnimation";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { Quote } from "lucide-react";
@@ -27,6 +28,7 @@ const Ecos = () => {
     >
       <LazyBackgroundImage
         src={abandonedBlocks}
+        mobileSrc={abandonedBlocksSm}
         className="absolute -top-[10%] left-0 right-0 h-[120%] bg-cover bg-center opacity-20"
         alt="Blocos arquitetônicos abandonados em estilo brutalista"
         style={{ transform: `translateY(${backgroundOffset}px)` }}

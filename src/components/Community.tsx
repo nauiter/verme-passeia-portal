@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Youtube, Twitter, Linkedin, ExternalLink, Instagram, Facebook } from "lucide-react";
 import brutalistRoad from "@/assets/brutalist-road.webp";
+import brutalistRoadSm from "@/assets/brutalist-road-800w.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -53,6 +54,7 @@ const Community = () => {
     >
       <LazyBackgroundImage
         src={brutalistRoad}
+        mobileSrc={brutalistRoadSm}
         className="absolute inset-0 bg-cover bg-center opacity-25"
         alt="Estrada solitária em paisagem brutalista"
       >

@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import metroStation from "@/assets/metro-station.webp";
+import metroStationSm from "@/assets/metro-station-800w.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -24,6 +25,7 @@ const NaoExisteEntrada = () => {
     >
       <LazyBackgroundImage
         src={metroStation}
+        mobileSrc={metroStationSm}
         className="absolute inset-0 bg-cover bg-center opacity-20"
         alt={t("entrada.imgAlt")}
       >

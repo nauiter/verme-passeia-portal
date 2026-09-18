@@ -3,6 +3,7 @@ import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 
 interface LazyBackgroundImageProps {
   src: string;
+  mobileSrc?: string;
   className?: string;
   children?: ReactNode;
   alt?: string;
@@ -11,6 +12,7 @@ interface LazyBackgroundImageProps {
 
 const LazyBackgroundImage = ({ 
   src, 
+  mobileSrc,
   className = '', 
   children,
   alt = 'Background image',
@@ -26,15 +28,21 @@ const LazyBackgroundImage = ({
 
   useEffect(() => {
     if (isInView && !backgroundImage) {
+      // Em telas pequenas usa a versão leve da imagem
+      const useMobile =
+        !!mobileSrc &&
+        typeof window !== 'undefined' &&
+        window.matchMedia('(max-width: 800px)').matches;
+      const chosen = useMobile ? (mobileSrc as string) : src;
       // Preload a imagem antes de definir como background
       const img = new Image();
-      img.src = src;
+      img.src = chosen;
       img.onload = () => {
-        setBackgroundImage(src);
+        setBackgroundImage(chosen);
         setIsLoaded(true);
       };
     }
-  }, [isInView, src, backgroundImage]);
+  }, [isInView, src, mobileSrc, backgroundImage]);
 
   return (
     <div
