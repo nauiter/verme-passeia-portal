@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import crackedBuilding from "@/assets/cracked-building.webp";
+import crackedBuildingSm from "@/assets/cracked-building-800w.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -27,6 +28,7 @@ const Quotes = () => {
     >
       <LazyBackgroundImage
         src={crackedBuilding}
+        mobileSrc={crackedBuildingSm}
         className="absolute inset-0 bg-cover bg-center opacity-30"
         alt="Edifício com rachaduras, representando beleza na decadência"
       >

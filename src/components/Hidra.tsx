@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import hidraDeVerme from "@/assets/hidra-de-verme.webp";
+import hidraDeVermeSm from "@/assets/hidra-de-verme-800w.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
@@ -40,6 +41,7 @@ const Hidra = () => {
     >
       <LazyBackgroundImage
         src={hidraDeVerme}
+        mobileSrc={hidraDeVermeSm}
         className="absolute inset-0 bg-cover bg-center opacity-50"
         style={{
           ...getTransform(),
