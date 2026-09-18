@@ -16,7 +16,6 @@ const SVHero = () => {
           height="736"
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
-          fetchPriority="high"
           loading="eager"
           aria-hidden="true"
         />

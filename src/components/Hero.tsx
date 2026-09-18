@@ -22,7 +22,6 @@ const Hero = () => {
           height="736"
           alt={t("hero.imgAlt")}
           className="absolute inset-0 w-full h-full object-cover"
-          fetchPriority="high"
           loading="eager"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background"></div>
