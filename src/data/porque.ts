@@ -59,7 +59,7 @@ export const porqueLogic = {
 export const porqueBlocks: PorqueBlock[] = [
   {
     id: "dinheiro",
-    eyebrow: { pt: "Bloco 1", en: "Block 1" },
+    eyebrow: { pt: "Bloco", en: "Block" },
     title: { pt: "Dinheiro que não existe", en: "Money that does not exist" },
     thesis: {
       pt: "O medo do dinheiro tem matéria. Mas nem todo pânico monetário é diagnóstico.",
@@ -85,7 +85,7 @@ export const porqueBlocks: PorqueBlock[] = [
   },
   {
     id: "amor",
-    eyebrow: { pt: "Bloco 2", en: "Block 2" },
+    eyebrow: { pt: "Bloco", en: "Block" },
     title: { pt: "Amor e chances reais", en: "Love and real chances" },
     thesis: {
       pt: "A separação existe. A estatística não autoriza transformar toda vida afetiva em sentença.",
@@ -115,7 +115,7 @@ export const porqueBlocks: PorqueBlock[] = [
   },
   {
     id: "familia",
-    eyebrow: { pt: "Bloco 3", en: "Block 3" },
+    eyebrow: { pt: "Bloco", en: "Block" },
     title: { pt: "Família que você acha que existiu sempre", en: "The family you think always existed" },
     thesis: {
       pt: "A família nuclear isolada é recente. O pânico sobre sua ruína costuma esquecer sua origem.",
@@ -144,7 +144,7 @@ export const porqueBlocks: PorqueBlock[] = [
   },
   {
     id: "maquina",
-    eyebrow: { pt: "Bloco 4", en: "Block 4" },
+    eyebrow: { pt: "Bloco", en: "Block" },
     title: { pt: "A máquina que ia acabar com seu emprego", en: "The machine that would end your job" },
     thesis: {
       pt: "A tecnologia apaga tarefas. Nem sempre apaga ocupações inteiras.",
@@ -170,7 +170,7 @@ export const porqueBlocks: PorqueBlock[] = [
   },
   {
     id: "analfabetismo",
-    eyebrow: { pt: "Bloco 5", en: "Block 5" },
+    eyebrow: { pt: "Bloco", en: "Block" },
     title: { pt: "Analfabetismo e acesso à informação", en: "Illiteracy and access to information" },
     thesis: {
       pt: "O passado não era mais lúcido. Ele tinha menos gente com acesso à palavra.",
@@ -200,7 +200,7 @@ export const porqueBlocks: PorqueBlock[] = [
   },
   {
     id: "natalidade",
-    eyebrow: { pt: "Bloco 6", en: "Block 6" },
+    eyebrow: { pt: "Bloco", en: "Block" },
     title: { pt: "Escassez e natalidade", en: "Scarcity and birth rates" },
     thesis: {
       pt: "O medo antigo era gente demais. O medo concreto agora é gente de menos sustentando o peso.",
@@ -226,7 +226,7 @@ export const porqueBlocks: PorqueBlock[] = [
   },
   {
     id: "etarismo",
-    eyebrow: { pt: "Bloco 7", en: "Block 7" },
+    eyebrow: { pt: "Bloco", en: "Block" },
     title: { pt: "O caso real: etarismo no trabalho", en: "The real case: ageism at work" },
     thesis: {
       pt: "Aqui o vídeo muda de tom. A idade no trabalho é medo com documento.",
@@ -252,7 +252,7 @@ export const porqueBlocks: PorqueBlock[] = [
   },
   {
     id: "solidao",
-    eyebrow: { pt: "Bloco 8", en: "Block 8" },
+    eyebrow: { pt: "Bloco", en: "Block" },
     title: { pt: "Quem lucra com sua solidão", en: "Who profits from your loneliness" },
     thesis: {
       pt: "O vazio não ficou vazio. Virou assinatura, entrega, interface e recorrência.",
