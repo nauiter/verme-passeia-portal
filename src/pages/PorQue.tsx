@@ -27,15 +27,22 @@ const MetricGrid = ({ block }: { block: PorqueBlock }) => {
   );
 };
 
-const ContentBlock = ({ block, index }: { block: PorqueBlock; index: number }) => {
+const ContentBlock = ({ block, index, total }: { block: PorqueBlock; index: number; total: number }) => {
   const { language } = useLanguage();
+  const isClosing = index === total - 1;
 
   return (
     <article id={block.id} className="scroll-mt-28 border-t border-border/40 pt-10 md:pt-12 space-y-6">
       <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-muted-foreground">
         <span className="text-accent">{block.eyebrow[language]}</span>
-        <span aria-hidden="true">/</span>
-        <span>{String(index + 1).padStart(2, "0")}</span>
+        {!isClosing && (
+          <>
+            <span aria-hidden="true">/</span>
+            <span>
+              {String(index + 1).padStart(2, "0")} / {String(total - 1).padStart(2, "0")}
+            </span>
+          </>
+        )}
       </div>
 
       <div className="space-y-4">
