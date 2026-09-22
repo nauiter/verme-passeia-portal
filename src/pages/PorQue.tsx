@@ -215,7 +215,7 @@ const PorQue = () => {
 
               <div className="space-y-12 md:space-y-16">
                 {porqueBlocks.map((block, index) => (
-                  <ContentBlock key={block.id} block={block} index={index} />
+                  <ContentBlock key={block.id} block={block} index={index} total={porqueBlocks.length} />
                 ))}
               </div>
             </div>
