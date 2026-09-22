@@ -127,7 +127,7 @@ const PorQue = () => {
                   </div>
                 </header>
 
-                <div className="relative aspect-video border border-accent/30 bg-card/40 overflow-hidden flex items-center justify-center">
+                <div className="relative min-h-[260px] md:aspect-video md:min-h-0 border border-accent/30 bg-card/40 overflow-hidden flex items-center justify-center">
                   <div className="absolute inset-4 border border-border/40" />
                   <div className="absolute inset-x-0 top-1/2 h-px bg-accent/20" />
                   <div className="absolute inset-y-0 left-1/2 w-px bg-accent/20" />
