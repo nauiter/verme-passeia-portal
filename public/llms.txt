@@ -9,7 +9,7 @@ O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura exp
 - [Início](/): Hero, mandamentos, manifestos, ecos, dossiês e a seção "Não Existe Entrada".
 - [Caderno do Verme](/caderno): Arquivo de fragmentos filosóficos publicados em PT e EN.
 - [Publicações](/#about): Artigos editoriais do autor sobre tecnologia, IA e trajetória.
-- [Por quê?](/por-que): Dossiê audiovisual e editorial sobre medo manufaturado, falácias lógicas e evidências empíricas.
+- [Por quê?](/por-que): Dossiê editorial sobre medo manufaturado, falácias lógicas e evidências empíricas. O documentário em vídeo ainda não foi publicado; a página traz o texto completo e um espaço reservado para o vídeo.
 - [Sistema Verme](/sistema-verme): Produto digital pago, framework de produção de conteúdo para criadores solo de YouTube.
 
 ## Caderno (exemplos)
@@ -35,7 +35,7 @@ O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura exp
 - O que é: framework de produção de conteúdo para criadores solo de YouTube: thumbnail orientado a dado, roteiro em 3 atos, metadados e pipeline de produção sem equipe.
 - Formato: 6 módulos práticos + bônus "Estética de Nicho".
 - Preço: R$ 97,90 à vista (ou em até 3x), com garantia incondicional de 7 dias.
-- Checkout: processado via Kiwify, link disponível em [/sistema-verme](/sistema-verme).
+- Status: vendas pausadas desde setembro de 2026. O checkout (Kiwify) está desativado e a página [/sistema-verme](/sistema-verme) exibe "Vendas pausadas".
 
 ## Optional
 

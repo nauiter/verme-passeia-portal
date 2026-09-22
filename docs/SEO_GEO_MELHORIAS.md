@@ -277,6 +277,32 @@ Token META do Google Search Console inserido em `index.html`. A verificação s�
 - `lastmod` do sitemap: mantidos os valores por rota, sem carimbar data de build.
 - `og:image` genérica: segue sem asset dedicado por página.
 
+## Revisão de 2026-09-22 (pré-deploy)
+
+### 7. Página "Por quê?" (`/por-que`)
+
+- Rota indexável com SEO próprio, breadcrumb e JSON-LD `Article` (`buildPorqueArticleSchema`).
+- Registrada em `public/sitemap.xml` e em `public/llms.txt`.
+- Chamada dedicada na home (`<section id="por-que">`, após Dossiês).
+- Vídeo ainda não publicado: espaço reservado, sem iframe nem URL provisória. Ver `docs/POR_QUE.md`.
+
+### 8. robots.txt ampliado
+
+Mantida a liberação geral e o `Sitemap:`. Acrescentados agentes de busca por IA que
+faltavam: `meta-externalfetcher`, `Google-CloudVertexBot`, `DuckAssistBot`,
+`MistralAI-User`, `YouBot`, `cohere-ai`, `Diffbot` e `Timpibot`.
+
+### 9. llms.txt corrigido
+
+- Sistema Verme: a linha de checkout afirmava que o link estava disponível. Substituída
+  por "vendas pausadas desde setembro de 2026".
+- "Por quê?": descrição agora deixa claro que o vídeo ainda não foi ao ar.
+
+### Ainda pendente
+
+- Verificação no Google Search Console (depende do deploy) e submissão do `sitemap.xml`.
+- URL do vídeo de "Por quê?" para substituir o espaço reservado.
+
 ---
 
-*Última atualização: 2026-09-10*
+*Última atualização: 2026-09-22*
