@@ -36,12 +36,9 @@ const ContentBlock = ({ block, index, total }: { block: PorqueBlock; index: numb
       <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-muted-foreground">
         <span className="text-accent">{block.eyebrow[language]}</span>
         {!isClosing && (
-          <>
-            <span aria-hidden="true">/</span>
-            <span>
-              {String(index + 1).padStart(2, "0")} / {String(total - 1).padStart(2, "0")}
-            </span>
-          </>
+          <span>
+            {String(index + 1).padStart(2, "0")} / {String(total - 1).padStart(2, "0")}
+          </span>
         )}
       </div>
 
