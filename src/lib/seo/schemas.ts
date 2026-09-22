@@ -341,6 +341,45 @@ const buildPublicacaoArticleSchema = (ctx: SchemaContext): Schema | null => {
   };
 };
 
+const buildPorqueArticleSchema = (ctx: SchemaContext): Schema | null => {
+  const { language, path, title, description, publishedTime, modifiedTime, tags, wordCount, mentions } = ctx;
+  if (path !== "/por-que") return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": title,
+    "description": description,
+    "author": authorRefWithUrl,
+    "publisher": {
+      "@type": "Organization",
+      "name": getSiteName(language),
+      "logo": { "@type": "ImageObject", "url": OG_IMAGE_URL },
+    },
+    "datePublished": publishedTime || "2026-09-22T00:00:00+00:00",
+    "dateModified": modifiedTime || publishedTime || "2026-09-22T00:00:00+00:00",
+    "mainEntityOfPage": getFullUrl(path),
+    "inLanguage": getInLanguage(language),
+    "image": OG_IMAGE_URL,
+    "url": getFullUrl(path),
+    "articleSection": language === "en" ? "Audiovisual dossier" : "Dossiê audiovisual",
+    ...(wordCount ? { "wordCount": wordCount } : {}),
+    ...(wordCount ? { "timeRequired": `PT${Math.ceil(wordCount / 200)}M` } : {}),
+    ...(tags.length > 0 ? { "keywords": tags.join(", ") } : {}),
+    "about": [
+      ...(tags.length > 0 ? tags.map((tag) => ({ "@type": "Thing", "name": tag })) : []),
+      { "@type": "Thing", "name": language === "en" ? "Manufactured fear" : "Medo manufaturado" },
+      { "@type": "Thing", "name": language === "en" ? "Logical fallacies" : "Falácias lógicas" },
+    ],
+    ...(mentions.length > 0
+      ? { "mentions": mentions.map((m) => ({ "@type": "Person", "name": m })) }
+      : {}),
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["h1", "article h2", "article p:first-of-type"],
+    },
+  };
+};
+
 /**
  * Monta todos os schemas JSON-LD da página, na ordem em que devem ser
  * injetados no <head>. Builders que não se aplicam à rota retornam null
@@ -360,4 +399,5 @@ export const buildPageSchemas = (ctx: SchemaContext): Schema[] =>
     buildHomeArticleSchema(ctx),
     buildFragmentArticleSchema(ctx),
     buildPublicacaoArticleSchema(ctx),
+    buildPorqueArticleSchema(ctx),
   ].filter((schema): schema is Schema => schema !== null);

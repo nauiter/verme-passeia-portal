@@ -18,6 +18,14 @@
     </image:image>
   </url>
 
+  <!-- Por quê? -->
+  <url>
+    <loc>https://overmepasseia.com.br/por-que</loc>
+    <lastmod>2026-09-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Caderno do Verme -->
   <url>
     <loc>https://overmepasseia.com.br/caderno</loc>

@@ -9,6 +9,7 @@ O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura exp
 - [Início](/): Hero, mandamentos, manifestos, ecos, dossiês e a seção "Não Existe Entrada".
 - [Caderno do Verme](/caderno): Arquivo de fragmentos filosóficos publicados em PT e EN.
 - [Publicações](/#about): Artigos editoriais do autor sobre tecnologia, IA e trajetória.
+- [Por quê?](/por-que): Dossiê audiovisual e editorial sobre medo manufaturado, falácias lógicas e evidências empíricas.
 - [Sistema Verme](/sistema-verme): Produto digital pago, framework de produção de conteúdo para criadores solo de YouTube.
 
 ## Caderno (exemplos)
@@ -23,6 +24,10 @@ O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura exp
 ## Publicações (exemplos)
 
 - [Do Exército ao INPI](/publicacoes/exercito-inpi): Como Nauiter Master construiu 6 plataformas de IA enquanto servia ao Exército Brasileiro.
+
+## Dossiês audiovisuais
+
+- [Por quê?](/por-que): Medo manufaturado, dinheiro fiduciário, amor, família, trabalho, educação, natalidade, etarismo e economia da solidão.
 
 ## Sistema Verme (produto)
 
