@@ -13,6 +13,7 @@ const Reflections = lazy(() => import("@/components/Reflections"));
 const About = lazy(() => import("@/components/About"));
 const Manifestos = lazy(() => import("@/components/Manifestos"));
 const Dossies = lazy(() => import("@/components/Dossies"));
+const PorqueHomeCallout = lazy(() => import("@/components/PorqueHomeCallout"));
 const Hidra = lazy(() => import("@/components/Hidra"));
 const Ecos = lazy(() => import("@/components/Ecos"));
 const NaoExisteEntrada = lazy(() => import("@/components/NaoExisteEntrada"));
@@ -49,6 +50,9 @@ const Index = () => {
           </section>
           <section id="dossies" aria-label={t("section.dossies")}>
             <Dossies />
+          </section>
+          <section id="por-que" aria-label={t("section.porque")}>
+            <PorqueHomeCallout />
           </section>
           <section id="hidra" aria-label={t("section.hidra")}>
             <Hidra />

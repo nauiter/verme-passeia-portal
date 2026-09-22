@@ -50,6 +50,14 @@ export const translations: TranslationDictionary = {
     "publicacoes.0.ctaAria": "Ler artigo completo sobre o registro no INPI",
     "publicacoes.0.imgAlt": "Nauiter Master em palco discursando ao microfone em evento de tecnologia",
 
+    // Por quê?
+    "porque.home.aria": "Chamada para o dossiê Por quê?",
+    "porque.home.kicker": "Novo dossiê audiovisual",
+    "porque.home.title": "Por quê?",
+    "porque.home.subtitle": "Medo manufaturado, falácias lógicas e os dados que mostram onde o pânico é produto e onde o risco é concreto.",
+    "porque.home.cta": "Entrar no dossiê",
+    "porque.home.ctaAria": "Abrir a página Por quê?",
+
     // Manifestos
     "manifestos.title": "Mandamentos",
     "manifestos.aria": "Os 10 Mandamentos do Verme",
@@ -211,6 +219,7 @@ export const translations: TranslationDictionary = {
     "section.about": "Sobre o projeto",
     "section.manifestos": "Os 10 Mandamentos",
     "section.dossies": "Dossiês",
+    "section.porque": "Por quê?",
     "section.hidra": "A Hidra de Verme",
     "section.ecos": "Ecos",
     "section.entrada": "Não Existe Entrada",
@@ -266,6 +275,14 @@ export const translations: TranslationDictionary = {
     "publicacoes.0.cta": "Read article",
     "publicacoes.0.ctaAria": "Read the full article about the INPI registration",
     "publicacoes.0.imgAlt": "Nauiter Master on stage speaking into a microphone at a technology event",
+
+    // Why?
+    "porque.home.aria": "Callout for the Why? dossier",
+    "porque.home.kicker": "New audiovisual dossier",
+    "porque.home.title": "Why?",
+    "porque.home.subtitle": "Manufactured fear, logical fallacies and the data showing where panic is product and where risk is concrete.",
+    "porque.home.cta": "Enter the dossier",
+    "porque.home.ctaAria": "Open the Why? page",
 
     // Manifestos
     "manifestos.title": "Commandments",
@@ -428,6 +445,7 @@ export const translations: TranslationDictionary = {
     "section.about": "About the project",
     "section.manifestos": "The 10 Commandments",
     "section.dossies": "Dossiers",
+    "section.porque": "Why?",
     "section.hidra": "The Worm Hydra",
     "section.ecos": "Echoes",
     "section.entrada": "There Is No Entry",
