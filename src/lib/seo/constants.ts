@@ -6,6 +6,7 @@ export const TWITTER_HANDLE = "@overmepasseia";
 
 export const AUTHOR_NAME = "Nauiter Master";
 export const AUTHOR_URL = "https://nauitermaster.com/pt";
+export const AUTHOR_LINKEDIN_URL = "https://www.linkedin.com/in/nauiter-master-678a71144/";
 
 export const SOCIAL_PROFILES = [
   "https://twitter.com/overmepasseia",
@@ -15,6 +16,12 @@ export const SOCIAL_PROFILES = [
   "https://www.facebook.com/profile.php?id=61581838834536",
   "https://www.reddit.com/user/Particular-Tension90",
 ];
+
+/**
+ * Perfis do autor: redes do projeto mais o perfil pessoal do Nauiter Master.
+ * Usado no schema Person para reforçar a identidade do autor nos buscadores.
+ */
+export const AUTHOR_PROFILES = [...SOCIAL_PROFILES, AUTHOR_LINKEDIN_URL];
 
 export const getSiteName = (language: Language) =>
   language === "en" ? "The Walking Worm" : "O Verme Passeia";

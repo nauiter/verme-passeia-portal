@@ -2,6 +2,7 @@ import type { Language } from "@/contexts/LanguageContext";
 import { SISTEMA_VERME_CHECKOUT_URL } from "@/data/sistemaVerme";
 import {
   AUTHOR_NAME,
+  AUTHOR_PROFILES,
   AUTHOR_URL,
   OG_IMAGE_URL,
   SITE_BASE_URL,
@@ -66,7 +67,7 @@ const buildPersonSchema = ({ language }: SchemaContext): Schema => ({
   "description": language === "en"
     ? "Author of The Walking Worm, focused on experimental literature, existential poetry, and conceptual art with brutalist aesthetics."
     : "Autor de O Verme Passeia, focado em literatura experimental, poesia existencial e arte conceitual com estética brutalista.",
-  "sameAs": SOCIAL_PROFILES,
+  "sameAs": AUTHOR_PROFILES,
 });
 
 const buildBreadcrumbSchema = ({ language, path, title }: SchemaContext): Schema | null => {
