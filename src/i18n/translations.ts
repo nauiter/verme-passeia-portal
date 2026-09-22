@@ -146,6 +146,7 @@ export const translations: TranslationDictionary = {
     "community.cta": "Rasteje junto. Do seu jeito.",
     "community.reddit": "Comunidade",
     "community.newsletter": "Newsletter",
+    "community.authorProfile": "Perfil do autor no LinkedIn",
 
     // Donation
     "donation.title": "Se o Verme chegou até você, talvez valha a pena que ele chegue a outros.",
@@ -172,6 +173,7 @@ export const translations: TranslationDictionary = {
     "footer.cookies": "Cookies",
     "footer.copyright": "© 2025 Developer - Nauiter Master | Todos os direitos reservados",
     "footer.motto": "Sic Mundus Creatus Est",
+    "footer.authorLinkedin": "LinkedIn do Nauiter Master",
 
     // Navigation
     "nav.inicio": "Início",
@@ -372,6 +374,7 @@ export const translations: TranslationDictionary = {
     "community.cta": "Crawl with us. At your own pace.",
     "community.reddit": "Community",
     "community.newsletter": "Newsletter",
+    "community.authorProfile": "Author's LinkedIn profile",
 
     // Donation
     "donation.title": "If the Worm found its way to you, maybe it's worth letting it find others.",
@@ -398,6 +401,7 @@ export const translations: TranslationDictionary = {
     "footer.cookies": "Cookies",
     "footer.copyright": "© 2025 Developer - Nauiter Master | All rights reserved",
     "footer.motto": "Sic Mundus Creatus Est",
+    "footer.authorLinkedin": "Nauiter Master on LinkedIn",
 
     // Navigation
     "nav.inicio": "Home",
