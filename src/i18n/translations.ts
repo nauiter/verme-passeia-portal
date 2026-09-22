@@ -279,7 +279,7 @@ export const translations: TranslationDictionary = {
     // Why?
     "porque.home.aria": "Callout for the Why? dossier",
     "porque.home.kicker": "New audiovisual dossier",
-    "porque.home.title": "Why?",
+    "porque.home.title": "Por quê?",
     "porque.home.subtitle": "Manufactured fear, logical fallacies and the data showing where panic is product and where risk is concrete.",
     "porque.home.cta": "Enter the dossier",
     "porque.home.ctaAria": "Open the Why? page",
@@ -445,7 +445,7 @@ export const translations: TranslationDictionary = {
     "section.about": "About the project",
     "section.manifestos": "The 10 Commandments",
     "section.dossies": "Dossiers",
-    "section.porque": "Why?",
+    "section.porque": "Por quê?",
     "section.hidra": "The Worm Hydra",
     "section.ecos": "Echoes",
     "section.entrada": "There Is No Entry",

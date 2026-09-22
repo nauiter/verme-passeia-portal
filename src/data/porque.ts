@@ -19,10 +19,10 @@ export const porqueMeta = {
   modified: "2026-09-22",
   readingTime: { pt: "12 min de leitura", en: "12 min read" },
   kicker: { pt: "Dossiê audiovisual", en: "Audiovisual dossier" },
-  title: { pt: "Por quê?", en: "Why?" },
+  title: { pt: "Por quê?", en: "Por quê?" },
   seoTitle: {
     pt: "Por quê? Medo manufaturado e falácias lógicas | O Verme Passeia",
-    en: "Why? Manufactured fear and logical fallacies | The Walking Worm",
+    en: "Por quê? Manufactured fear and logical fallacies | The Walking Worm",
   },
   description: {
     pt: "Dossiê audiovisual do Verme sobre medo manufaturado, falácias lógicas e os dados por trás de dinheiro, amor, família, trabalho, natalidade, etarismo e solidão.",
