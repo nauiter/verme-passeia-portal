@@ -13,6 +13,7 @@ O projeto é uma **Single Page Application (SPA)** bilíngue (PT-BR / EN) com qu
 - **Home (manifesto):** hero, citações, reflexões, conceito, mandamentos, dossiês, hidra, ecos, comunidade e doação, todas as seções renderizadas em `/`.
 - **Caderno do Verme (`/caderno`):** arquivo editorial de fragmentos filosóficos, com página por fragmento (`/caderno/:slug`) e por tag (`/caderno/tag/:tag`). Ver `docs/PROTOCOLO_DE_REGISTRO.md` para o fluxo de publicação de novos fragmentos.
 - **Publicações (`/publicacoes/:slug`):** artigos/aparições de Nauiter Master fora do domínio do Verme.
+- **Por quê? (`/por-que`):** dossiê editorial sobre medo manufaturado e falácias lógicas, com chamada dedicada na home. O vídeo ainda não foi publicado; a página mostra um espaço reservado. Ver `docs/POR_QUE.md`.
 - **Sistema Verme (`/sistema-verme`):** landing page de produto digital (framework de produção de conteúdo para criadores solo). **Vendas pausadas desde 2026-09:** os CTAs de checkout (Kiwify) estão desativados e exibem "Vendas pausadas". Ver `docs/SISTEMA_VERME.md`.
 
 Outras rotas: `/termos`, `/privacidade`, `/cookies` (páginas legais) e catch-all 404.
@@ -67,6 +68,7 @@ public/
   sitemap.xml, robots.txt Indexação e SEO técnico
   llms.txt                Sumário do site para citação por motores de IA (GEO)
 docs/
+  POR_QUE.md                 Estrutura da página /por-que e troca do espaço reservado do vídeo
   PROTOCOLO_DE_REGISTRO.md   Fluxo de publicação de fragmentos no Caderno
   SEO_GEO_MELHORIAS.md       Histórico de melhorias de SEO/GEO no Caderno
   SISTEMA_VERME.md           Estrutura e manutenção da página de vendas Sistema Verme
