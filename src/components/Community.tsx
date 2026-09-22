@@ -5,6 +5,7 @@ import brutalistRoadSm from "@/assets/brutalist-road-800w.webp";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { AUTHOR_LINKEDIN_URL } from "@/lib/seo/constants";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
   <svg
@@ -37,6 +38,7 @@ const Community = () => {
     { name: "TikTok", icon: TikTokIcon, url: "https://www.tiktok.com/@overmepasseia", label: "@overmepasseia" },
     { name: "Facebook", icon: Facebook, url: "https://www.facebook.com/profile.php?id=61581838834536", label: "O Verme Passeia" },
     { name: "LinkedIn Newsletter", icon: Linkedin, url: "https://www.linkedin.com/newsletters/o-verme-passeia-7322594054557388801", label: t("community.newsletter") },
+    { name: "Nauiter Master", icon: Linkedin, url: AUTHOR_LINKEDIN_URL, label: t("community.authorProfile") },
     { name: "Reddit", icon: RedditIcon, url: "https://www.reddit.com/user/Particular-Tension90", label: t("community.reddit") },
   ];
 

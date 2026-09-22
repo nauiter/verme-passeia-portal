@@ -264,6 +264,7 @@ Os alternates agora refletem o idioma ativo (`pt-BR` ou `en`) mais `x-default`, 
 
 - H1 da home com descritor acessível (`sr-only`) para reforço semântico.
 - TikTok (`@overmepasseia`) e Reddit (`/user/Particular-Tension90`) ativos em `Community.tsx` e refletidos em `SOCIAL_PROFILES` (`src/lib/seo/constants.ts`), que alimenta o `sameAs` do schema `Person`.
+- Perfil pessoal de Nauiter Master no LinkedIn (`https://www.linkedin.com/in/nauiter-master-678a71144/`) em `AUTHOR_LINKEDIN_URL`: card "Nauiter Master" na seção Comunidade, link no rodapé, bloco "Autor" em `public/llms.txt` e `AUTHOR_PROFILES` (usa `SOCIAL_PROFILES` + o perfil do autor) no `sameAs` do schema `Person`.
 - Nova rota interna `/publicacoes/:slug` com artigo completo, capa 16:9 e breadcrumb, sem redirecionamento externo.
 - `RouteScrollReset` garante topo da página ao navegar entre rotas, preservando âncoras com hash.
 

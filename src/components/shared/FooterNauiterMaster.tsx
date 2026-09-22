@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
+import { Linkedin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { AUTHOR_LINKEDIN_URL } from "@/lib/seo/constants";
 
 const FooterNauiterMaster = () => {
   const { t } = useLanguage();
@@ -41,6 +43,18 @@ const FooterNauiterMaster = () => {
             >
               {t("footer.motto")}
             </p>
+            <div className="pt-1">
+              <a
+                href={AUTHOR_LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors"
+                style={{ fontSize: 'clamp(0.7rem, 0.85vw, 0.8rem)' }}
+              >
+                <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("footer.authorLinkedin")}
+              </a>
+            </div>
           </div>
         </div>
       </div>
