@@ -25,8 +25,8 @@ const CadernoTag = () => {
     : `${tagLabel} | Caderno do Verme | O Verme Passeia`;
 
   const description = language === "en"
-    ? `Fragments about ${tagLabel} from The Walking Worm archive. ${filtrados.length} record${filtrados.length !== 1 ? "s" : ""}.`
-    : `Fragmentos sobre ${tagLabel} no arquivo de O Verme Passeia. ${filtrados.length} registro${filtrados.length !== 1 ? "s" : ""}.`;
+    ? `Fragments about ${tagLabel} by Nauiter Master in The Walking Worm archive. ${filtrados.length} record${filtrados.length !== 1 ? "s" : ""}.`
+    : `Fragmentos sobre ${tagLabel} de Nauiter Master no arquivo de O Verme Passeia. ${filtrados.length} registro${filtrados.length !== 1 ? "s" : ""}.`;
 
   return (
     <>

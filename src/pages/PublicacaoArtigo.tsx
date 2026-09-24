@@ -73,7 +73,7 @@ const PublicacaoArtigo = () => {
   return (
     <>
       <SEO
-        title={`${artigo.titulo[language]} | ${language === "en" ? "The Walking Worm" : "O Verme Passeia"}`}
+        title={`${artigo.titulo[language]} | Nauiter Master`}
         description={artigo.subtitulo[language]}
         path={`/publicacoes/${artigo.slug}`}
         type="article"

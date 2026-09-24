@@ -21,8 +21,8 @@ export const porqueMeta = {
   kicker: { pt: "Dossiê audiovisual", en: "Audiovisual dossier" },
   title: { pt: "Por quê?", en: "Por quê?" },
   seoTitle: {
-    pt: "Por quê? Medo manufaturado e falácias lógicas | O Verme Passeia",
-    en: "Por quê? Manufactured fear and logical fallacies | The Walking Worm",
+    pt: "Por quê? Medo manufaturado e falácias lógicas | Nauiter Master",
+    en: "Por quê? Manufactured fear and logical fallacies | Nauiter Master",
   },
   description: {
     pt: "Dossiê audiovisual do Verme sobre medo manufaturado, falácias lógicas e os dados por trás de dinheiro, amor, família, trabalho, natalidade, etarismo e solidão.",

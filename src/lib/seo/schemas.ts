@@ -26,7 +26,7 @@ export interface SchemaContext {
 type Schema = Record<string, unknown>;
 
 const authorRef = { "@type": "Person", "name": AUTHOR_NAME };
-const authorRefWithUrl = { "@type": "Person", "name": AUTHOR_NAME, "url": AUTHOR_URL };
+const authorRefWithUrl = { "@type": "Person", "name": AUTHOR_NAME, "url": AUTHOR_URL, "sameAs": AUTHOR_PROFILES };
 
 const getInLanguage = (language: Language) => (language === "en" ? "en" : "pt-BR");
 

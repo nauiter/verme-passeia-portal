@@ -27,7 +27,7 @@ const FragmentoCard = ({ fragmento, language, readMoreLabel }: FragmentoCardProp
     </p>
     <div className="flex items-center justify-between">
       <span className="font-mono text-xs text-muted-foreground/60">
-        {fragmento.data}
+        {fragmento.data} · Nauiter Master
       </span>
       <span className="font-mono text-xs text-accent flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         {readMoreLabel}

@@ -14,10 +14,10 @@ const Caderno = () => {
   return (
     <>
       <SEO
-        title={language === "en" ? "Worm Notebook | The Walking Worm" : "Caderno do Verme | O Verme Passeia"}
+        title={language === "en" ? "Worm Notebook | Nauiter Master" : "Caderno do Verme | Nauiter Master"}
         description={language === "en"
-          ? "Philosophical records, research and fragments from The Walking Worm archive."
-          : "Registros filosóficos, pesquisas e fragmentos do arquivo de O Verme Passeia."}
+          ? "Philosophical records by Nauiter Master in The Walking Worm archive."
+          : "Registros filosóficos de Nauiter Master no arquivo de O Verme Passeia."}
         path="/caderno"
       />
       <div className="min-h-screen bg-background text-foreground flex flex-col">
