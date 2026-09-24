@@ -39,6 +39,9 @@ const Hero = () => {
         <p className={`font-mono text-base sm:text-lg md:text-2xl lg:text-3xl italic tracking-wide text-muted-foreground max-w-3xl mx-auto leading-relaxed px-4 transition-all duration-1000 ${isComplete ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           {t("hero.subtitle")}
         </p>
+        <p className={`font-mono text-xs sm:text-sm uppercase tracking-[0.3em] text-muted-foreground mt-6 transition-all duration-1000 ${isComplete ? 'opacity-100' : 'opacity-0'}`}>
+          {t("hero.byline")}
+        </p>
         
         <div className={`w-24 sm:w-32 h-px bg-accent mx-auto my-12 sm:my-16 opacity-60 transition-all duration-700 delay-300 ${isComplete ? 'opacity-60 scale-x-100' : 'opacity-0 scale-x-0'}`} aria-hidden="true"></div>
         
