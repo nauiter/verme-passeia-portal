@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from 'react-helmet-async';
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Index from "./pages/Index";
@@ -12,6 +12,7 @@ import PublicacaoArtigo from "./pages/PublicacaoArtigo";
 import CadernoTag from "./pages/CadernoTag";
 import SistemaVerme from "./pages/SistemaVerme";
 import PorQue from "./pages/PorQue";
+import Doacao from "./pages/Doacao";
 import NotFound from "./pages/NotFound";
 import RouteScrollReset from "./components/shared/RouteScrollReset";
 import TopNavigation from "./components/TopNavigation";
@@ -39,6 +40,8 @@ const App = () => (
             <Route path="/publicacoes/:slug" element={<PublicacaoArtigo />} />
             <Route path="/sistema-verme" element={<SistemaVerme />} />
             <Route path="/por-que" element={<PorQue />} />
+            <Route path="/doacao" element={<Doacao />} />
+            <Route path="/doe" element={<Navigate to="/doacao" replace />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

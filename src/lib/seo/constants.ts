@@ -2,6 +2,7 @@ import type { Language } from "@/contexts/LanguageContext";
 
 export const SITE_BASE_URL = "https://overmepasseia.com.br";
 export const OG_IMAGE_URL = `${SITE_BASE_URL}/og-image.jpg`;
+export const DONATION_URL = "https://nubank.com.br/cobrar/5y9wt/698f9ce6-301d-4e93-8add-5271edb85d4b";
 export const TWITTER_HANDLE = "@overmepasseia";
 
 export const AUTHOR_NAME = "Nauiter Master";
