@@ -18,6 +18,14 @@
     </image:image>
   </url>
 
+  <!-- Doação -->
+  <url>
+    <loc>https://overmepasseia.com.br/doacao</loc>
+    <lastmod>2026-09-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
   <!-- Por quê? -->
   <url>
     <loc>https://overmepasseia.com.br/por-que</loc>

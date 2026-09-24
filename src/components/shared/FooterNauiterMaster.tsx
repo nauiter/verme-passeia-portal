@@ -25,6 +25,9 @@ const FooterNauiterMaster = () => {
             <Link to="/caderno" className="text-muted-foreground hover:text-accent transition-colors">
               {t("nav.caderno")}
             </Link>
+            <Link to="/doacao" className="text-muted-foreground hover:text-accent transition-colors">
+              {t("footer.donation")}
+            </Link>
           </div>
           
           <div className="space-y-2">

@@ -157,6 +157,9 @@ export const translations: TranslationDictionary = {
     "donation.qrAlt": "QR Code para doação via Pix",
     "donation.label": "[ APOIO AO PROJETO ]",
     "donation.qrLabel": "Pix via QR Code",
+    "donation.page.note": "Cada contribuição mantém o Verme no ar. Sem recompensa, sem contrapartida. Só a estrada continuando.",
+    "donation.page.crumb": "Doação",
+    "footer.donation": "Doação",
 
     // Cookie Banner
     "cookie.title": "Consentimento de Cookies",
@@ -386,6 +389,9 @@ export const translations: TranslationDictionary = {
     "donation.qrAlt": "QR Code for Pix donation",
     "donation.label": "[ SUPPORT THE PROJECT ]",
     "donation.qrLabel": "Pix via QR Code",
+    "donation.page.note": "Each contribution keeps the Worm online. No reward, no return. Just the road continuing.",
+    "donation.page.crumb": "Donation",
+    "footer.donation": "Donate",
 
     // Cookie Banner
     "cookie.title": "Cookie Consent",

@@ -10,6 +10,7 @@ O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura exp
 - [Caderno do Verme](/caderno): Arquivo de fragmentos filosóficos publicados em PT e EN.
 - [Publicações](/#about): Artigos editoriais do autor sobre tecnologia, IA e trajetória.
 - [Por quê?](/por-que): Dossiê editorial sobre medo manufaturado, falácias lógicas e evidências empíricas. O documentário em vídeo ainda não foi publicado; a página traz o texto completo e um espaço reservado para o vídeo.
+- [Doação](/doacao): Página de apoio ao projeto via Pix (QR Code e link Nubank). Também acessível por /doe.
 - [Sistema Verme](/sistema-verme): Produto digital pago, framework de produção de conteúdo para criadores solo de YouTube.
 
 ## Caderno (exemplos)

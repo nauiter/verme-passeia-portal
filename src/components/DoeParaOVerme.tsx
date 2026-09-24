@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import qrcode from "@/assets/pix-qrcode.webp";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { DONATION_URL } from "@/lib/seo/constants";
 
 const DoeParaOVerme = () => {
   const { t } = useLanguage();
@@ -44,7 +45,7 @@ const DoeParaOVerme = () => {
                 {t("donation.subtitle")}
               </p>
               <a
-                href="https://nubank.com.br/cobrar/5y9wt/698f9ce6-301d-4e93-8add-5271edb85d4b"
+                href={DONATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block font-sans text-xs sm:text-sm tracking-widest uppercase text-accent hover:text-foreground border border-accent/60 px-6 py-3 hover:border-accent transition-colors duration-300"
