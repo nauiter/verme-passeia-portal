@@ -257,6 +257,18 @@
   </url>
 
 
+  <!-- Autor e comunidade -->
+  <url>
+    <loc>https://overmepasseia.com.br/autor</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://overmepasseia.com.br/comunidade</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Sistema Verme -->
   <url>
     <loc>https://overmepasseia.com.br/sistema-verme</loc>

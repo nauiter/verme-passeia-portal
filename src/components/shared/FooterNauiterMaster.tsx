@@ -4,7 +4,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { AUTHOR_LINKEDIN_URL } from "@/lib/seo/constants";
 
 const FooterNauiterMaster = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   
   return (
     <footer 
@@ -27,6 +27,12 @@ const FooterNauiterMaster = () => {
             </Link>
             <Link to="/doacao" className="text-muted-foreground hover:text-accent transition-colors">
               {t("footer.donation")}
+            </Link>
+            <Link to="/comunidade" className="text-muted-foreground hover:text-accent transition-colors">
+              {language === "en" ? "Community" : "Comunidade"}
+            </Link>
+            <Link to="/autor" rel="author" className="text-muted-foreground hover:text-accent transition-colors">
+              {language === "en" ? "Author" : "Autor"}
             </Link>
           </div>
           
