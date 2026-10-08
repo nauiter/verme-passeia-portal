@@ -34,6 +34,7 @@ const CadernoTag = () => {
         title={title}
         description={description}
         path={`/caderno/tag/${tag}`}
+        image="/og/caderno.jpg"
         tags={[tag]}
       />
       <div className="min-h-screen bg-background text-foreground flex flex-col">
