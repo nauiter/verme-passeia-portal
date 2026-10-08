@@ -11,11 +11,14 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+// Idioma: ?lang=en na URL tem prioridade (endereço próprio para o Google);
+// sem parâmetro, usa a preferência salva; padrão é português.
 const detectLanguage = (): Language => {
+  const param = new URLSearchParams(window.location.search).get("lang");
+  if (param === "en" || param === "pt") return param;
   const saved = localStorage.getItem("preferredLanguage");
   if (saved === "pt" || saved === "en") return saved;
-  const browserLang = navigator.language || "";
-  return browserLang.startsWith("en") ? "en" : "pt";
+  return "pt";
 };
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
@@ -24,6 +27,10 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
     localStorage.setItem("preferredLanguage", lang);
+    const url = new URL(window.location.href);
+    if (lang === "en") url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    window.history.replaceState(window.history.state, "", url.toString());
   }, []);
 
   const t = useCallback(

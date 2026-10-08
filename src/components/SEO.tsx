@@ -14,6 +14,7 @@ interface SEOProps {
   tags?: string[];
   wordCount?: number;
   mentions?: string[];
+  image?: string;
 }
 
 const SEO = ({
@@ -26,7 +27,8 @@ const SEO = ({
   modifiedTime,
   tags = [],
   wordCount,
-  mentions = []
+  mentions = [],
+  image
 }: SEOProps) => {
   const { language } = useLanguage();
 
@@ -43,8 +45,11 @@ const SEO = ({
   const ogLocale = language === "en" ? "en_US" : "pt_BR";
   const ogLocaleAlternate = language === "en" ? "pt_BR" : "en_US";
 
-  const fullUrl = getFullUrl(path);
+  const ptUrl = getFullUrl(path);
+  const enUrl = `${ptUrl}?lang=en`;
+  const fullUrl = language === "en" ? enUrl : ptUrl;
   const siteName = getSiteName(language);
+  const ogImage = image ? `${SITE_BASE_URL}${image}` : OG_IMAGE_URL;
 
   const schemas = buildPageSchemas({
 
