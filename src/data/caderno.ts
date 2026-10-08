@@ -1,3 +1,5 @@
+import { fragmentos007a010 } from "./caderno-007-010";
+
 export interface Fragmento {
   id: string;
   numero: string;
@@ -1565,7 +1567,8 @@ export const fragmentos: Fragmento[] = [
     data: "2026-09-10",
     lastmod: "2026-09-10",
     slug: "nao-te-odeiam-por-ser-diferente"
-  }
+  },
+  ...fragmentos007a010
 ];
 
 // Menções conhecidas de autores/filósofos, usadas para enriquecer o JSON-LD
@@ -1578,7 +1581,9 @@ const KNOWN_MENTIONS = [
   "Nikola Tesla", "Richard Nixon", "Charles de Gaulle",
   "Paul Volcker", "Harry Dexter White", "John Connally",
   "Georges Pompidou", "Frederico II", "Horace Mann",
-  "Albrecht von Roon"
+  "Albrecht von Roon",
+  "Stanley Milgram", "Rollo May", "John Taylor Gatto",
+  "Elizabeth den Hartog", "Pieter Bruegel", "Paarthurnax"
 
 ];
 
