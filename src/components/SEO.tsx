@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { OG_IMAGE_URL, TWITTER_HANDLE, getFullUrl, getSiteName } from '@/lib/seo/constants';
+import { OG_IMAGE_URL, SITE_BASE_URL, TWITTER_HANDLE, getFullUrl, getSiteName } from '@/lib/seo/constants';
 import { buildPageSchemas } from '@/lib/seo/schemas';
 
 interface SEOProps {
@@ -76,7 +76,7 @@ const SEO = ({
       <meta property="og:url" content={fullUrl} />
       <meta property="og:title" content={resolvedTitle} />
       <meta property="og:description" content={resolvedDescription} />
-      <meta property="og:image" content={OG_IMAGE_URL} />
+      <meta property="og:image" content={ogImage} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={siteName} />
@@ -90,12 +90,12 @@ const SEO = ({
       <meta name="twitter:url" content={fullUrl} />
       <meta name="twitter:title" content={resolvedTitle} />
       <meta name="twitter:description" content={resolvedDescription} />
-      <meta name="twitter:image" content={OG_IMAGE_URL} />
+      <meta name="twitter:image" content={ogImage} />
       <meta name="twitter:image:alt" content={siteName} />
       <meta name="twitter:site" content={TWITTER_HANDLE} />
       <meta name="twitter:creator" content={TWITTER_HANDLE} />
 
-      <meta property="og:image:secure_url" content={OG_IMAGE_URL} />
+      <meta property="og:image:secure_url" content={ogImage} />
       <meta property="og:image:type" content="image/jpeg" />
 
       <meta name="theme-color" content="#1a1d24" />
@@ -104,8 +104,9 @@ const SEO = ({
       <meta name="geo.region" content="BR" />
       <meta name="geo.placename" content="Brasil" />
 
-      <link rel="alternate" hrefLang={htmlLang} href={fullUrl} />
-      <link rel="alternate" hrefLang="x-default" href={fullUrl} />
+      <link rel="alternate" hrefLang="pt-BR" href={ptUrl} />
+      <link rel="alternate" hrefLang="en" href={enUrl} />
+      <link rel="alternate" hrefLang="x-default" href={ptUrl} />
 
 
       {noIndex && <meta name="robots" content="noindex, nofollow" />}

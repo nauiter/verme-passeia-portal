@@ -16,6 +16,7 @@ const Comunidade = () => {
           ? "Official channels of The Walking Worm, by Nauiter Master: newsletter, YouTube, Instagram, TikTok, Reddit and more."
           : "Canais oficiais de O Verme Passeia, de Nauiter Master: newsletter, YouTube, Instagram, TikTok, Reddit e mais."}
         path="/comunidade"
+        image="/og/comunidade.jpg"
       />
       <main id="main-content" className="min-h-screen bg-background text-foreground pt-28 md:pt-32">
         <div className="container mx-auto px-4 max-w-4xl">

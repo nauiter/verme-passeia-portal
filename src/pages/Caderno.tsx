@@ -19,6 +19,7 @@ const Caderno = () => {
           ? "Philosophical records by Nauiter Master in The Walking Worm archive."
           : "Registros filosóficos de Nauiter Master no arquivo de O Verme Passeia."}
         path="/caderno"
+        image="/og/caderno.jpg"
       />
       <div className="min-h-screen bg-background text-foreground flex flex-col">
         <div className="container mx-auto px-4 pt-28 md:pt-32 pb-16 max-w-4xl flex-1">
