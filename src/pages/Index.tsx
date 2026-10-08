@@ -26,7 +26,7 @@ const Index = () => {
   
   return (
     <>
-      <SEO />
+      <SEO image="/og/home.jpg" />
       <a href="#main-content" className="skip-link">
         {t("skip")}
       </a>

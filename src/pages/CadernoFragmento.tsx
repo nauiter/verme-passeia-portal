@@ -88,6 +88,7 @@ const CadernoFragmento = () => {
         title={`${fragmento.titulo[language]} | ${AUTHOR_NAME}`}
         description={fragmento.descricao[language]}
         path={`/caderno/${fragmento.slug}`}
+        image="/og/caderno.jpg"
         type="article"
         publishedTime={isoDate}
         modifiedTime={isoLastmod}
