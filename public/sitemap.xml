@@ -90,6 +90,38 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Fragmento 007 -->
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/a-psicologia-dos-npcs</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Fragmento 008 -->
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/bets-proibidas-influencer-vai-pra-clt</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Fragmento 009 -->
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/o-mordedor-de-pilar</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Fragmento 010 -->
+  <url>
+    <loc>https://overmepasseia.com.br/caderno/nascer-bom-ou-vencer-a-propria-natureza</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Publicações -->
   <url>
     <loc>https://overmepasseia.com.br/publicacoes/exercito-inpi</loc>

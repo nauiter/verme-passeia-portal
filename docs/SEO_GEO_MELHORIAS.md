@@ -307,3 +307,7 @@ faltavam: `meta-externalfetcher`, `Google-CloudVertexBot`, `DuckAssistBot`,
 ---
 
 *Última atualização: 2026-09-22*
+
+## 2026-10-08 · Fragmentos 007 a 010
+
+Novos cadernos (NPCs, Bets Proibidas, Mordedor de Pilar, Paarthurnax) em `src/data/caderno-007-010.ts`, adicionados ao sitemap e ao llms.txt. Menções conhecidas ampliadas para o JSON-LD.
