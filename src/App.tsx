@@ -13,6 +13,8 @@ import CadernoTag from "./pages/CadernoTag";
 import SistemaVerme from "./pages/SistemaVerme";
 import PorQue from "./pages/PorQue";
 import Doacao from "./pages/Doacao";
+import Autor from "./pages/Autor";
+import Comunidade from "./pages/Comunidade";
 import NotFound from "./pages/NotFound";
 import RouteScrollReset from "./components/shared/RouteScrollReset";
 import TopNavigation from "./components/TopNavigation";
@@ -41,6 +43,8 @@ const App = () => (
             <Route path="/sistema-verme" element={<SistemaVerme />} />
             <Route path="/por-que" element={<PorQue />} />
             <Route path="/doacao" element={<Doacao />} />
+            <Route path="/autor" element={<Autor />} />
+            <Route path="/comunidade" element={<Comunidade />} />
             <Route path="/doe" element={<Navigate to="/doacao" replace />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

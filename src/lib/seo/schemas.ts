@@ -386,6 +386,33 @@ const buildPorqueArticleSchema = (ctx: SchemaContext): Schema | null => {
  * injetados no <head>. Builders que não se aplicam à rota retornam null
  * e são filtrados.
  */
+const buildAutorProfileSchema = ({ language, path, title, description }: SchemaContext): Schema | null => {
+  if (path !== "/autor") return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": getFullUrl(path),
+    "name": title,
+    "description": description,
+    "inLanguage": getInLanguage(language),
+    "mainEntity": { ...authorRefWithUrl, "worksFor": { "@type": "Organization", "name": getSiteName(language), "url": SITE_BASE_URL } },
+  };
+};
+
+const buildComunidadeSchema = ({ language, path, title, description }: SchemaContext): Schema | null => {
+  if (path !== "/comunidade") return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "url": getFullUrl(path),
+    "name": title,
+    "description": description,
+    "inLanguage": getInLanguage(language),
+    "author": authorRefWithUrl,
+    "about": { "@type": "Organization", "name": getSiteName(language), "url": SITE_BASE_URL, "sameAs": SOCIAL_PROFILES },
+  };
+};
+
 export const buildPageSchemas = (ctx: SchemaContext): Schema[] =>
   [
     buildWebsiteSchema(ctx),
@@ -401,4 +428,6 @@ export const buildPageSchemas = (ctx: SchemaContext): Schema[] =>
     buildFragmentArticleSchema(ctx),
     buildPublicacaoArticleSchema(ctx),
     buildPorqueArticleSchema(ctx),
+    buildAutorProfileSchema(ctx),
+    buildComunidadeSchema(ctx),
   ].filter((schema): schema is Schema => schema !== null);

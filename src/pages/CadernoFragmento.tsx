@@ -2,7 +2,7 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import SEO from "@/components/SEO";
-import { AUTHOR_NAME, AUTHOR_URL } from "@/lib/seo/constants";
+import { AUTHOR_NAME } from "@/lib/seo/constants";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import FooterNauiterMaster from "@/components/shared/FooterNauiterMaster";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -137,9 +137,9 @@ const CadernoFragmento = () => {
             </div>
             <p className="font-mono text-xs text-muted-foreground">
               {language === "en" ? "by " : "por "}
-              <a href={AUTHOR_URL} target="_blank" rel="author noopener" className="text-foreground/90 hover:text-accent transition-colors">
+              <Link to="/autor" rel="author" className="text-foreground/90 hover:text-accent transition-colors">
                 {AUTHOR_NAME}
-              </a>
+              </Link>
               <span className="text-muted-foreground/60"> · <time dateTime={fragmento.data}>{fragmento.data}</time></span>
             </p>
           </header>
