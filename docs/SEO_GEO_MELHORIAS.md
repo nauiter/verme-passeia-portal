@@ -306,8 +306,17 @@ faltavam: `meta-externalfetcher`, `Google-CloudVertexBot`, `DuckAssistBot`,
 
 ---
 
-*Última atualização: 2026-09-22*
+*Última atualização: 2026-10-13*
 
 ## 2026-10-08 · Fragmentos 007 a 010
 
 Novos cadernos (NPCs, Bets Proibidas, Mordedor de Pilar, Paarthurnax) em `src/data/caderno-007-010.ts`, adicionados ao sitemap e ao llms.txt. Menções conhecidas ampliadas para o JSON-LD.
+
+## 2026-10-13 · Página Vídeos e revisão antes do deploy
+
+- Nova página `/videos` (8 vídeos, schema ItemList + VideoObject com autor Nauiter Master, player sob demanda) e chamada na home.
+- Link "Vídeos" no menu do topo (desktop) e no rodapé.
+- Sitemap: 14 tags novas dos fragmentos 007 a 010, `lastmod` do Caderno em 2026-10-08, entrada de Vídeos agrupada. Total de 62 URLs.
+- llms.txt: seção de vídeos.
+- Revisão em 390px e 1280px de início, Caderno, fragmento, Vídeos, Por quê?, Doação, Autor, Comunidade e Sistema Verme: sem rolagem lateral e sem erros no console. robots.txt, sitemap.xml e llms.txt servindo 200.
+- Pendente: datas de publicação dos vídeos (`uploadDate`) para rich results.
