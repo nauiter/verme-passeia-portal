@@ -82,6 +82,15 @@ const TopNavigation = () => {
             <span className="text-border/50">|</span>
             <SectionLink id="dossies" labelKey="nav.dossies" />
             <span className="text-border/50">|</span>
+            <Link
+              to="/videos"
+              className={`uppercase transition-colors duration-300 ${
+                location.pathname === "/videos" ? "text-accent" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {language === "en" ? "Videos" : "Vídeos"}
+            </Link>
+            <span className="text-border/50">|</span>
           </div>
 
           <Link
