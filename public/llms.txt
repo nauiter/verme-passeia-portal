@@ -29,6 +29,14 @@ O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura exp
 - [O Mordedor de Pilar](/caderno/o-mordedor-de-pilar): A sátira da hipocrisia religiosa esculpida em Haarlem entre 1509 e 1517.
 - [Nascer Bom ou Vencer a Própria Natureza?](/caderno/nascer-bom-ou-vencer-a-propria-natureza): O dilema de Paarthurnax, berço, mérito e a indústria da superação.
 
+## Vídeos (exemplos)
+
+- [A Desigualdade Social no Brasil](https://www.youtube.com/watch?v=JlS0bAOHfzA): Um trabalhador faz a conta da desigualdade.
+- [Como os EUA escravizaram o mundo com uma única decisão](https://www.youtube.com/watch?v=GZnuRoaGe5U): Dossiê sobre o dólar e o fim do padrão ouro.
+- [NPCs da vida real](https://www.youtube.com/watch?v=rTlcxOHwkWw): Ensaio sobre quem deixou de pensar.
+- [Kafka e o horror da rotina](https://www.youtube.com/watch?v=eBByq560GnM): Gregor Samsa e o relógio de ponto.
+- Acervo completo com player: [/videos](/videos).
+
 ## Publicações (exemplos)
 
 - [Do Exército ao INPI](/publicacoes/exercito-inpi): Como Nauiter Master construiu 6 plataformas de IA enquanto servia ao Exército Brasileiro.
