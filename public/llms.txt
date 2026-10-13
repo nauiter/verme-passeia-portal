@@ -11,6 +11,7 @@ O Verme Passeia (The Walking Worm) é uma obra autoral que reúne literatura exp
 - [Publicações](/#about): Artigos editoriais do autor sobre tecnologia, IA e trajetória.
 - [Por quê?](/por-que): Dossiê editorial sobre medo manufaturado, falácias lógicas e evidências empíricas. O documentário em vídeo ainda não foi publicado; a página traz o texto completo e um espaço reservado para o vídeo.
 - [Doação](/doacao): Página de apoio ao projeto via Pix (QR Code e link Nubank). Também acessível por /doe.
+- [Vídeos](/videos): Registros em vídeo de Nauiter Master no canal @overmepasseia (ensaios, dossiês, cadernos), com player na própria página.
 - [Autor](/autor): Página de Nauiter Master, autor de todos os cadernos, com site oficial e LinkedIn.
 - [Comunidade](/comunidade): Canais oficiais do projeto (newsletter, YouTube, Instagram, TikTok, Reddit e outros).
 - [Sistema Verme](/sistema-verme): Produto digital pago, framework de produção de conteúdo para criadores solo de YouTube.

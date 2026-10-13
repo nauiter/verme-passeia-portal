@@ -15,6 +15,7 @@ import PorQue from "./pages/PorQue";
 import Doacao from "./pages/Doacao";
 import Autor from "./pages/Autor";
 import Comunidade from "./pages/Comunidade";
+import Videos from "./pages/Videos";
 import NotFound from "./pages/NotFound";
 import RouteScrollReset from "./components/shared/RouteScrollReset";
 import TopNavigation from "./components/TopNavigation";
@@ -45,6 +46,7 @@ const App = () => (
             <Route path="/doacao" element={<Doacao />} />
             <Route path="/autor" element={<Autor />} />
             <Route path="/comunidade" element={<Comunidade />} />
+            <Route path="/videos" element={<Videos />} />
             <Route path="/doe" element={<Navigate to="/doacao" replace />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

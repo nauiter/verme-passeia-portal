@@ -28,6 +28,9 @@ const FooterNauiterMaster = () => {
             <Link to="/doacao" className="text-muted-foreground hover:text-accent transition-colors">
               {t("footer.donation")}
             </Link>
+            <Link to="/videos" className="text-muted-foreground hover:text-accent transition-colors">
+              {language === "en" ? "Videos" : "Vídeos"}
+            </Link>
             <Link to="/comunidade" className="text-muted-foreground hover:text-accent transition-colors">
               {language === "en" ? "Community" : "Comunidade"}
             </Link>
