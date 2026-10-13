@@ -328,5 +328,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
-
+  <url>
+    <loc>https://overmepasseia.com.br/videos</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
