@@ -8,5 +8,5 @@
 
 ## Cores dos candidatos
 
-- [ ] Aplicar verde para Flávio e vermelho para Lula nos dados e no gráfico.
-- [ ] Validar contraste, idiomas e apresentação em telas pequenas e grandes.
+- [x] Aplicar verde para Flávio e vermelho para Lula nos dados e no gráfico.
+- [x] Validar contraste, idiomas e apresentação em telas pequenas e grandes.
