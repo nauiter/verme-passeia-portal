@@ -13,6 +13,7 @@ const Reflections = lazy(() => import("@/components/Reflections"));
 const About = lazy(() => import("@/components/About"));
 const Manifestos = lazy(() => import("@/components/Manifestos"));
 const Dossies = lazy(() => import("@/components/Dossies"));
+const SegundoTurnoHomeCallout = lazy(() => import("@/components/SegundoTurnoHomeCallout"));
 const PorqueHomeCallout = lazy(() => import("@/components/PorqueHomeCallout"));
 const VideosHomeCallout = lazy(() => import("@/components/VideosHomeCallout"));
 const Hidra = lazy(() => import("@/components/Hidra"));
@@ -51,6 +52,9 @@ const Index = () => {
           </section>
           <section id="dossies" aria-label={t("section.dossies")}>
             <Dossies />
+          </section>
+          <section id="segundo-turno-2026" aria-label="Segundo Turno 2026">
+            <SegundoTurnoHomeCallout />
           </section>
           <section id="por-que" aria-label={t("section.porque")}>
             <PorqueHomeCallout />
