@@ -42,3 +42,12 @@ SEO central com Article, Person e BreadcrumbList; sem novo FAQPage ou Event. Can
 Metadados específicos são aplicados no navegador; crawlers de redes que não executam JavaScript continuam sujeitos à prévia estática geral. Não prometer compartilhamento individualizado nessas redes sem renderização no servidor.
 
 A entrega não publica o projeto: mudanças alcançam o domínio apenas na próxima publicação.
+
+## Verificação da entrega
+
+- Playwright em 390px e 1280px: chamada na home, abertura com rolagem no topo, retorno à mesma seção, PT/EN e artigo INPI existente, sem erros de execução ou rolagem lateral.
+- Gráfico renderizado, alternativa textual completa e tabela com foco e rolagem horizontal contida no celular. Aviso de arquivo validado com relógio posterior ao prazo.
+- Article único na nova rota, autor correto, canônico por idioma e tipo social WebP. Marcador de gerenciamento no fallback de tipo de imagem evita duplicata conflitante JPEG/WebP.
+- Sitemap válido com 63 URLs únicas; robots, sitemap e llms respondem 200. Datas antigas preservadas: nenhuma geração automática ou fallback de build identificado.
+- Três capas hospedadas responderam 200 como image/webp. No teste local, o caminho de infraestrutura de assets foi encaminhado ao domínio oficial apenas no script de teste, pois o Vite puro retorna HTML nesse caminho; os arquivos hospedados reais foram usados, sem imagens simuladas.
+- ESLint dos arquivos TypeScript alterados sem erros; compilação automática sem erros.
