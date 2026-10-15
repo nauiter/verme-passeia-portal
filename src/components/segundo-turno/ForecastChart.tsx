@@ -30,13 +30,13 @@ const ForecastChart = () => {
                 if (!active || !point) return null;
                 return <div className="border border-border bg-background p-3 font-mono text-xs text-foreground space-y-2 max-w-60">
                   <p>{point.label}</p>
-                  <p>Flávio Bolsonaro: {formatForecastPercent(point.flavio / 100, language)}</p>
-                  <p>Lula: {formatForecastPercent(point.lula / 100, language)}</p>
+                  <p className="text-candidate-flavio">Flávio Bolsonaro: {formatForecastPercent(point.flavio / 100, language)}</p>
+                  <p className="text-candidate-lula">Lula: {formatForecastPercent(point.lula / 100, language)}</p>
                 </div>;
               }}
             />
-            <Line name="Flávio Bolsonaro" type="linear" dataKey="flavio" stroke="hsl(var(--accent))" strokeWidth={2.5} dot={{ r: 4 }} isAnimationActive={false} />
-            <Line name="Lula" type="linear" dataKey="lula" stroke="hsl(var(--foreground))" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 3 }} isAnimationActive={false} />
+            <Line name="Flávio Bolsonaro" type="linear" dataKey="flavio" stroke="hsl(var(--candidate-flavio))" strokeWidth={2.5} dot={{ r: 4, fill: "hsl(var(--candidate-flavio))" }} isAnimationActive={false} />
+            <Line name="Lula" type="linear" dataKey="lula" stroke="hsl(var(--candidate-lula))" strokeWidth={2} strokeDasharray="6 4" dot={{ r: 3, fill: "hsl(var(--candidate-lula))" }} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -44,8 +44,8 @@ const ForecastChart = () => {
         {forecastStages.map((stage, index) => (
           <li key={stage.label.pt} className="border-t border-border/40 pt-3 space-y-2">
             <p className="text-foreground">{String(index + 1).padStart(2, "0")} · {stage.label[language]}</p>
-            <p>Flávio Bolsonaro {formatForecastPercent(stage.probability, language)}</p>
-            <p>Lula {formatForecastPercent(1 - stage.probability, language)}</p>
+            <p className="text-candidate-flavio">Flávio Bolsonaro {formatForecastPercent(stage.probability, language)}</p>
+            <p className="text-candidate-lula">Lula {formatForecastPercent(1 - stage.probability, language)}</p>
           </li>
         ))}
       </ol>

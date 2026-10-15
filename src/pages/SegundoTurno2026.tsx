@@ -47,11 +47,11 @@ const SegundoTurno2026 = () => {
               <p className={paragraphClass}>{en ? "The submitted scenario assigns Flávio Bolsonaro (PL) a 74.5% chance of defeating Lula (PT) in the October 25 runoff. Lula has 25.5%. The first-round leader received 47.03% of valid votes, but a lead is not an outcome." : "O cenário enviado atribui a Flávio Bolsonaro (PL) 74,5% de chance de vencer Lula (PT) no segundo turno de 25/10. Lula tem 25,5%. O líder do primeiro turno recebeu 47,03% dos votos válidos, mas vantagem não é resultado."}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 border-y border-border/40">
                 <div className="py-7 sm:pr-8 border-b sm:border-b-0 sm:border-r border-border/40">
-                  <p className="font-sans text-5xl md:text-6xl font-bold text-accent tabular-nums">{pct(forecast.probability)}</p>
+                  <p className="font-sans text-5xl md:text-6xl font-bold text-candidate-flavio tabular-nums">{pct(forecast.probability)}</p>
                   <p className="font-mono text-base mt-3">Flávio Bolsonaro <span className="text-muted-foreground">(PL)</span></p>
                 </div>
                 <div className="py-7 sm:pl-8">
-                  <p className="font-sans text-5xl md:text-6xl font-bold tabular-nums">{pct(1 - forecast.probability)}</p>
+                  <p className="font-sans text-5xl md:text-6xl font-bold text-candidate-lula tabular-nums">{pct(1 - forecast.probability)}</p>
                   <p className="font-mono text-base mt-3">Lula <span className="text-muted-foreground">(PT)</span></p>
                 </div>
               </div>
@@ -77,9 +77,9 @@ const SegundoTurno2026 = () => {
                   <thead className="bg-card text-foreground"><tr><th scope="col" className="p-4">{en ? "Factor" : "Fator"}</th><th scope="col" className="p-4 text-right">{en ? "Weight" : "Peso"}</th><th scope="col" className="p-4 text-right">Flávio</th></tr></thead>
                   <tbody>{forecastFactors.map((factor) => <tr key={factor.title.pt} className="border-t border-border/40 align-top">
                     <th scope="row" className="p-4 font-normal max-w-xl"><span className="block text-foreground mb-2 font-bold">{factor.title[language]}</span><span className="text-foreground/80 leading-relaxed">{factor.text[language]}</span></th>
-                    <td className="p-4 text-right tabular-nums">{factor.weight.toLocaleString(en ? "en-US" : "pt-BR", { minimumFractionDigits: 2 })}</td><td className="p-4 text-right tabular-nums whitespace-nowrap">{pct(factor.probability)}</td>
+                    <td className="p-4 text-right tabular-nums">{factor.weight.toLocaleString(en ? "en-US" : "pt-BR", { minimumFractionDigits: 2 })}</td><td className="p-4 text-right tabular-nums whitespace-nowrap text-candidate-flavio">{pct(factor.probability)}</td>
                   </tr>)}</tbody>
-                  <tfoot className="border-t-2 border-accent/50"><tr><th scope="row" className="p-4">{en ? "Final supplied scenario, after discount" : "Cenário final informado, após desconto"}</th><td className="p-4 text-right">∅</td><td className="p-4 text-right font-bold text-accent">{pct(forecast.probability)}</td></tr></tfoot>
+                  <tfoot className="border-t-2 border-accent/50"><tr><th scope="row" className="p-4">{en ? "Final supplied scenario, after discount" : "Cenário final informado, após desconto"}</th><td className="p-4 text-right">∅</td><td className="p-4 text-right font-bold text-candidate-flavio">{pct(forecast.probability)}</td></tr></tfoot>
                 </table>
               </div>
               <p className="font-mono text-sm text-foreground/80 leading-relaxed">{en ? "Weights above 1 favor Flávio in the supplied sequence; weights below 1 reduce his odds. The final value includes a 10.48 percentage point discount from 84.94% to 74.46%. The source does not specify how that discount was calibrated." : "Pesos acima de 1 favorecem Flávio na sequência informada; abaixo de 1 reduzem sua chance. O valor final inclui desconto de 10,48 pontos percentuais, de 84,94% para 74,46%. A fonte não especifica como esse desconto foi calibrado."}</p>

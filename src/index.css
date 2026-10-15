@@ -34,6 +34,10 @@ All colors MUST be HSL.
     --accent: 40 20% 70%;
     --accent-foreground: 220 15% 8%;
 
+    /* Candidate data colors, independent of editorial accents */
+    --candidate-flavio: 145 60% 62%;
+    --candidate-lula: 0 80% 72%;
+
     --destructive: 0 62% 45%;
     --destructive-foreground: 40 10% 92%;
 
