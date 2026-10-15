@@ -5,3 +5,8 @@
 - [x] Integrar rota, SEO, sitemap e resumo para IAs.
 - [x] Documentar manutenção e decisões estruturais.
 - [x] Verificar navegação, idiomas e telas pequenas e grandes.
+
+## Cores dos candidatos
+
+- [x] Aplicar verde para Flávio e vermelho para Lula nos dados e no gráfico.
+- [x] Validar contraste, idiomas e apresentação em telas pequenas e grandes.
