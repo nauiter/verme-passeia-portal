@@ -20,7 +20,7 @@ const ForecastChart = () => {
       </figcaption>
       <div className="h-64 md:h-80 w-full min-w-0" aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={points} margin={{ top: 16, right: 16, bottom: 8, left: 0 }}>
+          <LineChart data={points} margin={{ top: 16, right: 16, bottom: 8, left: 12 }}>
             <CartesianGrid stroke="hsl(var(--border))" vertical={false} />
             <XAxis dataKey="step" stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
             <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} width={42} tickFormatter={(v: number) => `${v}%`} stroke="hsl(var(--muted-foreground))" tickLine={false} axisLine={false} />
