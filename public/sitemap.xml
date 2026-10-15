@@ -34,6 +34,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Dossiê eleitoral: registro editorial de 15/10/2026 -->
+  <url>
+    <loc>https://overmepasseia.com.br/segundo-turno-2026</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Vídeos -->
   <url>
     <loc>https://overmepasseia.com.br/videos</loc>

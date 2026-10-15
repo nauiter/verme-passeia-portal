@@ -53,6 +53,9 @@ const Index = () => {
           <section id="dossies" aria-label={t("section.dossies")}>
             <Dossies />
           </section>
+          <section id="segundo-turno-2026" aria-label="Segundo Turno 2026">
+            <SegundoTurnoHomeCallout />
+          </section>
           <section id="por-que" aria-label={t("section.porque")}>
             <PorqueHomeCallout />
           </section>

@@ -49,7 +49,8 @@ const SEO = ({
   const enUrl = `${ptUrl}?lang=en`;
   const fullUrl = language === "en" ? enUrl : ptUrl;
   const siteName = getSiteName(language);
-  const ogImage = image ? `${SITE_BASE_URL}${image}` : OG_IMAGE_URL;
+  const ogImage = image ? new URL(image, SITE_BASE_URL).href : OG_IMAGE_URL;
+  const ogImageType = new URL(ogImage).pathname.endsWith(".webp") ? "image/webp" : "image/jpeg";
 
   const schemas = buildPageSchemas({
 
@@ -62,6 +63,7 @@ const SEO = ({
     tags,
     wordCount,
     mentions,
+    image: ogImage,
   });
 
   return (
@@ -96,7 +98,7 @@ const SEO = ({
       <meta name="twitter:creator" content={TWITTER_HANDLE} />
 
       <meta property="og:image:secure_url" content={ogImage} />
-      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:type" content={ogImageType} />
 
       <meta name="theme-color" content="#1a1d24" />
       <meta name="author" content={siteName} />

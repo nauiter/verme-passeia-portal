@@ -20,7 +20,7 @@ const SegundoTurno2026 = () => {
   const pct = (p: number) => formatForecastPercent(p, language);
   return (
     <>
-      <SEO title={`${forecast.title[language]} | Nauiter Master`} description={forecast.description[language]} path={forecast.path} type="article" publishedTime={`${forecast.date}T00:00:00-03:00`} modifiedTime={`${forecast.date}T00:00:00-03:00`} image={forecast.cover} />
+      <SEO title={`${forecast.title[language]} | Nauiter Master`} description={forecast.description[language]} path={forecast.path} type="article" publishedTime={`${forecast.date}T00:00:00-03:00`} modifiedTime={`${forecast.date}T00:00:00-03:00`} image={forecast.share} />
       <div className="min-h-screen bg-background text-foreground">
         <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-28 md:pt-32 pb-16">
           <Breadcrumb items={[{ label: en ? "2026 runoff" : "Segundo Turno 2026" }]} />

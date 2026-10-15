@@ -21,6 +21,7 @@ export interface SchemaContext {
   tags: string[];
   wordCount?: number;
   mentions: string[];
+  image?: string;
 }
 
 type Schema = Record<string, unknown>;
@@ -413,6 +414,27 @@ const buildComunidadeSchema = ({ language, path, title, description }: SchemaCon
   };
 };
 
+const buildForecastArticleSchema = (ctx: SchemaContext): Schema | null => {
+  if (ctx.path !== "/segundo-turno-2026") return null;
+  const url = `${getFullUrl(ctx.path)}${ctx.language === "en" ? "?lang=en" : ""}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    "headline": ctx.title,
+    "description": ctx.description,
+    "author": authorRefWithUrl,
+    "publisher": { "@type": "Organization", "name": getSiteName(ctx.language), "url": SITE_BASE_URL },
+    "datePublished": ctx.publishedTime,
+    "dateModified": ctx.modifiedTime,
+    "inLanguage": getInLanguage(ctx.language),
+    "mainEntityOfPage": url,
+    "url": url,
+    "image": ctx.image || OG_IMAGE_URL,
+    "genre": ctx.language === "en" ? "Electoral analysis" : "Análise eleitoral",
+  };
+};
+
 export const buildPageSchemas = (ctx: SchemaContext): Schema[] =>
   [
     buildWebsiteSchema(ctx),
@@ -430,4 +452,5 @@ export const buildPageSchemas = (ctx: SchemaContext): Schema[] =>
     buildPorqueArticleSchema(ctx),
     buildAutorProfileSchema(ctx),
     buildComunidadeSchema(ctx),
+    buildForecastArticleSchema(ctx),
   ].filter((schema): schema is Schema => schema !== null);
