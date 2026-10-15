@@ -1,5 +1,6 @@
 import cover from "@/assets/segundo-turno-2026.webp.asset.json";
 import coverSmall from "@/assets/segundo-turno-2026-800w.webp.asset.json";
+import share from "@/assets/segundo-turno-2026-share.webp.asset.json";
 
 type Bilingual = { pt: string; en: string };
 
@@ -12,6 +13,7 @@ export const forecast = {
   base: 0.7538,
   cover: cover.url,
   coverSmall: coverSmall.url,
+  share: share.url,
   title: {
     pt: "Segundo Turno 2026: pesquisas, cenário e previsão",
     en: "Brazil's 2026 runoff: polls, outlook and forecast",

@@ -13,6 +13,7 @@ const Reflections = lazy(() => import("@/components/Reflections"));
 const About = lazy(() => import("@/components/About"));
 const Manifestos = lazy(() => import("@/components/Manifestos"));
 const Dossies = lazy(() => import("@/components/Dossies"));
+const SegundoTurnoHomeCallout = lazy(() => import("@/components/SegundoTurnoHomeCallout"));
 const PorqueHomeCallout = lazy(() => import("@/components/PorqueHomeCallout"));
 const VideosHomeCallout = lazy(() => import("@/components/VideosHomeCallout"));
 const Hidra = lazy(() => import("@/components/Hidra"));
