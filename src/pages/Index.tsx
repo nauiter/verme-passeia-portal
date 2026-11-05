@@ -14,7 +14,6 @@ const About = lazy(() => import("@/components/About"));
 const Manifestos = lazy(() => import("@/components/Manifestos"));
 const Dossies = lazy(() => import("@/components/Dossies"));
 const SegundoTurnoHomeCallout = lazy(() => import("@/components/SegundoTurnoHomeCallout"));
-const ONomeHomeCallout = lazy(() => import("@/components/ONomeHomeCallout"));
 const PorqueHomeCallout = lazy(() => import("@/components/PorqueHomeCallout"));
 const VideosHomeCallout = lazy(() => import("@/components/VideosHomeCallout"));
 const Hidra = lazy(() => import("@/components/Hidra"));
@@ -39,9 +38,6 @@ const Index = () => {
           <Hero />
         </section>
         <Suspense fallback={<LoadingSkeleton />}>
-          <section id="o-nome" aria-label="O nome">
-            <ONomeHomeCallout />
-          </section>
           <section id="quotes" aria-label={t("section.quotes")}>
             <Quotes />
           </section>

@@ -15,8 +15,8 @@ export const oNomeMeta = {
   kicker: { pt: "Origem", en: "Origin" } as B,
   title: { pt: "O significado do nome", en: "The meaning of the name" } as B,
   intro: {
-    pt: "O Verme Passeia é um canal e um portal criados por Nauiter Master. O nome vem de uma música de 1974. E carrega uma ideia simples: o pequeno continua andando, mesmo quando tudo em volta foi feito para esmagar.",
-    en: "O Verme Passeia (The Walking Worm) is a channel and portal created by Nauiter Master. The name comes from a 1974 song. It carries a simple idea: the small keeps walking, even when everything around it was built to crush.",
+    pt: "O Verme Passeia é um canal e um portal criados por Nauiter Master. Carrega uma ideia simples: o pequeno continua andando, mesmo quando tudo em volta foi feito para esmagar.",
+    en: "O Verme Passeia (The Walking Worm) is a channel and portal created by Nauiter Master. It carries a simple idea: the small keeps walking, even when everything around it was built to crush.",
   } as B,
   keywords: ["o verme passeia", "o verme passeia significado", "o verme passeia na lua cheia significado", "flores astrais secos e molhados", "significado flores astrais", "canal o verme passeia", "Nauiter Master"],
 };
