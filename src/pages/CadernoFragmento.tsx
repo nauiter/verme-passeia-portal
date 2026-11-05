@@ -2,6 +2,7 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import SEO from "@/components/SEO";
+import FragmentoVideo from "@/components/caderno/FragmentoVideo";
 import { AUTHOR_NAME } from "@/lib/seo/constants";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import FooterNauiterMaster from "@/components/shared/FooterNauiterMaster";
@@ -144,6 +145,10 @@ const CadernoFragmento = () => {
               <span className="text-muted-foreground/60"> · <time dateTime={fragmento.data}>{fragmento.data}</time></span>
             </p>
           </header>
+
+          {fragmento.videoUrl && (
+            <FragmentoVideo url={fragmento.videoUrl} title={fragmento.titulo[language]} language={language} />
+          )}
 
           <article className="space-y-6">
             {blocos.map((bloco, index) => (
