@@ -36,7 +36,7 @@ const Caderno = () => {
           </Link>
 
           <header className="mb-16">
-            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[0.15em] uppercase text-foreground mb-4">
+            <h1 className="type-h1 mb-4">
               {t("caderno.title")}
             </h1>
             <p className="font-mono text-base text-muted-foreground">

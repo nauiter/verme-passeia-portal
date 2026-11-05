@@ -52,7 +52,7 @@ const LegalPageLayout = ({
               Voltar para Home
             </Button>
           </Link>
-          <h1 className="text-4xl font-bold mb-8">{heading}</h1>
+          <h1 className="type-h1-long uppercase mb-8">{heading}</h1>
 
           <section className="space-y-6 text-foreground/80">{children}</section>
 

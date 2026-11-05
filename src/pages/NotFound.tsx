@@ -34,7 +34,7 @@ const NotFound = () => {
           </div>
           
           <div className="space-y-6">
-            <h2 className="font-sans text-2xl md:text-4xl font-bold tracking-wider uppercase text-foreground">
+            <h2 className="font-sans text-2xl md:text-4xl font-bold tracking-[0.15em] uppercase text-foreground">
               {t("notFound.heading")}
             </h2>
             <p className="font-mono text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto italic">

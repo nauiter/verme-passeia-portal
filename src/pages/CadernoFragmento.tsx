@@ -119,7 +119,7 @@ const CadernoFragmento = () => {
             <span className="font-mono text-xs text-accent tracking-widest uppercase block mb-4">
               {fragmento.numero}
             </span>
-            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold tracking-[0.15em] uppercase text-foreground mb-4">
+            <h1 className="type-h1-long uppercase mb-4">
               {fragmento.titulo[language]}
             </h1>
             <p className="font-mono text-base md:text-lg italic text-muted-foreground mb-6">

@@ -32,12 +32,12 @@ const VideoCard = ({ video }: { video: VideoRegistro }) => {
               <Play className="h-6 w-6" aria-hidden="true" />
             </span>
           </span>
-          <span className="absolute bottom-2 right-2 bg-background/85 px-2 py-0.5 font-mono text-[11px] text-foreground/90">
+          <span className="absolute bottom-2 right-2 bg-background/85 px-2 py-0.5 font-mono text-xs text-foreground/90">
             {video.duration}
           </span>
         </button>
         <div className="flex flex-1 flex-col gap-3 p-5">
-          <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-accent">
+          <span className="font-mono text-xs tracking-[0.25em] uppercase text-accent">
             {videoCategories[video.category][language]}
           </span>
           <h3 className="font-sans text-base font-bold leading-snug text-foreground">{video.title}</h3>

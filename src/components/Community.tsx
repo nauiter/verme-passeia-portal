@@ -114,7 +114,7 @@ const Community = () => {
                       <p className="font-sans text-xs sm:text-sm font-bold tracking-wider uppercase text-foreground mb-1 transition-all duration-300 group-hover:text-accent">
                         {link.name}
                       </p>
-                      <p className="font-mono text-[10px] sm:text-xs text-white/70 group-hover:text-foreground transition-colors duration-300">
+                      <p className="font-mono text-xs text-white/70 group-hover:text-foreground transition-colors duration-300">
                         {link.label}
                       </p>
                     </div>

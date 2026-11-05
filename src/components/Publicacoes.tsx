@@ -47,7 +47,7 @@ const Publicacoes = () => {
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent pointer-events-none" />
-            <span className="absolute top-4 left-4 font-mono text-[10px] tracking-[0.2em] uppercase bg-background/80 text-accent border border-accent/30 px-3 py-1">
+            <span className="absolute top-4 left-4 font-mono text-xs tracking-[0.2em] uppercase bg-background/80 text-accent border border-accent/30 px-3 py-1">
               {t("publicacoes.badge")}
             </span>
           </div>

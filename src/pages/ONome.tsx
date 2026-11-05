@@ -51,7 +51,7 @@ const ONome = () => {
                   <Moon className="w-4 h-4" aria-hidden="true" />
                   {oNomeMeta.kicker[language]}
                 </span>
-                <h1 className="font-sans text-4xl sm:text-5xl md:text-7xl font-bold tracking-[0.12em] uppercase text-foreground leading-none">
+                <h1 className="type-h1">
                   {en ? "The Walking Worm" : "O Verme Passeia"}
                   <span className="block mt-4 text-2xl sm:text-3xl md:text-4xl text-foreground/70">
                     {oNomeMeta.title[language]}
