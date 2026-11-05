@@ -43,7 +43,7 @@ const ContentBlock = ({ block, index, total }: { block: PorqueBlock; index: numb
       </div>
 
       <div className="space-y-4">
-        <h2 className="font-sans text-2xl md:text-4xl font-bold tracking-[0.12em] uppercase text-foreground leading-tight">
+        <h2 className="font-sans text-2xl md:text-4xl font-bold tracking-[0.15em] uppercase text-foreground leading-tight">
           {block.title[language]}
         </h2>
         <p className="font-mono text-base md:text-lg text-accent/90 leading-relaxed">
@@ -118,7 +118,7 @@ const PorQue = () => {
                   <span className="font-mono text-xs tracking-[0.25em] uppercase text-accent block">
                     {porqueMeta.kicker[language]}
                   </span>
-                  <h1 className="font-sans text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-[0.12em] uppercase text-foreground leading-none">
+                  <h1 className="type-h1">
                     {porqueMeta.title[language]}
                   </h1>
                   <p className="font-mono text-base md:text-xl text-foreground/75 leading-relaxed max-w-3xl">
@@ -201,7 +201,7 @@ const PorQue = () => {
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {porqueSources.map((source) => (
-                      <span key={source} className="inline-flex items-center gap-1 border border-border/50 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-foreground/70">
+                      <span key={source} className="inline-flex items-center gap-1 border border-border/50 px-2 py-1 font-mono text-xs uppercase tracking-[0.16em] text-foreground/70">
                         <CircleDot className="w-2.5 h-2.5 text-accent" aria-hidden="true" />
                         {source}
                       </span>

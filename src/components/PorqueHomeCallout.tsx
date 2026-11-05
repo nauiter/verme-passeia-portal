@@ -20,7 +20,7 @@ const PorqueHomeCallout = () => {
             <div className="absolute inset-x-0 top-1/2 h-px bg-accent/20" />
             <div className="absolute inset-y-0 left-1/2 w-px bg-accent/20" />
             <HelpCircle className="w-20 h-20 text-accent/70" aria-hidden="true" />
-            <span className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.25em] uppercase text-muted-foreground">
+            <span className="absolute bottom-5 left-5 font-mono text-xs tracking-[0.25em] uppercase text-muted-foreground">
               {label}
             </span>
           </div>

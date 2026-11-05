@@ -30,7 +30,7 @@ const SegundoTurno2026 = () => {
           <article>
             <header className="space-y-6 mb-10">
               <p className="font-mono text-xs text-accent uppercase">Silo 18 · {en ? "Predictive scenario" : "Cenário preditivo"} · {forecast.id}</p>
-              <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold leading-tight break-words">{forecast.title[language]}</h1>
+              <h1 className="type-h1-long">{forecast.title[language]}</h1>
               <p className={paragraphClass}>{forecast.intro[language]}</p>
               <p className="font-mono text-sm text-foreground/80 flex flex-wrap gap-x-2 gap-y-1">
                 <span>{en ? "Analysis and direction:" : "Análise e direção:"}</span><Link to="/autor" rel="author" className="text-accent underline underline-offset-4">Nauiter Master</Link><span aria-hidden="true">·</span><time dateTime={forecast.date}>15/10/2026</time>

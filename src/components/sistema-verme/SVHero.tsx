@@ -27,7 +27,7 @@ const SVHero = () => {
           Não é mais um curso de YouTube
         </span>
 
-        <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[0.05em] text-foreground leading-tight mb-8">
+        <h1 className="type-h1-long mb-8">
           Sistema completo de produção de conteúdo para criadores solo
         </h1>
 

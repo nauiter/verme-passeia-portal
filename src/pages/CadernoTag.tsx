@@ -60,7 +60,7 @@ const CadernoTag = () => {
             <span className="font-mono text-xs text-accent tracking-widest uppercase block mb-4">
               {language === "en" ? "TAG" : "ETIQUETA"}
             </span>
-            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold tracking-[0.15em] uppercase text-foreground mb-4">
+            <h1 className="type-h1 mb-4">
               {tagLabel}
             </h1>
             <p className="font-mono text-base text-muted-foreground">

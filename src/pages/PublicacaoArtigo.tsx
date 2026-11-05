@@ -103,7 +103,7 @@ const PublicacaoArtigo = () => {
             <span className="font-mono text-xs text-accent tracking-[0.2em] uppercase block mb-6">
               {artigo.kicker[language]}
             </span>
-            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[0.05em] text-foreground leading-tight mb-6">
+            <h1 className="type-h1-long mb-6">
               {artigo.titulo[language]}
             </h1>
             <p className="font-mono text-base md:text-lg text-foreground/70 leading-relaxed">

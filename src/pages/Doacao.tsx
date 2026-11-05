@@ -28,7 +28,7 @@ const Doacao = () => {
 
           <div className="flex flex-col md:flex-row gap-12 items-center md:items-start">
             <div className="md:w-3/5 space-y-6 text-center md:text-left">
-              <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.15em] uppercase text-foreground">
+              <h1 className="type-h1">
                 {t("donation.title")}
               </h1>
               <div className="w-16 h-px bg-accent mx-auto md:mx-0" />

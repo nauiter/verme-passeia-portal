@@ -78,10 +78,6 @@ const TopNavigation = () => {
 
           {/* Desktop-only section links */}
           <div className="hidden md:flex items-center gap-4 md:gap-5">
-            <SectionLink id="manifestos" labelKey="nav.mandamentos" />
-            <span className="text-border/50">|</span>
-            <SectionLink id="dossies" labelKey="nav.dossies" />
-            <span className="text-border/50">|</span>
             <Link
               to="/videos"
               className={`uppercase transition-colors duration-300 ${
@@ -89,15 +85,6 @@ const TopNavigation = () => {
               }`}
             >
               {language === "en" ? "Videos" : "Vídeos"}
-            </Link>
-            <span className="text-border/50">|</span>
-            <Link
-              to="/o-nome"
-              className={`uppercase transition-colors duration-300 ${
-                location.pathname === "/o-nome" ? "text-accent" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {language === "en" ? "The name" : "O nome"}
             </Link>
             <span className="text-border/50">|</span>
           </div>

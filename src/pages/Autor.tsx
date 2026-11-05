@@ -31,7 +31,7 @@ const Autor = () => {
             <span className="font-mono text-xs text-accent tracking-widest uppercase block">
               {en ? "Author" : "Autor"}
             </span>
-            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold tracking-[0.15em] uppercase text-foreground">
+            <h1 className="type-h1">
               {AUTHOR_NAME}
             </h1>
             <div className="w-16 h-px bg-accent" />

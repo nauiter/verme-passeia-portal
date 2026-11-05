@@ -105,7 +105,7 @@ const Dossies = () => {
                   <div className="flex items-center justify-between mb-4 min-h-[40px]">
                     <div className="flex items-center gap-2">
                       <Lock className="w-5 h-5 text-destructive/70" />
-                      <span className="font-mono text-[10px] sm:text-xs font-bold text-destructive uppercase tracking-widest border border-destructive/40 px-2 py-0.5">
+                      <span className="font-mono text-xs font-bold text-destructive uppercase tracking-widest border border-destructive/40 px-2 py-0.5">
                         {t("dossies.topSecret")}
                       </span>
                     </div>

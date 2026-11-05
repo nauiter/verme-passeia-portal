@@ -62,7 +62,7 @@ const Videos = () => {
             <span className="font-mono text-xs tracking-[0.25em] uppercase text-accent">
               {en ? "[ Video records ]" : "[ Registros em vídeo ]"}
             </span>
-            <h1 className="font-sans text-4xl md:text-6xl font-bold tracking-[0.15em] uppercase">
+            <h1 className="type-h1">
               {en ? "Videos" : "Vídeos"}
             </h1>
             <p className="font-mono text-base md:text-lg text-foreground/75 max-w-2xl">

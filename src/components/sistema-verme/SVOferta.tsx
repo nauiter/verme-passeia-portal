@@ -17,7 +17,7 @@ const SVOferta = () => {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           }`}
         >
-          <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.05em] text-foreground leading-tight mb-6">
+          <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.15em] text-foreground leading-tight mb-6">
             O primeiro passo para a transformação será dado agora.
           </h2>
           <p className="font-mono text-sm sm:text-base text-muted-foreground leading-relaxed mb-12">
