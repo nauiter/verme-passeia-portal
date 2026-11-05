@@ -1,12 +1,13 @@
-# Segundo Turno 2026
+# Roadmap
 
-- [x] Integrar dados bilíngues, capa e ressalvas editoriais verificadas.
-- [x] Criar página, gráfico acessível e chamada após Dossiês.
-- [x] Integrar rota, SEO, sitemap e resumo para IAs.
-- [x] Documentar manutenção e decisões estruturais.
-- [x] Verificar navegação, idiomas e telas pequenas e grandes.
+## Revisão pré-deploy (05/11/2026)
 
-## Cores dos candidatos
+- [x] Conferir erros, páginas no celular e computador, PT e EN.
+- [x] Confirmar remoção completa do Segundo Turno.
+- [x] Validar sitemap, robots, llms.txt e canonical.
 
-- [x] Aplicar verde para Flávio e vermelho para Lula nos dados e no gráfico.
-- [x] Validar contraste, idiomas e apresentação em telas pequenas e grandes.
+## Pendências do usuário
+
+- [ ] Datas de publicação dos vídeos.
+- [ ] URL do vídeo "Por quê?" quando for ao ar.
+- [ ] Reenviar o sitemap no Google Search Console após publicar.
