@@ -52,6 +52,12 @@ const Autor = () => {
             </div>
           </header>
 
+          <p className="font-mono text-sm text-foreground/75 leading-relaxed mb-12">
+            {en ? "Why this name? " : "Por que esse nome? "}
+            <Link to="/o-nome" className="text-accent hover:underline">
+              {en ? "The meaning of The Walking Worm" : "O significado de O Verme Passeia"}
+            </Link>
+          </p>
           <h2 className="font-sans text-xl md:text-2xl font-bold tracking-[0.15em] uppercase text-foreground mb-8">
             {en ? "Notebooks by Nauiter Master" : "Cadernos de Nauiter Master"}
           </h2>
