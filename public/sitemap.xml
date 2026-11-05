@@ -28,6 +28,12 @@
 
   <!-- Por quê? -->
   <url>
+    <loc>https://overmepasseia.com.br/o-nome</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://overmepasseia.com.br/por-que</loc>
     <lastmod>2026-09-22</lastmod>
     <changefreq>monthly</changefreq>
