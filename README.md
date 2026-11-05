@@ -14,7 +14,6 @@ O projeto é uma **Single Page Application (SPA)** bilíngue (PT-BR / EN) com qu
 - **Caderno do Verme (`/caderno`):** arquivo editorial de fragmentos filosóficos, com página por fragmento (`/caderno/:slug`) e por tag (`/caderno/tag/:tag`). Ver `docs/PROTOCOLO_DE_REGISTRO.md` para o fluxo de publicação de novos fragmentos.
 - **Publicações (`/publicacoes/:slug`):** artigos/aparições de Nauiter Master fora do domínio do Verme.
 - **Por quê? (`/por-que`):** dossiê editorial sobre medo manufaturado e falácias lógicas, com chamada dedicada na home. O vídeo ainda não foi publicado; a página mostra um espaço reservado. Ver `docs/POR_QUE.md`.
-- **Segundo Turno 2026 (`/segundo-turno-2026`):** registro eleitoral de 15/10/2026, com cenário autoral, gráfico, fontes e limitações metodológicas. Chamada após Dossiês; sem atualização automática dos números. Ver `docs/SEGUNDO_TURNO_2026.md`.
 - **O nome (`/o-nome`):** significado de O Verme Passeia (Flores Astrais, Secos & Molhados II, 1974), três leituras, FAQ visível e chamada curta na home. Schema Article com MusicComposition; sem FAQPage por regra do projeto. Dados em `src/data/oNome.ts`.
 - **Vídeos (`/videos`):** acervo curado do canal @overmepasseia com filtro por categoria, player que só carrega ao clicar e chamada na home. Ver `docs/VIDEOS.md`.
 - **Autor, Comunidade e Doação (`/autor`, `/comunidade`, `/doacao`):** páginas próprias com SEO dedicado. O Caderno tem hoje 10 fragmentos (001 a 010).

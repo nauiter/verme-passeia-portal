@@ -50,11 +50,6 @@ const Hero = () => {
         </p>
       </div>
       
-      <div className="absolute bottom-8 sm:bottom-12 left-1/2 transform -translate-x-1/2 animate-float" aria-label={t("hero.scrollDown")}>
-        <div className="w-5 sm:w-6 h-8 sm:h-10 border-2 border-muted-foreground/50 rounded-full flex justify-center p-2 transition-all duration-300 hover:border-accent/70">
-          <div className="w-1 h-2 sm:h-3 bg-accent/70 rounded-full animate-[float_3s_ease-in-out_infinite]" aria-hidden="true"></div>
-        </div>
-      </div>
     </section>
   );
 };

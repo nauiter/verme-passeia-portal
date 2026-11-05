@@ -25,7 +25,6 @@ import BackgroundMusic from "./components/BackgroundMusic";
 import ScrollToTop from "./components/ScrollToTop";
 import LoadingSkeleton from "./components/LoadingSkeleton";
 
-const SegundoTurno2026 = lazy(() => import("./pages/SegundoTurno2026"));
 
 const queryClient = new QueryClient();
 
@@ -49,7 +48,6 @@ const App = () => (
             <Route path="/sistema-verme" element={<SistemaVerme />} />
             <Route path="/por-que" element={<PorQue />} />
             <Route path="/o-nome" element={<ONome />} />
-            <Route path="/segundo-turno-2026" element={<Suspense fallback={<LoadingSkeleton />}><SegundoTurno2026 /></Suspense>} />
             <Route path="/doacao" element={<Doacao />} />
             <Route path="/autor" element={<Autor />} />
             <Route path="/comunidade" element={<Comunidade />} />
