@@ -20,6 +20,17 @@ export const videoCategories: Record<VideoCategory, { pt: string; en: string }> 
 
 export const videos: VideoRegistro[] = [
   {
+    youtubeId: "tq0nZa1T4nI",
+    title: "KAKISTOCRACIA: o governo dos piores",
+    duration: "16:04",
+    category: "sociedade",
+    featured: true,
+    hook: {
+      pt: "Existe uma palavra para o governo dos piores. Quase ninguém no Brasil conhece. Mas o sistema que ela descreve, todo mundo paga.",
+      en: "There is a word for the rule of the worst. Almost no one in Brazil knows it. But everyone pays for the system it describes.",
+    },
+  },
+  {
     youtubeId: "JlS0bAOHfzA",
     title: "A Desigualdade Social no Brasil: Um Trabalhador Fala sobre a Realidade",
     duration: "12:15",
