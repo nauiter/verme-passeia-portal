@@ -96,3 +96,7 @@ O componente `BackgroundMusic` é montado uma única vez em `App.tsx` (fora do `
 ---
 
 © 2026 Nauiter Master. Todos os direitos reservados.
+
+## Revisão pré-deploy (05/11/2026)
+
+Treze rotas conferidas em 390px e 1280px, PT e EN: sem overflow, títulos e canonical corretos, `/segundo-turno-2026` retorna 404, sitemap com 68 URLs únicas e XML válido.
