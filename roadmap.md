@@ -6,6 +6,11 @@
 - [x] Confirmar remoção completa do Segundo Turno.
 - [x] Validar sitemap, robots, llms.txt e canonical.
 
+## Revisão geral (02/12/2026)
+
+- [x] 15 páginas, PT e EN, celular e computador, sem erros.
+- [x] Biblioteca de navegação atualizada; bibliotecas sem uso removidas.
+
 ## Pendências do usuário
 
 - [ ] Datas de publicação dos vídeos.
