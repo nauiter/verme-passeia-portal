@@ -6,6 +6,10 @@ Repository for the official portal of O Verme Passeia (The Walking Worm), a work
 
 Live site: overmepasseia.com.br
 
+## Contact form
+
+The Community section on `/` and `/comunidade` includes a bilingual contact form inspired by Nyet Future, adapted to this project's typography and tokens. Submissions are privately stored in Lovable Cloud and trigger an owner notification to the project's Lovable sign-in address. See `docs/CONTATO.md` for access, protection and delivery verification.
+
 ## 🌑 Project Overview
 
 The project is a bilingual (PT-BR / EN) Single Page Application (SPA) with four content fronts:

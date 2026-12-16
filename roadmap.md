@@ -1,5 +1,13 @@
 # Roadmap
 
+## Formulário de contato
+
+- [x] Conferir o formulário do Nyet e adaptar à Comunidade em PT e EN.
+- [x] Criar armazenamento privado e proteção contra abuso.
+- [x] Publicar a função de contato e confirmar mensagem e email reais.
+- [x] Conferir celular, computador, acessibilidade e testes de validação.
+- [x] Atualizar documentação e salvar a entrega.
+
 ## Revisão pré-deploy (05/11/2026)
 
 - [x] Conferir erros, páginas no celular e computador, PT e EN.

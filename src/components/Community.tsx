@@ -6,6 +6,7 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import LazyBackgroundImage from "@/components/shared/LazyBackgroundImage";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { AUTHOR_LINKEDIN_URL } from "@/lib/seo/constants";
+import ContactForm from "@/components/ContactForm";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
   <svg
@@ -140,6 +141,7 @@ const Community = () => {
               {t("community.cta")}
             </a>
           </div>
+          <ContactForm />
         </div>
       </div>
     </section>

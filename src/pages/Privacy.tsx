@@ -12,7 +12,7 @@ const Privacy = () => (
     }}
     path="/privacidade"
     heading="Política de Privacidade"
-    lastUpdated="Janeiro de 2025"
+    lastUpdated="Dezembro de 2026"
   >
     <div>
       <h2 className="text-2xl font-semibold mb-3 text-foreground">1. Informações que Coletamos</h2>
@@ -20,6 +20,11 @@ const Privacy = () => (
         Podemos coletar informações pessoais que você nos fornece voluntariamente ao usar nosso
         site, incluindo nome, endereço de e-mail e outras informações de contato. Também coletamos
         automaticamente informações sobre seu dispositivo e como você interage com nosso site.
+      </p>
+      <p className="mt-3">
+        No formulário de contato, guardamos nome, email, assunto opcional, mensagem e data do envio.
+        Também registramos a página de origem e um identificador protegido do endereço de conexão
+        para impedir abuso, sem guardar o endereço de conexão em texto aberto.
       </p>
     </div>
 
@@ -35,6 +40,12 @@ const Privacy = () => (
         <li>Analisar o uso do site e tendências</li>
         <li>Proteger contra uso fraudulento ou indevido</li>
       </ul>
+      <p className="mt-3">
+        As mensagens de contato são guardadas de forma privada no Lovable Cloud e notificadas
+        ao proprietário do projeto pelo email de acesso à Lovable para permitir uma resposta.
+        O formulário não inscreve você em listas nem envia mensagens promocionais.
+        Se a notificação falhar, a cópia guardada permanece disponível ao proprietário.
+      </p>
     </div>
 
     <div>

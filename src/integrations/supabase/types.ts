@@ -14,13 +14,68 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contact_submissions: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          ip_hash: string
+          is_spam: boolean
+          message: string
+          name: string
+          notification_sent: boolean
+          page_url: string
+          subject: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id: string
+          ip_hash: string
+          is_spam?: boolean
+          message: string
+          name: string
+          notification_sent?: boolean
+          page_url: string
+          subject?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          ip_hash?: string
+          is_spam?: boolean
+          message?: string
+          name?: string
+          notification_sent?: boolean
+          page_url?: string
+          subject?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      store_contact_submission: {
+        Args: {
+          p_email: string
+          p_id: string
+          p_ip_hash: string
+          p_is_spam: boolean
+          p_message: string
+          p_name: string
+          p_page_url: string
+          p_subject: string
+        }
+        Returns: {
+          already_notified: boolean
+          submission_id: string
+          submitted_at: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
