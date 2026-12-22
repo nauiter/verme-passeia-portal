@@ -71,3 +71,5 @@ Guides: [publishing a fragment](docs/PROTOCOLO_DE_REGISTRO.md), [adding videos](
 All rights reserved. The code is public for viewing only. Texts, images and audio may not be reused.
 
 © Nauiter Master
+
+*Sic Mundus Creatus Est*
