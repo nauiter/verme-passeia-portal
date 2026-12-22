@@ -2,7 +2,7 @@
 
 Bilingual editorial portal for critical essays, videos and an archive of ideas.
 
-🇧🇷 Portal editorial bilíngue de ensaios críticos, vídeos e um arquivo de ideias.
+**PT-BR:** Portal editorial bilíngue de ensaios críticos, vídeos e um arquivo de ideias.
 
 > "No applause, no destiny, no purpose... Still, the Worm keeps crawling."
 
