@@ -59,6 +59,14 @@ export const translations: TranslationDictionary = {
     "porque.home.cta": "Entrar no dossiê",
     "porque.home.ctaAria": "Abrir a página Por quê?",
 
+    "ebook.home.aria": "Chamada para o ebook Por Quê? Medo Manufaturado",
+    "ebook.home.kicker": "Dossiê em ebook",
+    "ebook.home.title": "O que ninguém te mostrou",
+    "ebook.home.subtitle": "Existe uma data exata em que o seu dinheiro começou a valer menos. Não foi azar. Não foi o mercado. O resto dessa história, e a fonte real por trás de outros sete medos, está no ebook do Verme.",
+    "ebook.home.cta": "Pegar o ebook",
+    "ebook.home.ctaAria": "Comprar o ebook Por Quê? Medo Manufaturado",
+    "ebook.home.imgAlt": "Capa do ebook Por Quê? Medo Manufaturado",
+
     // Manifestos
     "manifestos.title": "Mandamentos",
     "manifestos.aria": "Os 10 Mandamentos do Verme",
@@ -290,6 +298,14 @@ export const translations: TranslationDictionary = {
     "porque.home.subtitle": "Manufactured fear, logical fallacies and the data showing where panic is product and where risk is concrete.",
     "porque.home.cta": "Enter the dossier",
     "porque.home.ctaAria": "Open the Why? page",
+
+    "ebook.home.aria": "Callout for the ebook Why? Manufactured Fear",
+    "ebook.home.kicker": "Ebook dossier",
+    "ebook.home.title": "What no one showed you",
+    "ebook.home.subtitle": "There is an exact date your money started being worth less. It wasn't bad luck. It wasn't the market. The rest of that story, and the real source behind seven other fears, is in the Worm's ebook.",
+    "ebook.home.cta": "Get the ebook",
+    "ebook.home.ctaAria": "Buy the ebook Why? Manufactured Fear",
+    "ebook.home.imgAlt": "Cover of the ebook Why? Manufactured Fear",
 
     // Manifestos
     "manifestos.title": "Commandments",

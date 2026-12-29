@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, CircleDot, Film, Hash } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CircleDot, Film, Hash } from "lucide-react";
 import SEO from "@/components/SEO";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import FooterNauiterMaster from "@/components/shared/FooterNauiterMaster";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { EBOOK_CHECKOUT_URL } from "@/lib/seo/constants";
 import { porqueBlocks, porqueLogic, porqueMeta, porqueSources, type PorqueBlock } from "@/data/porque";
 
 const MetricGrid = ({ block }: { block: PorqueBlock }) => {
@@ -207,6 +208,26 @@ const PorQue = () => {
                       </span>
                     ))}
                   </div>
+                </div>
+
+                <div className="border border-accent/50 bg-card/30 p-5 space-y-4">
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent">
+                    Ebook
+                  </p>
+                  <p className="font-mono text-sm text-foreground/80 leading-relaxed">
+                    {language === "en"
+                      ? "There is an exact date your money started being worth less. It wasn't bad luck. The rest of that story, and seven other fears, is in the full ebook."
+                      : "Existe uma data exata em que o seu dinheiro começou a valer menos. Não foi azar. O resto dessa história, e outros sete medos, está no ebook completo."}
+                  </p>
+                  <a
+                    href={EBOOK_CHECKOUT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 w-full font-mono text-xs tracking-[0.2em] uppercase text-accent hover:text-accent-foreground hover:bg-accent border border-accent/60 px-4 py-3 hover:border-accent transition-colors duration-300"
+                  >
+                    {language === "en" ? "Get the ebook" : "Pegar o ebook"}
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
                 </div>
               </aside>
 

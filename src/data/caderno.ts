@@ -24,6 +24,10 @@ export interface Fragmento {
   lastmod?: string;
   slug: string;
   videoUrl?: string;
+  cta?: {
+    url: string;
+    label: { pt: string; en: string };
+  };
 }
 
 export interface FragmentoBloco {

@@ -8,6 +8,7 @@ import FloatingParticles from "@/components/FloatingParticles";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 // Lazy load components below the fold
+const EbookHomeCallout = lazy(() => import("@/components/EbookHomeCallout"));
 const Quotes = lazy(() => import("@/components/Quotes"));
 const Reflections = lazy(() => import("@/components/Reflections"));
 const About = lazy(() => import("@/components/About"));
@@ -37,6 +38,9 @@ const Index = () => {
           <Hero />
         </section>
         <Suspense fallback={<LoadingSkeleton />}>
+          <section id="ebook-hero2" aria-label={t("ebook.home.aria")}>
+            <EbookHomeCallout />
+          </section>
           <section id="quotes" aria-label={t("section.quotes")}>
             <Quotes />
           </section>

@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import SEO from "@/components/SEO";
 import FragmentoVideo from "@/components/caderno/FragmentoVideo";
 import { AUTHOR_NAME } from "@/lib/seo/constants";
@@ -155,6 +155,18 @@ const CadernoFragmento = () => {
               <BlocoRenderer key={index} bloco={bloco} />
             ))}
           </article>
+
+          {fragmento.cta && (
+            <a
+              href={fragmento.cta.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-10 inline-flex items-center justify-center gap-2 w-full sm:w-auto font-mono text-xs tracking-[0.2em] uppercase text-accent hover:text-accent-foreground hover:bg-accent border border-accent/60 px-6 py-3 hover:border-accent transition-colors duration-300"
+            >
+              {fragmento.cta.label[language]}
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          )}
 
           <nav className="flex items-center justify-between mt-16 pt-8 border-t border-border" aria-label="Fragment navigation">
             {prevFragmento ? (
