@@ -65,7 +65,7 @@ export const translations: TranslationDictionary = {
     "ebook.home.subtitle": "Existe uma data exata em que o seu dinheiro começou a valer menos. Não foi azar. Não foi o mercado. O resto dessa história, e a fonte real por trás de outros sete medos, está no ebook do Verme.",
     "ebook.home.cta": "Descubra agora",
     "ebook.home.ctaAria": "Descubra agora — o ebook Por Quê? Medo Manufaturado",
-    "ebook.home.pages": "16 capítulos · 20 páginas",
+    "ebook.home.pages": "15 capítulos · 20 páginas",
     "ebook.home.imgAlt": "Capa do ebook Por Quê? Medo Manufaturado",
 
     // Manifestos
@@ -307,7 +307,7 @@ export const translations: TranslationDictionary = {
     "ebook.home.subtitle": "There is an exact date your money started being worth less. It wasn't bad luck. It wasn't the market. The rest of that story, and the real source behind seven other fears, is in the Worm's ebook.",
     "ebook.home.cta": "Find out now",
     "ebook.home.ctaAria": "Find out now — the ebook Why? Manufactured Fear",
-    "ebook.home.pages": "16 chapters · 20 pages",
+    "ebook.home.pages": "15 chapters · 20 pages",
     "ebook.home.imgAlt": "Cover of the ebook Why? Manufactured Fear",
 
     // Manifestos
