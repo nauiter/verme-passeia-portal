@@ -1,11 +1,19 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { useLanguage } from "@/contexts/LanguageContext";
 
+// Páginas onde o controle flutuante atrapalha conteúdo que ocupa o mesmo
+// canto da tela (ex.: o resultado da calculadora). A música em si continua
+// tocando, só o controle visual some nessas rotas.
+const ROTAS_SEM_CONTROLE_VISIVEL = ["/calculadora"];
+
 const BackgroundMusic = () => {
   const { t } = useLanguage();
+  const { pathname } = useLocation();
+  const esconderControle = ROTAS_SEM_CONTROLE_VISIVEL.includes(pathname);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(40);
   const [isAudioLoaded, setIsAudioLoaded] = useState(false);
@@ -147,7 +155,7 @@ const BackgroundMusic = () => {
         </audio>
       )}
 
-      <div className="fixed bottom-8 right-8 z-50 flex items-center gap-3 animate-fade-in">
+      <div className={`fixed bottom-8 right-8 z-50 flex items-center gap-3 animate-fade-in ${esconderControle ? "hidden" : ""}`}>
         {/* Volume Slider */}
         <div className="bg-background/80 backdrop-blur-sm border border-border/20 rounded-md px-4 py-3 transition-all duration-300 hover:bg-background/90 hover:border-border/30">
           <Slider
