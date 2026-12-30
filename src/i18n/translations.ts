@@ -47,8 +47,8 @@ export const translations: TranslationDictionary = {
     "publicacoes.0.kicker": "Artigo • Nauiter Master",
     "publicacoes.0.title": "Do Exército ao INPI: como construí 6 plataformas de IA enquanto servia ao Brasil",
     "publicacoes.0.subtitle": "Mais de 14 anos entre telecomunicações militares, IA e estratégia digital culminam no registro do Avalia Cidade no INPI (BR 51 2025 006241-9).",
-    "publicacoes.0.cta": "Ler artigo",
-    "publicacoes.0.ctaAria": "Ler artigo completo sobre o registro no INPI",
+    "publicacoes.0.cta": "Descubra agora",
+    "publicacoes.0.ctaAria": "Descubra agora — o artigo sobre o registro no INPI",
     "publicacoes.0.imgAlt": "Nauiter Master em palco discursando ao microfone em evento de tecnologia",
 
     // Por quê?
@@ -56,15 +56,16 @@ export const translations: TranslationDictionary = {
     "porque.home.kicker": "Novo dossiê audiovisual",
     "porque.home.title": "Por quê?",
     "porque.home.subtitle": "Medo manufaturado, falácias lógicas e os dados que mostram onde o pânico é produto e onde o risco é concreto.",
-    "porque.home.cta": "Entrar no dossiê",
-    "porque.home.ctaAria": "Abrir a página Por quê?",
+    "porque.home.cta": "Descubra agora",
+    "porque.home.ctaAria": "Descubra agora — o dossiê Por quê",
 
     "ebook.home.aria": "Chamada para o ebook Por Quê? Medo Manufaturado",
     "ebook.home.kicker": "Dossiê em ebook",
     "ebook.home.title": "O que ninguém te mostrou",
     "ebook.home.subtitle": "Existe uma data exata em que o seu dinheiro começou a valer menos. Não foi azar. Não foi o mercado. O resto dessa história, e a fonte real por trás de outros sete medos, está no ebook do Verme.",
     "ebook.home.cta": "Descubra agora",
-    "ebook.home.ctaAria": "Comprar o ebook Por Quê? Medo Manufaturado",
+    "ebook.home.ctaAria": "Descubra agora — o ebook Por Quê? Medo Manufaturado",
+    "ebook.home.pages": "16 capítulos · 20 páginas",
     "ebook.home.imgAlt": "Capa do ebook Por Quê? Medo Manufaturado",
 
     // Manifestos
@@ -206,7 +207,8 @@ export const translations: TranslationDictionary = {
     "caderno.subtitle": "Registros, fragmentos e pesquisas do arquivo.",
     "caderno.back": "Voltar ao Caderno",
     "caderno.readMore": "Ler fragmento",
-    "caderno.teaser": "Acessar o Caderno do Verme",
+    "caderno.teaser": "Descubra agora",
+    "caderno.teaserAria": "Descubra agora — o Caderno do Verme",
     "caderno.prev": "Fragmento anterior",
     "caderno.next": "Próximo fragmento",
 
@@ -287,8 +289,8 @@ export const translations: TranslationDictionary = {
     "publicacoes.0.kicker": "Article • Nauiter Master",
     "publicacoes.0.title": "From the Army to INPI: how I built 6 AI platforms while serving Brazil",
     "publicacoes.0.subtitle": "Over 14 years across military telecom, AI and digital strategy culminate in the Avalia Cidade registration at INPI (BR 51 2025 006241-9).",
-    "publicacoes.0.cta": "Read article",
-    "publicacoes.0.ctaAria": "Read the full article about the INPI registration",
+    "publicacoes.0.cta": "Find out now",
+    "publicacoes.0.ctaAria": "Find out now — the article about the INPI registration",
     "publicacoes.0.imgAlt": "Nauiter Master on stage speaking into a microphone at a technology event",
 
     // Why?
@@ -296,15 +298,16 @@ export const translations: TranslationDictionary = {
     "porque.home.kicker": "New audiovisual dossier",
     "porque.home.title": "Por quê?",
     "porque.home.subtitle": "Manufactured fear, logical fallacies and the data showing where panic is product and where risk is concrete.",
-    "porque.home.cta": "Enter the dossier",
-    "porque.home.ctaAria": "Open the Why? page",
+    "porque.home.cta": "Find out now",
+    "porque.home.ctaAria": "Find out now — the Why? dossier",
 
     "ebook.home.aria": "Callout for the ebook Why? Manufactured Fear",
     "ebook.home.kicker": "Ebook dossier",
     "ebook.home.title": "What no one showed you",
     "ebook.home.subtitle": "There is an exact date your money started being worth less. It wasn't bad luck. It wasn't the market. The rest of that story, and the real source behind seven other fears, is in the Worm's ebook.",
     "ebook.home.cta": "Find out now",
-    "ebook.home.ctaAria": "Buy the ebook Why? Manufactured Fear",
+    "ebook.home.ctaAria": "Find out now — the ebook Why? Manufactured Fear",
+    "ebook.home.pages": "16 chapters · 20 pages",
     "ebook.home.imgAlt": "Cover of the ebook Why? Manufactured Fear",
 
     // Manifestos
@@ -446,7 +449,8 @@ export const translations: TranslationDictionary = {
     "caderno.subtitle": "Records, fragments and research from the archive.",
     "caderno.back": "Back to Notebook",
     "caderno.readMore": "Read fragment",
-    "caderno.teaser": "Access the Worm Notebook",
+    "caderno.teaser": "Find out now",
+    "caderno.teaserAria": "Find out now — the Worm Notebook",
     "caderno.prev": "Previous fragment",
     "caderno.next": "Next fragment",
 

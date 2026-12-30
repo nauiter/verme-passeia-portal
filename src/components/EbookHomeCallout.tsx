@@ -1,5 +1,6 @@
 import ebookCover from "@/assets/ebook-medo-manufaturado.webp";
 import ebookCoverSm from "@/assets/ebook-medo-manufaturado-800w.webp";
+import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { EBOOK_CHECKOUT_URL } from "@/lib/seo/constants";
 
@@ -38,14 +39,18 @@ const EbookHomeCallout = () => {
             <p className="font-mono text-base md:text-lg text-foreground/75 leading-relaxed max-w-2xl">
               {t("ebook.home.subtitle")}
             </p>
+            <p className="font-mono text-xs tracking-[0.2em] uppercase text-muted-foreground">
+              {t("ebook.home.pages")}
+            </p>
             <a
               href={EBOOK_CHECKOUT_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t("ebook.home.ctaAria")}
-              className="inline-block font-sans text-xs sm:text-sm tracking-widest uppercase text-accent hover:text-accent-foreground hover:bg-accent border border-accent/60 px-6 py-3 hover:border-accent transition-colors duration-300"
+              className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm tracking-widest uppercase text-accent hover:text-accent-foreground hover:bg-accent border border-accent/60 px-6 py-3 hover:border-accent transition-colors duration-300"
             >
               {t("ebook.home.cta")}
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>

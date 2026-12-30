@@ -179,6 +179,7 @@ const Dossies = () => {
           >
             <Link
               to="/caderno"
+              aria-label={t("caderno.teaserAria")}
               className="inline-flex items-center gap-2 font-mono text-sm text-accent hover:text-accent/80 border border-accent/30 hover:border-accent/60 px-6 py-3 transition-all duration-300"
             >
               <BookOpen className="w-4 h-4" />
