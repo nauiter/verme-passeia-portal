@@ -15,6 +15,7 @@ import SistemaVerme from "./pages/SistemaVerme";
 import PorQue from "./pages/PorQue";
 import ONome from "./pages/ONome";
 import Doacao from "./pages/Doacao";
+import Calculadora from "./pages/Calculadora";
 import Autor from "./pages/Autor";
 import Comunidade from "./pages/Comunidade";
 import Videos from "./pages/Videos";
@@ -49,6 +50,7 @@ const App = () => (
             <Route path="/por-que" element={<PorQue />} />
             <Route path="/o-nome" element={<ONome />} />
             <Route path="/doacao" element={<Doacao />} />
+            <Route path="/calculadora" element={<Calculadora />} />
             <Route path="/autor" element={<Autor />} />
             <Route path="/comunidade" element={<Comunidade />} />
             <Route path="/videos" element={<Videos />} />
