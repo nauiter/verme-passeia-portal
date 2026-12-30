@@ -416,4 +416,53 @@ export const fragmentos007a010: Fragmento[] = [
     slug: "kakistocracia-o-governo-dos-piores",
     videoUrl: "https://www.youtube.com/watch?v=tq0nZa1T4nI",
   },
+  {
+    id: "012",
+    numero: "FRAGMENTO 012",
+    titulo: {
+      pt: "O Verme Lançou um Dossiê",
+      en: "The Worm Released a Dossier",
+    },
+    subtitulo: {
+      pt: "Existe uma data exata em que o seu dinheiro começou a valer menos",
+      en: "There is an exact date your money started being worth less",
+    },
+    descricao: {
+      pt: "O Verme juntou o vídeo \"Por Quê?\" com a fonte real por trás de cada dado citado, mais cinco fragmentos inéditos do Caderno. Virou ebook.",
+      en: "The Worm combined the video \"Por Quê?\" with the real source behind every number it cites, plus five unreleased Notebook fragments. It became an ebook.",
+    },
+    conteudo: {
+      pt: [
+        p("Existe uma data exata em que o seu dinheiro começou a valer menos. Não foi azar. Não foi o mercado. Foi uma decisão tomada numa sala fechada, por quinze homens que você nunca viu, num fim de semana em que nenhum jornalista entrou e nenhum voto foi convocado."),
+        d("E essa decisão nunca foi revertida. Ainda está valendo."),
+        p("O vídeo \"Por Quê?\" já falava sobre isso, e sobre outros sete medos: amor, família, emprego, estudo, natalidade, idade e solidão. Mas um vídeo tem tempo curto. Um dossiê não."),
+        p("O Verme juntou o roteiro original com a fonte real por trás de cada número citado, linha por linha, mais cinco fragmentos do Caderno que nunca tinham saído daqui. Tudo isso virou ebook."),
+        c("Sem consolo. Sem profecia. Só o que o dado diz quando alguém se dá o trabalho de olhar."),
+        p("O resto da história de 1971, e de onde vem cada número dos outros oito blocos, está no ebook."),
+        hr,
+        p("Seja Verme."),
+      ],
+      en: [
+        p("There is an exact date your money started being worth less. It wasn't bad luck. It wasn't the market. It was a decision made in a closed room, by fifteen men you never saw, on a weekend no journalist entered and no vote was called."),
+        d("And that decision was never reversed. It still stands today."),
+        p("The video \"Por Quê?\" already touched on this, and on seven other fears: love, family, work, study, birth rates, age and loneliness. But a video runs short. A dossier does not."),
+        p("The Worm combined the original script with the real source behind every number it cites, line by line, plus five Notebook fragments that had never left this page before. All of it became an ebook."),
+        c("No comfort. No prophecy. Just what the data says when someone bothers to look."),
+        p("The rest of the 1971 story, and where every number in the other eight chapters comes from, is in the ebook."),
+        hr,
+        p("Be a Worm."),
+      ],
+    },
+    tags: ["ebook", "dinheiro", "medo-manufaturado", "por-que"],
+    data: "2026-12-29",
+    lastmod: "2026-12-29",
+    slug: "o-verme-lancou-um-dossie",
+    cta: {
+      url: "https://pay.kiwify.com.br/uv4fbaB",
+      label: {
+        pt: "Pegar o ebook",
+        en: "Get the ebook",
+      },
+    },
+  },
 ];
