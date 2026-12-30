@@ -29,10 +29,20 @@ export interface PontoSerieBCB {
 export interface ResultadoCalculo {
   valorOriginal: number;
   anoInicial: number;
+  mesInicial: number;
   valorNecessarioHoje: number;
   fatorAcumulado: number;
   perdaPercentual: number; // quanto do poder de compra original se perdeu, em %
   inflacaoAcumuladaPercentual: number;
+}
+
+/**
+ * Mês em que a conta começa para o ano escolhido. Só 1994 começa em julho
+ * (mês de criação do Real); qualquer outro ano começa em janeiro, para não
+ * sugerir sem motivo um corte no meio do ano.
+ */
+export function mesInicialParaAno(ano: number): number {
+  return ano === PRIMEIRO_ANO_REAL ? PRIMEIRO_MES_REAL : 1;
 }
 
 function formatarDataBCB(dia: number, mes: number, ano: number): string {
@@ -58,22 +68,45 @@ export function compoeFatorAcumulado(pontos: PontoSerieBCB[]): number {
   }, 1);
 }
 
+/**
+ * Quantos meses a série deveria ter entre o mês/ano informado e hoje.
+ * Exportado para o teste poder montar uma série fictícia do tamanho certo.
+ */
+export function mesesEsperados(ano: number, mes: number, agora: Date = new Date()): number {
+  const anoAtual = agora.getFullYear();
+  const mesAtual = agora.getMonth() + 1;
+  return (anoAtual - ano) * 12 + (mesAtual - mes) + 1;
+}
+
+/**
+ * Confere se a série devolvida cobre o intervalo pedido. O IBGE publica o
+ * IPCA do mês só depois que ele termina (defasagem normal de 1 a 2 meses),
+ * então aceita a série até 2 meses mais curta que o esperado, mas nunca uma
+ * série claramente truncada: é melhor um erro visível do que um resultado
+ * calculado com meses faltando (ex.: só 12 meses de uma janela de 32 anos).
+ */
+export function serieCobreIntervalo(pontos: PontoSerieBCB[], ano: number, mes: number, agora: Date = new Date()): boolean {
+  return Array.isArray(pontos) && pontos.length >= mesesEsperados(ano, mes, agora) - 2;
+}
+
 /** Busca a série do IPCA desde o mês/ano informado e retorna o fator acumulado. */
 export async function buscarFatorAcumulado(ano: number, mes: number = PRIMEIRO_MES_REAL): Promise<number> {
   const resposta = await fetch(montarUrlSerieBCB(ano, mes));
   if (!resposta.ok) throw new Error("IPCA_REQUISICAO_FALHOU");
   const pontos = (await resposta.json()) as PontoSerieBCB[];
+  if (!serieCobreIntervalo(pontos, ano, mes)) throw new Error("IPCA_SERIE_INCOMPLETA");
   return compoeFatorAcumulado(pontos);
 }
 
-export function calcularResultado(valorOriginal: number, anoInicial: number, fatorAcumulado: number): ResultadoCalculo {
+export function calcularResultado(valorOriginal: number, anoInicial: number, mesInicial: number, fatorAcumulado: number): ResultadoCalculo {
   const valorNecessarioHoje = valorOriginal * fatorAcumulado;
   const perdaPercentual = (1 - 1 / fatorAcumulado) * 100;
   const inflacaoAcumuladaPercentual = (fatorAcumulado - 1) * 100;
-  return { valorOriginal, anoInicial, valorNecessarioHoje, fatorAcumulado, perdaPercentual, inflacaoAcumuladaPercentual };
+  return { valorOriginal, anoInicial, mesInicial, valorNecessarioHoje, fatorAcumulado, perdaPercentual, inflacaoAcumuladaPercentual };
 }
 
 export async function calcularPerdaDesdeAno(valorOriginal: number, ano: number): Promise<ResultadoCalculo> {
-  const fatorAcumulado = await buscarFatorAcumulado(ano);
-  return calcularResultado(valorOriginal, ano, fatorAcumulado);
+  const mes = mesInicialParaAno(ano);
+  const fatorAcumulado = await buscarFatorAcumulado(ano, mes);
+  return calcularResultado(valorOriginal, ano, mes, fatorAcumulado);
 }

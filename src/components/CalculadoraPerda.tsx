@@ -6,58 +6,58 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { EBOOK_CHECKOUT_URL } from "@/lib/seo/constants";
-import { calcularPerdaDesdeAno, PRIMEIRO_ANO_REAL, type ResultadoCalculo } from "@/lib/ipca";
+import { calcularPerdaDesdeAno, PRIMEIRO_ANO_REAL, PRIMEIRO_MES_REAL, type ResultadoCalculo } from "@/lib/ipca";
 
 const copy = {
   pt: {
     kicker: "[ CALCULADORA ]",
     title: "Quanto o seu dinheiro já perdeu, oficialmente?",
-    subtitle: `Digite um valor e um ano a partir de ${PRIMEIRO_ANO_REAL}, quando o Real foi criado. O cálculo usa só o IPCA, o índice oficial de inflação do Banco Central e do IBGE.`,
+    subtitle: `Digite um valor e um ano a partir de ${PRIMEIRO_ANO_REAL}, quando o Real foi criado. Usa só o IPCA, o índice oficial de inflação do Banco Central e do IBGE.`,
     valueLabel: "Valor em reais",
     yearLabel: "Ano",
-    yearHelp: `De ${PRIMEIRO_ANO_REAL} até hoje.`,
+    yearHelp: "A conta começa em janeiro do ano escolhido (julho, se for 1994, mês de criação do Real), até o mês mais recente com IPCA publicado.",
     submit: "Calcular",
     calculating: "Calculando…",
     errorInvalid: "Confira o valor e o ano. O ano precisa estar entre " + PRIMEIRO_ANO_REAL + " e o ano atual.",
-    errorService: "Não foi possível calcular agora. Tente de novo em instantes.",
-    resultIntro: (valor: string, ano: number) => `Hoje você precisaria de ${valor} para comprar o que esse dinheiro comprava em ${ano}.`,
+    errorService: "Não foi possível calcular agora. O dado oficial não respondeu. Tente de novo em instantes.",
+    resultIntro: (valor: string, mesAno: string) => `Hoje você precisaria de ${valor} para comprar o que esse dinheiro comprava em ${mesAno}.`,
     resultLoss: (perda: string) => `Seu dinheiro perdeu ${perda} do poder de compra, só nesse período.`,
     pivot: "Esse número usa só um índice, só um período. A causa mais funda desse tipo de perda, registrada numa data bem mais antiga, está no ebook.",
     emailLabel: "Seu email",
     emailPlaceholder: "voce@exemplo.com",
-    consentCore: "Autorizo o uso do meu email só para receber o resultado deste cálculo e o acesso ao ebook relacionado.",
+    consentCore: "Autorizo o uso do meu email só para receber este resultado e o link do ebook relacionado.",
     consentOptIn: "Quero receber também outros conteúdos e produtos do Verme no futuro.",
     privacy: "Política de Privacidade",
-    sendCta: "Quero ver a fonte",
+    sendCta: "Receber meu resultado",
     sending: "Enviando…",
     sentTitle: "Resultado enviado (simulação).",
     sentBody: "Esta etapa ainda é só uma simulação visual. Nenhum email real foi enviado nem gravado.",
-    checkoutDirect: "Ou já pegue o ebook agora",
+    checkoutDirect: "Descubra agora",
   },
   en: {
     kicker: "[ CALCULATOR ]",
     title: "How much has your money officially lost?",
-    subtitle: `Enter an amount and a year from ${PRIMEIRO_ANO_REAL}, when Brazil's Real currency was created. The calculation uses only IPCA, the official inflation index from Brazil's Central Bank and IBGE.`,
+    subtitle: `Enter an amount and a year from ${PRIMEIRO_ANO_REAL}, when Brazil's Real currency was created. It uses only IPCA, the official inflation index from Brazil's Central Bank and IBGE.`,
     valueLabel: "Amount in reais",
     yearLabel: "Year",
-    yearHelp: `From ${PRIMEIRO_ANO_REAL} to today.`,
+    yearHelp: "The count starts in January of the chosen year (July, for 1994, when the Real was created), through the latest month with published IPCA.",
     submit: "Calculate",
     calculating: "Calculating…",
     errorInvalid: "Check the amount and year. The year must be between " + PRIMEIRO_ANO_REAL + " and the current year.",
-    errorService: "Could not calculate right now. Try again shortly.",
-    resultIntro: (valor: string, ano: number) => `Today you'd need ${valor} to buy what that money bought in ${ano}.`,
+    errorService: "Could not calculate right now. The official data source didn't respond. Try again shortly.",
+    resultIntro: (valor: string, mesAno: string) => `Today you'd need ${valor} to buy what that money bought in ${mesAno}.`,
     resultLoss: (perda: string) => `Your money lost ${perda} of its purchasing power, in that period alone.`,
     pivot: "That number uses only one index, one period. The deeper cause of this kind of loss, recorded on a much older date, is in the ebook.",
     emailLabel: "Your email",
     emailPlaceholder: "you@example.com",
-    consentCore: "I authorize using my email only to receive this result and access to the related ebook.",
+    consentCore: "I authorize using my email only to send me this result and the link to the related ebook.",
     consentOptIn: "I also want to receive other Worm content and products in the future.",
     privacy: "Privacy Policy",
-    sendCta: "I want to see the source",
+    sendCta: "Send me my result",
     sending: "Sending…",
     sentTitle: "Result sent (simulation).",
     sentBody: "This step is still only a visual simulation. No real email was sent or stored.",
-    checkoutDirect: "Or get the ebook now",
+    checkoutDirect: "Find out now",
   },
 };
 
@@ -68,6 +68,19 @@ function formatarMoeda(valor: number, language: "pt" | "en"): string {
     style: "currency",
     currency: "BRL",
   }).format(valor);
+}
+
+function formatarPercentual(valor: number, language: "pt" | "en"): string {
+  return new Intl.NumberFormat(language === "en" ? "en-US" : "pt-BR", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(valor) + "%";
+}
+
+function formatarMesAno(ano: number, language: "pt" | "en", mes: number = PRIMEIRO_MES_REAL): string {
+  const data = new Date(ano, mes - 1, 1);
+  const mesExtenso = new Intl.DateTimeFormat(language === "en" ? "en-US" : "pt-BR", { month: "long" }).format(data);
+  return language === "en" ? `${mesExtenso} ${ano}` : `${mesExtenso} de ${ano}`;
 }
 
 export default function CalculadoraPerda() {
@@ -83,7 +96,7 @@ export default function CalculadoraPerda() {
   const [erro, setErro] = useState<string | null>(null);
 
   const [emailState, setEmailState] = useState<"idle" | "sending" | "sent">("idle");
-  const [consentCore, setConsentCore] = useState(true);
+  const [consentCore, setConsentCore] = useState(false);
   const [consentOptIn, setConsentOptIn] = useState(false);
 
   async function calcular(event: FormEvent<HTMLFormElement>) {
@@ -105,6 +118,9 @@ export default function CalculadoraPerda() {
       const calculo = await calcularPerdaDesdeAno(valor, ano);
       setResultado(calculo);
     } catch {
+      // Nunca mostra um número parcial: se a API oficial falhar (fora do
+      // ar, bloqueada por rede, série vazia), só o erro aparece.
+      setResultado(null);
       setErro(text.errorService);
     } finally {
       setPending(false);
@@ -174,10 +190,10 @@ export default function CalculadoraPerda() {
       {resultado && (
         <div className="mt-10 border border-accent/30 bg-card/40 p-6" aria-live="polite">
           <p className="font-sans text-2xl sm:text-3xl font-bold tracking-wide text-foreground">
-            {text.resultIntro(formatarMoeda(resultado.valorNecessarioHoje, language), resultado.anoInicial)}
+            {text.resultIntro(formatarMoeda(resultado.valorNecessarioHoje, language), formatarMesAno(resultado.anoInicial, language, resultado.mesInicial))}
           </p>
           <p className="mt-3 font-mono text-sm text-accent">
-            {text.resultLoss(`${resultado.perdaPercentual.toFixed(1)}%`)}
+            {text.resultLoss(formatarPercentual(resultado.perdaPercentual, language))}
           </p>
           <p className="mt-6 font-mono text-sm leading-relaxed text-foreground/80">{text.pivot}</p>
 
@@ -227,12 +243,14 @@ export default function CalculadoraPerda() {
             </div>
           )}
 
-          <p className="mt-6 font-mono text-xs text-foreground/70">
-            {text.checkoutDirect}{" "}
-            <a href={EBOOK_CHECKOUT_URL} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4 hover:text-foreground">
-              {EBOOK_CHECKOUT_URL.replace("https://", "")}
-            </a>
-          </p>
+          <a
+            href={EBOOK_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block font-sans text-xs sm:text-sm tracking-widest uppercase text-accent hover:text-accent-foreground hover:bg-accent border border-accent/60 px-6 py-3 hover:border-accent transition-colors duration-300"
+          >
+            {text.checkoutDirect}
+          </a>
         </div>
       )}
     </section>
